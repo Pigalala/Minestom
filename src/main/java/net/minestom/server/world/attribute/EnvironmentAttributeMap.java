@@ -14,13 +14,31 @@ public record EnvironmentAttributeMap(Map<EnvironmentAttribute<?>, Entry<?, ?>> 
     public static final Codec<EnvironmentAttributeMap> CODEC = EnvironmentAttribute.CODEC
             .mapValueTyped(Entry::codec0, true)
             .transform(EnvironmentAttributeMap::new, EnvironmentAttributeMap::entries);
+    public static final Codec<EnvironmentAttributeMap> NETWORK_CODEC = CODEC
+            .transform(EnvironmentAttributeMap::filterSyncable, EnvironmentAttributeMap::filterSyncable);
 
     public static Builder builder() {
         return new Builder();
     }
 
+    public static Builder builder(EnvironmentAttributeMap existing) {
+        return new Builder(existing.entries);
+    }
+
     public EnvironmentAttributeMap {
         entries = Map.copyOf(entries);
+    }
+
+    /**
+     * Returns a map holding only the attributes that are sent to clients, see {@link EnvironmentAttribute#syncable()}.
+     * Returns this map when every attribute is syncable.
+     */
+    public EnvironmentAttributeMap filterSyncable() {
+        final Map<EnvironmentAttribute<?>, Entry<?, ?>> synced = new HashMap<>();
+        for (var entry : entries.entrySet()) {
+            if (entry.getKey().syncable()) synced.put(entry.getKey(), entry.getValue());
+        }
+        return synced.size() == entries.size() ? this : new EnvironmentAttributeMap(synced);
     }
 
     public record Entry<T, Arg>(Arg argument, Modifier<T, Arg> modifier) {
@@ -42,8 +60,8 @@ public record EnvironmentAttributeMap(Map<EnvironmentAttribute<?>, Entry<?, ?>> 
                             ? Either.left((T) entry.argument) : Either.right(entry));
         }
 
+        @SuppressWarnings({"unchecked", "rawtypes"})
         private static Codec<Entry<?, ?>> codec0(EnvironmentAttribute<?> attribute) {
-            //noinspection unchecked,rawtypes
             return (Codec) codec(attribute);
         }
 
@@ -58,6 +76,14 @@ public record EnvironmentAttributeMap(Map<EnvironmentAttribute<?>, Entry<?, ?>> 
 
     public static final class Builder {
         private final Map<EnvironmentAttribute<?>, Entry<?, ?>> entries = new HashMap<>();
+
+        public Builder() {
+
+        }
+
+        public Builder(Map<EnvironmentAttribute<?>, Entry<?, ?>> existing) {
+            entries.putAll(existing);
+        }
 
         public <T> Builder set(EnvironmentAttribute<T> attribute, T value) {
             entries.put(attribute, new Entry<>(value, new Modifier.Override<>(attribute.valueCodec())));

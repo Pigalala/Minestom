@@ -10,14 +10,9 @@ import static net.minestom.server.network.NetworkBuffer.STRING;
 import static net.minestom.server.network.NetworkBuffer.UUID;
 
 public record ClientLoginStartPacket(String username,
-                                     UUID profileId) implements ClientPacket {
+                                     UUID profileId) implements ClientPacket.Login {
     public static final NetworkBuffer.Type<ClientLoginStartPacket> SERIALIZER = NetworkBufferTemplate.template(
             STRING, ClientLoginStartPacket::username,
             UUID, ClientLoginStartPacket::profileId,
             ClientLoginStartPacket::new);
-
-    public ClientLoginStartPacket {
-        if (username.length() > 16)
-            throw new IllegalArgumentException("Username is not allowed to be longer than 16 characters");
-    }
 }

@@ -1,8 +1,26 @@
 package net.minestom.server.command.builder.parser;
 
 import net.minestom.server.command.CommandSender;
-import net.minestom.server.command.builder.arguments.*;
-import net.minestom.server.command.builder.arguments.minecraft.*;
+import net.minestom.server.command.builder.arguments.Argument;
+import net.minestom.server.command.builder.arguments.ArgumentBoolean;
+import net.minestom.server.command.builder.arguments.ArgumentCommand;
+import net.minestom.server.command.builder.arguments.ArgumentLiteral;
+import net.minestom.server.command.builder.arguments.ArgumentString;
+import net.minestom.server.command.builder.arguments.ArgumentStringArray;
+import net.minestom.server.command.builder.arguments.ArgumentWord;
+import net.minestom.server.command.builder.arguments.minecraft.ArgumentBlockState;
+import net.minestom.server.command.builder.arguments.minecraft.ArgumentComponent;
+import net.minestom.server.command.builder.arguments.minecraft.ArgumentEntity;
+import net.minestom.server.command.builder.arguments.minecraft.ArgumentFloatRange;
+import net.minestom.server.command.builder.arguments.minecraft.ArgumentHexColor;
+import net.minestom.server.command.builder.arguments.minecraft.ArgumentIntRange;
+import net.minestom.server.command.builder.arguments.minecraft.ArgumentItemStack;
+import net.minestom.server.command.builder.arguments.minecraft.ArgumentKey;
+import net.minestom.server.command.builder.arguments.minecraft.ArgumentNbtCompoundTag;
+import net.minestom.server.command.builder.arguments.minecraft.ArgumentNbtTag;
+import net.minestom.server.command.builder.arguments.minecraft.ArgumentTeamColor;
+import net.minestom.server.command.builder.arguments.minecraft.ArgumentTime;
+import net.minestom.server.command.builder.arguments.minecraft.ArgumentUUID;
 import net.minestom.server.command.builder.arguments.minecraft.registry.ArgumentEntityType;
 import net.minestom.server.command.builder.arguments.minecraft.registry.ArgumentParticle;
 import net.minestom.server.command.builder.arguments.number.ArgumentDouble;
@@ -38,10 +56,11 @@ public class ArgumentParser {
         ARGUMENT_FUNCTION_MAP.put("stringarray", ArgumentStringArray::new);
         ARGUMENT_FUNCTION_MAP.put("command", ArgumentCommand::new);
         // TODO enum
-        ARGUMENT_FUNCTION_MAP.put("color", ArgumentColor::new);
+        ARGUMENT_FUNCTION_MAP.put("color", ArgumentTeamColor::new);
+        ARGUMENT_FUNCTION_MAP.put("hexcolor", ArgumentHexColor::new);
         ARGUMENT_FUNCTION_MAP.put("time", ArgumentTime::new);
         ARGUMENT_FUNCTION_MAP.put("particle", ArgumentParticle::new);
-        ARGUMENT_FUNCTION_MAP.put("resourcelocation", ArgumentResourceLocation::new);
+        ARGUMENT_FUNCTION_MAP.put("key", ArgumentKey::new);
         ARGUMENT_FUNCTION_MAP.put("entitytype", ArgumentEntityType::new);
         ARGUMENT_FUNCTION_MAP.put("blockstate", ArgumentBlockState::new);
         ARGUMENT_FUNCTION_MAP.put("intrange", ArgumentIntRange::new);
@@ -84,7 +103,7 @@ public class ArgumentParser {
                 if (c == ' ') {
                     // Use literal as the default argument
                     final String argument = builder.toString();
-                    if (argument.length() != 0) {
+                    if (!argument.isEmpty()) {
                         result.add(new ArgumentLiteral(argument));
                         builder = new StringBuilder();
                     }
@@ -119,8 +138,6 @@ public class ArgumentParser {
                 } else {
                     builder.append(c);
                 }
-
-                continue;
             }
 
         }
@@ -128,7 +145,7 @@ public class ArgumentParser {
         // Use remaining as literal if present
         if (state == 0) {
             final String argument = builder.toString();
-            if (argument.length() != 0) {
+            if (!argument.isEmpty()) {
                 result.add(new ArgumentLiteral(argument));
             }
         }
@@ -162,7 +179,7 @@ public class ArgumentParser {
                 // Argument is supposed to take the rest of the command input
                 for (int i = inputIndex; i < inputArguments.length; i++) {
                     final String arg = inputArguments[i];
-                    if (builder.length() > 0)
+                    if (!builder.isEmpty())
                         builder.append(StringUtils.SPACE);
                     builder.append(arg);
                 }
@@ -208,7 +225,7 @@ public class ArgumentParser {
                         // rawArg should be the remaining
                         for (int j = i + 1; j < inputArguments.length; j++) {
                             final String arg = inputArguments[j];
-                            if (builder.length() > 0)
+                            if (!builder.isEmpty())
                                 builder.append(StringUtils.SPACE);
                             builder.append(arg);
                         }

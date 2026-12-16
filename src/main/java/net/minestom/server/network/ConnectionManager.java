@@ -3,7 +3,6 @@ package net.minestom.server.network;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.minestom.server.MinecraftServer;
-import net.minestom.server.ServerFlag;
 import net.minestom.server.entity.Player;
 import net.minestom.server.event.EventDispatcher;
 import net.minestom.server.event.player.AsyncPlayerConfigurationEvent;
@@ -13,30 +12,43 @@ import net.minestom.server.listener.preplay.LoginListener;
 import net.minestom.server.network.packet.server.CachedPacket;
 import net.minestom.server.network.packet.server.common.KeepAlivePacket;
 import net.minestom.server.network.packet.server.common.PluginMessagePacket;
-import net.minestom.server.network.packet.server.common.TagsPacket;
 import net.minestom.server.network.packet.server.configuration.FinishConfigurationPacket;
 import net.minestom.server.network.packet.server.configuration.ResetChatPacket;
 import net.minestom.server.network.packet.server.configuration.SelectKnownPacksPacket;
 import net.minestom.server.network.packet.server.configuration.UpdateEnabledFeaturesPacket;
+import net.minestom.server.network.packet.server.login.ApplyOptionsPacket;
 import net.minestom.server.network.packet.server.login.LoginSuccessPacket;
 import net.minestom.server.network.packet.server.play.StartConfigurationPacket;
 import net.minestom.server.network.player.GameProfile;
 import net.minestom.server.network.player.PlayerConnection;
 import net.minestom.server.network.player.PlayerSocketConnection;
 import net.minestom.server.network.plugin.LoginPluginMessageProcessor;
+import net.minestom.server.property.ServerProperties;
 import net.minestom.server.registry.Registries;
 import net.minestom.server.registry.StaticProtocolObject;
 import net.minestom.server.utils.StringUtils;
 import net.minestom.server.utils.collection.ConcurrentMessageQueues;
-import net.minestom.server.utils.validate.Check;
 import org.jctools.queues.MessagePassingQueue;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.*;
-import java.util.concurrent.*;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArraySet;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 import java.util.function.Function;
 
 /**
@@ -47,8 +59,10 @@ public final class ConnectionManager {
 
     private static final Component TIMEOUT_TEXT = Component.text("Timeout", NamedTextColor.RED);
     private static final Component SHUTDOWN_TEXT = Component.text("Server shutting down");
+    private static final Component SPAWN_ERROR_TEXT = Component.text("Error during spawn!", NamedTextColor.RED);
 
-    private final CachedPacket cachedTagsPacket = new CachedPacket(this::createTagsPacket);
+    private final CachedPacket cachedTagsPacket =
+            new CachedPacket(() -> Registries.tagsPacket(MinecraftServer.getRegistries()));
 
     // All players once their Player object has been instantiated.
     private final Map<PlayerConnection, Player> connectionPlayerMap = new ConcurrentHashMap<>();
@@ -74,7 +88,7 @@ public final class ConnectionManager {
     private volatile PlayerProvider playerProvider = Player::new;
 
     /**
-     * Gets the number of "online" players, eg for the query response.
+     * Gets the number of "online" players, e.g. for the query response.
      *
      * <p>Only includes players in the play state, not players in configuration.</p>
      */
@@ -85,14 +99,14 @@ public final class ConnectionManager {
     /**
      * Returns an unmodifiable set containing the players currently in the play state.
      */
-    public Collection<Player> getOnlinePlayers() {
+    public Set<Player> getOnlinePlayers() {
         return unmodifiablePlayPlayers;
     }
 
     /**
      * Returns an unmodifiable set containing the players currently in the configuration state.
      */
-    public Collection<Player> getConfigPlayers() {
+    public Set<Player> getConfigPlayers() {
         return unmodifiableConfigurationPlayers;
     }
 
@@ -105,7 +119,7 @@ public final class ConnectionManager {
      * @param connection the player connection
      * @return the player linked to the connection
      */
-    public Player getPlayer(PlayerConnection connection) {
+    public @Nullable Player getPlayer(PlayerConnection connection) {
         return connectionPlayerMap.get(connection);
     }
 
@@ -173,7 +187,7 @@ public final class ConnectionManager {
 
     @ApiStatus.Internal
     public Player createPlayer(PlayerConnection connection, GameProfile gameProfile) {
-        assert ServerFlag.INSIDE_TEST || Thread.currentThread().isVirtual();
+        assert ServerProperties.INSIDE_TEST.get() || Thread.currentThread().isVirtual();
         final Player player = playerProvider.createPlayer(connection, gameProfile);
         this.connectionPlayerMap.put(connection, player);
         return player;
@@ -191,11 +205,12 @@ public final class ConnectionManager {
     }
 
     public GameProfile transitionLoginToConfig(PlayerConnection connection, GameProfile gameProfile) {
-        assert ServerFlag.INSIDE_TEST || Thread.currentThread().isVirtual();
+        assert ServerProperties.INSIDE_TEST.get() || Thread.currentThread().isVirtual();
         // Compression
-        if (connection instanceof PlayerSocketConnection socketConnection) {
-            final int threshold = MinecraftServer.getCompressionThreshold();
-            if (threshold > 0) socketConnection.startCompression();
+        boolean compression = false;
+        if (connection instanceof PlayerSocketConnection socketConnection && MinecraftServer.getCompressionThreshold() > 0) {
+            socketConnection.startCompression();
+            compression = true;
         }
         // Call pre login event
         LoginPluginMessageProcessor pluginMessageProcessor = connection.loginPluginMessageProcessor();
@@ -206,13 +221,18 @@ public final class ConnectionManager {
         gameProfile = asyncPlayerPreLoginEvent.getGameProfile();
         // Wait for pending login plugin messages
         try {
-            pluginMessageProcessor.awaitReplies(ServerFlag.LOGIN_PLUGIN_MESSAGE_TIMEOUT, TimeUnit.MILLISECONDS);
+            pluginMessageProcessor.awaitReplies(ServerProperties.LOGIN_PLUGIN_MESSAGE_TIMEOUT.get(), TimeUnit.MILLISECONDS);
         } catch (Throwable t) {
             connection.kick(LoginListener.INVALID_PROXY_RESPONSE);
             throw new RuntimeException("Error getting replies for login plugin messages", t);
         }
+        // Publish the final profile before the client could possibly respond
+        if (connection instanceof PlayerSocketConnection socketConnection) {
+            socketConnection.UNSAFE_setProfile(gameProfile);
+        }
         // Send login success packet (and switch to configuration phase)
-        connection.sendPacket(new LoginSuccessPacket(gameProfile));
+        connection.sendPacket(new LoginSuccessPacket(gameProfile, new UUID(0L, 0L),
+                compression ? ApplyOptionsPacket.OPTION_COMPRESSION : 0));
         return gameProfile;
     }
 
@@ -226,7 +246,7 @@ public final class ConnectionManager {
      */
     @ApiStatus.Internal
     public void doConfiguration(Player player, boolean isFirstConfig) {
-        assert ServerFlag.INSIDE_TEST || Thread.currentThread().isVirtual();
+        assert ServerProperties.INSIDE_TEST.get() || Thread.currentThread().isVirtual();
         if (isFirstConfig) {
             configurationPlayers.add(player);
             keepAlivePlayers.add(player);
@@ -243,7 +263,7 @@ public final class ConnectionManager {
         player.sendPacket(new UpdateEnabledFeaturesPacket(event.getFeatureFlags().stream().map(StaticProtocolObject::name).toList()));
 
         final Instance spawningInstance = event.getSpawningInstance();
-        Check.notNull(spawningInstance, "You need to specify a spawning instance in the AsyncPlayerConfigurationEvent");
+        Objects.requireNonNull(spawningInstance, "You need to specify a spawning instance in the AsyncPlayerConfigurationEvent");
 
         if (event.willClearChat()) player.sendPacket(new ResetChatPacket());
 
@@ -251,8 +271,8 @@ public final class ConnectionManager {
         if (event.willSendRegistryData()) {
             List<SelectKnownPacksPacket.Entry> knownPacks;
             try {
-                knownPacks = knownPacksFuture.get(ServerFlag.KNOWN_PACKS_RESPONSE_TIMEOUT, TimeUnit.MILLISECONDS);
-            } catch (InterruptedException | TimeoutException e) {
+                knownPacks = knownPacksFuture.get(ServerProperties.KNOWN_PACKS_RESPONSE_TIMEOUT.get(), TimeUnit.MILLISECONDS);
+            } catch (InterruptedException | TimeoutException _) {
                 LOGGER.warn("Player {} failed to respond to known packs query", player.getUsername());
                 player.getPlayerConnection().disconnect();
                 return;
@@ -261,29 +281,8 @@ public final class ConnectionManager {
             }
             boolean excludeVanilla = knownPacks.contains(SelectKnownPacksPacket.MINECRAFT_CORE);
 
-            Registries registries = MinecraftServer.process();
-            player.sendPacket(registries.chatType().registryDataPacket(registries, excludeVanilla));
-            player.sendPacket(registries.biome().registryDataPacket(registries, excludeVanilla));
-            player.sendPacket(registries.dialog().registryDataPacket(registries, excludeVanilla));
-            player.sendPacket(registries.damageType().registryDataPacket(registries, excludeVanilla));
-            player.sendPacket(registries.trimMaterial().registryDataPacket(registries, excludeVanilla));
-            player.sendPacket(registries.trimPattern().registryDataPacket(registries, excludeVanilla));
-            player.sendPacket(registries.bannerPattern().registryDataPacket(registries, excludeVanilla));
-            player.sendPacket(registries.enchantment().registryDataPacket(registries, excludeVanilla));
-            player.sendPacket(registries.paintingVariant().registryDataPacket(registries, excludeVanilla));
-            player.sendPacket(registries.jukeboxSong().registryDataPacket(registries, excludeVanilla));
-            player.sendPacket(registries.instrument().registryDataPacket(registries, excludeVanilla));
-            player.sendPacket(registries.wolfVariant().registryDataPacket(registries, excludeVanilla));
-            player.sendPacket(registries.wolfSoundVariant().registryDataPacket(registries, excludeVanilla));
-            player.sendPacket(registries.catVariant().registryDataPacket(registries, excludeVanilla));
-            player.sendPacket(registries.chickenVariant().registryDataPacket(registries, excludeVanilla));
-            player.sendPacket(registries.cowVariant().registryDataPacket(registries, excludeVanilla));
-            player.sendPacket(registries.frogVariant().registryDataPacket(registries, excludeVanilla));
-            player.sendPacket(registries.pigVariant().registryDataPacket(registries, excludeVanilla));
-            player.sendPacket(registries.zombieNautilusVariant().registryDataPacket(registries, excludeVanilla));
-            player.sendPacket(registries.timeline().registryDataPacket(registries, excludeVanilla));
-            player.sendPacket(registries.dimensionType().registryDataPacket(registries, excludeVanilla));
-            // MUST BE IN SYNC WITH #createTagsPacket
+            Registries registries = MinecraftServer.getRegistries();
+            player.sendPackets(Registries.registryDataPackets(registries, excludeVanilla));
             // TODO: TEST_ENVIRONMENT, TEST_INSTANCE
 
             sendRegistryTags(player);
@@ -361,20 +360,25 @@ public final class ConnectionManager {
         });
         this.playWaitingPlayers.drain(player -> {
             if (!player.isOnline()) return; // Player disconnected while in queued to join
-            configurationPlayers.remove(player);
-            playPlayers.add(player);
-            keepAlivePlayers.add(player);
+            try {
+                configurationPlayers.remove(player);
+                playPlayers.add(player);
+                keepAlivePlayers.add(player);
 
-            // This fixes a bug with Geyser. They do not reply to keep alive during config, meaning that
-            // `Player#didAnswerKeepAlive()` will always be false when entering the play state, so a new keep
-            // alive will never be sent and they will disconnect themselves or we will kick them for not replying.
-            player.refreshAnswerKeepAlive(true);
+                // This fixes a bug with Geyser. They do not reply to keep alive during config, meaning that
+                // `Player#didAnswerKeepAlive()` will always be false when entering the play state, so a new keep
+                // alive will never be sent and they will disconnect themselves or we will kick them for not replying.
+                player.refreshAnswerKeepAlive(true);
 
-            // Spawn the player at Player#getRespawnPoint
-            CompletableFuture<Void> spawnFuture = player.UNSAFE_init();
+                // Spawn the player at Player#getRespawnPoint
+                CompletableFuture<Void> spawnFuture = player.UNSAFE_init();
 
-            // Required to get the exact moment the player spawns
-            if (ServerFlag.INSIDE_TEST) spawnFuture.join();
+                // Required to get the exact moment the player spawns
+                if (ServerProperties.INSIDE_TEST.get()) spawnFuture.join();
+            } catch (Throwable t) {
+                player.kick(SPAWN_ERROR_TEXT);
+                MinecraftServer.getExceptionManager().handleException(t);
+            }
         });
     }
 
@@ -383,56 +387,17 @@ public final class ConnectionManager {
      *
      * @param tickStart the time of the update in nanoseconds, forwarded to the packet
      */
-    private void handleKeepAlive(Collection<Player> playerGroup, long tickStart) {
+    private static void handleKeepAlive(Collection<Player> playerGroup, long tickStart) {
         final KeepAlivePacket keepAlivePacket = new KeepAlivePacket(tickStart);
         for (Player player : playerGroup) {
             final long lastKeepAlive = tickStart - player.getLastKeepAlive();
-            if (lastKeepAlive > TimeUnit.MILLISECONDS.toNanos(ServerFlag.KEEP_ALIVE_DELAY) && player.didAnswerKeepAlive()) {
+            if (lastKeepAlive > TimeUnit.MILLISECONDS.toNanos(ServerProperties.KEEP_ALIVE_DELAY.get()) && player.didAnswerKeepAlive()) {
                 player.refreshKeepAlive(tickStart);
                 player.sendPacket(keepAlivePacket);
-            } else if (lastKeepAlive >= TimeUnit.MILLISECONDS.toNanos(ServerFlag.KEEP_ALIVE_KICK)) {
+            } else if (lastKeepAlive >= TimeUnit.MILLISECONDS.toNanos(ServerProperties.KEEP_ALIVE_KICK.get())) {
                 player.kick(TIMEOUT_TEXT);
             }
         }
     }
 
-    private TagsPacket createTagsPacket() {
-        final List<TagsPacket.Registry> entries = new ArrayList<>();
-
-        // The following are the registries which contain tags used by the vanilla client.
-        // We don't care about registries unused by the client.
-        final Registries registries = MinecraftServer.process();
-
-        // static registries (with tags)
-        entries.add(registries.blocks().tagRegistry());
-        entries.add(registries.entityType().tagRegistry());
-        entries.add(registries.fluid().tagRegistry());
-        entries.add(registries.gameEvent().tagRegistry());
-        entries.add(registries.material().tagRegistry());
-        // dynamic registries
-        entries.add(registries.chatType().tagRegistry());
-        entries.add(registries.biome().tagRegistry());
-        entries.add(registries.dialog().tagRegistry());
-        entries.add(registries.damageType().tagRegistry());
-        entries.add(registries.trimMaterial().tagRegistry());
-        entries.add(registries.trimPattern().tagRegistry());
-        entries.add(registries.bannerPattern().tagRegistry());
-        entries.add(registries.enchantment().tagRegistry());
-        entries.add(registries.paintingVariant().tagRegistry());
-        entries.add(registries.jukeboxSong().tagRegistry());
-        entries.add(registries.instrument().tagRegistry());
-        entries.add(registries.wolfVariant().tagRegistry());
-        entries.add(registries.wolfSoundVariant().tagRegistry());
-        entries.add(registries.catVariant().tagRegistry());
-        entries.add(registries.chickenVariant().tagRegistry());
-        entries.add(registries.cowVariant().tagRegistry());
-        entries.add(registries.frogVariant().tagRegistry());
-        entries.add(registries.pigVariant().tagRegistry());
-        entries.add(registries.zombieNautilusVariant().tagRegistry());
-        entries.add(registries.timeline().tagRegistry());
-        entries.add(registries.dimensionType().tagRegistry());
-        // MUST BE IN SYNC WITH #doConfiguration
-
-        return new TagsPacket(entries);
-    }
 }

@@ -1,24 +1,29 @@
 package net.minestom.server.entity.metadata.animal.tameable;
 
 import net.minestom.server.sound.SoundEvent;
-import net.minestom.server.utils.validate.Check;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.Objects;
 
 record WolfSoundVariantImpl(
-        SoundEvent ambientSound,
-        SoundEvent deathSound,
-        SoundEvent growlSound,
-        SoundEvent hurtSound,
-        SoundEvent pantSound,
-        SoundEvent whineSound
+        WolfSoundVariant.WolfSoundSet adultSounds,
+        WolfSoundVariant.WolfSoundSet babySounds
 ) implements WolfSoundVariant {
 
     public WolfSoundVariantImpl {
-        Check.notNull(ambientSound, "Ambient sound");
-        Check.notNull(deathSound, "Death sound");
-        Check.notNull(growlSound, "Growl sound");
-        Check.notNull(hurtSound, "Hurt sound");
-        Check.notNull(pantSound, "Pant sound");
-        Check.notNull(whineSound, "Whine sound");
+        Objects.requireNonNull(adultSounds, "adultSounds");
+        Objects.requireNonNull(babySounds, "babySounds");
+    }
+
+    record WolfSoundSetImpl(
+            @Nullable SoundEvent ambientSound,
+            @Nullable SoundEvent deathSound,
+            @Nullable SoundEvent growlSound,
+            @Nullable SoundEvent hurtSound,
+            @Nullable SoundEvent pantSound,
+            @Nullable SoundEvent whineSound,
+            @Nullable SoundEvent stepSound
+    ) implements WolfSoundVariant.WolfSoundSet {
     }
 
 }

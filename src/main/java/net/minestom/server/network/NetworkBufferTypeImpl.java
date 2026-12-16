@@ -17,25 +17,59 @@ import net.minestom.server.utils.Either;
 import net.minestom.server.utils.MathUtils;
 import net.minestom.server.utils.Unit;
 import net.minestom.server.utils.json.JsonUtil;
-import net.minestom.server.utils.nbt.BinaryTagReader;
-import net.minestom.server.utils.nbt.BinaryTagWriter;
 import net.minestom.server.utils.validate.Check;
 import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.UnknownNullability;
 
 import java.io.DataInputStream;
-import java.io.IOException;
 import java.io.UTFDataFormatException;
 import java.nio.charset.StandardCharsets;
-import java.util.*;
+import java.util.Arrays;
+import java.util.BitSet;
+import java.util.EnumSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
+import java.util.UUID;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
-import static net.minestom.server.network.NetworkBuffer.*;
+import static net.minestom.server.network.NetworkBuffer.BOOLEAN;
+import static net.minestom.server.network.NetworkBuffer.BYTE;
+import static net.minestom.server.network.NetworkBuffer.BYTE_ARRAY;
+import static net.minestom.server.network.NetworkBuffer.DOUBLE;
+import static net.minestom.server.network.NetworkBuffer.FLOAT;
+import static net.minestom.server.network.NetworkBuffer.FixedBitSet;
+import static net.minestom.server.network.NetworkBuffer.FixedRawBytes;
+import static net.minestom.server.network.NetworkBuffer.FixedRawLongs;
+import static net.minestom.server.network.NetworkBuffer.INT;
+import static net.minestom.server.network.NetworkBuffer.LONG;
+import static net.minestom.server.network.NetworkBuffer.NBT;
+import static net.minestom.server.network.NetworkBuffer.UNTRUSTED_NBT;
+import static net.minestom.server.network.NetworkBuffer.RAW_BYTES;
+import static net.minestom.server.network.NetworkBuffer.RAW_LONGS;
+import static net.minestom.server.network.NetworkBuffer.SHORT;
+import static net.minestom.server.network.NetworkBuffer.STRING;
+import static net.minestom.server.network.NetworkBuffer.UNSIGNED_BYTE;
+import static net.minestom.server.network.NetworkBuffer.UNSIGNED_INT;
+import static net.minestom.server.network.NetworkBuffer.UNSIGNED_SHORT;
+import static net.minestom.server.network.NetworkBuffer.VAR_INT;
+import static net.minestom.server.network.NetworkBuffer.VAR_LONG;
 import static net.minestom.server.network.NetworkBufferImpl.impl;
 
-interface NetworkBufferTypeImpl<T> extends NetworkBuffer.Type<T> {
+interface NetworkBufferTypeImpl<T extends @UnknownNullability Object> extends NetworkBuffer.Type<T> {
     int SEGMENT_BITS = 0x7F;
     int CONTINUE_BIT = 0x80;
+    int MAX_INITIAL_COLLECTION_SIZE = 65_536;
+
+    private static int initialCollectionSize(NetworkBuffer buffer, int size) {
+        if (size == 0) return 0;
+        // Avoid reserving substantially more storage than the input currently
+        // available. Zero-byte element types still work because arrays grow.
+        final long inputBackedSize = Math.max(1, buffer.readableBytes());
+        return (int) Math.min(size, Math.min(MAX_INITIAL_COLLECTION_SIZE, inputBackedSize));
+    }
 
     record UnitType() implements NetworkBufferTypeImpl<Unit> {
         @Override
@@ -232,7 +266,7 @@ interface NetworkBufferTypeImpl<T> extends NetworkBuffer.Type<T> {
             long index = buffer.readIndex();
             // https://github.com/jvm-profiling-tools/async-profiler/blob/a38a375dc62b31a8109f3af97366a307abb0fe6f/src/converter/one/jfr/JfrReader.java#L393
             int result = 0;
-            for (int shift = 0; ; shift += 7) {
+            for (int shift = 0; shift <= 28; shift += 7) {
                 byte b = impl(buffer)._getByte(index++);
                 result |= (b & 0x7f) << shift;
                 if (b >= 0) {
@@ -240,6 +274,7 @@ interface NetworkBufferTypeImpl<T> extends NetworkBuffer.Type<T> {
                     return result;
                 }
             }
+            throw new IndexOutOfBoundsException("VarInt too long");
         }
     }
 
@@ -265,8 +300,8 @@ interface NetworkBufferTypeImpl<T> extends NetworkBuffer.Type<T> {
             buffer.ensureWritable(3);
             final long startIndex = buffer.writeIndex();
             var impl = impl(buffer);
-            impl._putByte(startIndex, (byte) (value & 0x7F | 0x80));
-            impl._putByte(startIndex + 1, (byte) ((value >>> 7) & 0x7F | 0x80));
+            impl._putByte(startIndex, (byte) ((value & 0x7F) | 0x80));
+            impl._putByte(startIndex + 1, (byte) (((value >>> 7) & 0x7F) | 0x80));
             impl._putByte(startIndex + 2, (byte) (value >>> 14));
             buffer.advanceWrite(3);
         }
@@ -290,7 +325,7 @@ interface NetworkBufferTypeImpl<T> extends NetworkBuffer.Type<T> {
                     buffer.advanceWrite(size + 1);
                     return;
                 }
-                impl(buffer)._putByte(buffer.writeIndex() + size, (byte) (value & SEGMENT_BITS | CONTINUE_BIT));
+                impl(buffer)._putByte(buffer.writeIndex() + size, (byte) ((value & SEGMENT_BITS) | CONTINUE_BIT));
                 size++;
                 // Note: >>> means that the sign bit is shifted with the rest of the number rather than being left alone
                 value >>>= 7;
@@ -309,7 +344,7 @@ interface NetworkBufferTypeImpl<T> extends NetworkBuffer.Type<T> {
                 value |= (long) (currentByte & SEGMENT_BITS) << position;
                 if ((currentByte & CONTINUE_BIT) == 0) break;
                 position += 7;
-                if (position >= 64) throw new RuntimeException("VarLong is too big");
+                if (position >= 64) throw new IndexOutOfBoundsException("VarLong is too big");
             }
             buffer.advanceRead(length);
             return value;
@@ -331,18 +366,150 @@ interface NetworkBufferTypeImpl<T> extends NetworkBuffer.Type<T> {
 
         @Override
         public byte[] read(NetworkBuffer buffer) {
-            long length = buffer.readableBytes();
-            if (this.length != -1) {
-                length = Math.min(length, this.length);
-            }
-            if (length == 0) return new byte[0];
-            assert length > 0 : "Invalid remaining: " + length;
-
-            final int arrayLength = Math.toIntExact(length);
-            final byte[] bytes = new byte[arrayLength];
+            final long readable = buffer.readableBytes();
+            final int count = length != -1 ? length : Math.toIntExact(readable);
+            assert count >= 0 : "Invalid count: " + count;
+            if (count > readable) // count == byteLength
+                throw new IndexOutOfBoundsException("Buffer needs " + count + " bytes to read, found " + readable);
+            final byte[] bytes = new byte[count];
             impl(buffer)._getBytes(buffer.readIndex(), bytes);
-            buffer.advanceRead(arrayLength);
+            buffer.advanceRead(count);
             return bytes;
+        }
+    }
+
+    record RawShortsType(int length) implements NetworkBufferTypeImpl<short[]> {
+        @Override
+        public void write(NetworkBuffer buffer, short[] value) {
+            if (length != -1 && value.length != length) {
+                throw new IllegalArgumentException("Invalid length: " + value.length + " != " + length);
+            }
+            final long byteLength = (long) value.length * Short.BYTES;
+            buffer.ensureWritable(byteLength);
+            impl(buffer)._putShorts(buffer.writeIndex(), value);
+            buffer.advanceWrite(byteLength);
+        }
+
+        @Override
+        public short[] read(NetworkBuffer buffer) {
+            final long readable = buffer.readableBytes();
+            final int count = length != -1 ? length : Math.toIntExact(readable / Short.BYTES);
+            assert count >= 0 : "Invalid count: " + count;
+            final long byteLength = (long) count * Short.BYTES;
+            if (byteLength > readable)
+                throw new IndexOutOfBoundsException("Buffer needs " + byteLength + " bytes to read, found " + readable);
+            final short[] values = new short[count];
+            impl(buffer)._getShorts(buffer.readIndex(), values);
+            buffer.advanceRead(byteLength);
+            return values;
+        }
+    }
+
+    record RawIntsType(int length) implements NetworkBufferTypeImpl<int[]> {
+        @Override
+        public void write(NetworkBuffer buffer, int[] value) {
+            if (length != -1 && value.length != length) {
+                throw new IllegalArgumentException("Invalid length: " + value.length + " != " + length);
+            }
+            final long byteLength = (long) value.length * Integer.BYTES;
+            buffer.ensureWritable(byteLength);
+            impl(buffer)._putInts(buffer.writeIndex(), value);
+            buffer.advanceWrite(byteLength);
+        }
+
+        @Override
+        public int[] read(NetworkBuffer buffer) {
+            final long readable = buffer.readableBytes();
+            final int count = length != -1 ? length : Math.toIntExact(readable / Integer.BYTES);
+            assert count >= 0 : "Invalid count: " + count;
+            final long byteLength = (long) count * Integer.BYTES;
+            if (byteLength > readable)
+                throw new IndexOutOfBoundsException("Buffer needs " + byteLength + " bytes to read, found " + readable);
+            final int[] values = new int[count];
+            impl(buffer)._getInts(buffer.readIndex(), values);
+            buffer.advanceRead(byteLength);
+            return values;
+        }
+    }
+
+    record RawLongsType(int length) implements NetworkBufferTypeImpl<long[]> {
+        @Override
+        public void write(NetworkBuffer buffer, long[] value) {
+            if (length != -1 && value.length != length) {
+                throw new IllegalArgumentException("Invalid length: " + value.length + " != " + length);
+            }
+            final long byteLength = (long) value.length * Long.BYTES;
+            buffer.ensureWritable(byteLength);
+            impl(buffer)._putLongs(buffer.writeIndex(), value);
+            buffer.advanceWrite(byteLength);
+        }
+
+        @Override
+        public long[] read(NetworkBuffer buffer) {
+            final long readable = buffer.readableBytes();
+            final int count = length != -1 ? length : Math.toIntExact(readable / Long.BYTES);
+            assert count >= 0 : "Invalid count: " + count;
+            final long byteLength = (long) count * Long.BYTES;
+            if (byteLength > readable)
+                throw new IndexOutOfBoundsException("Buffer needs " + byteLength + " bytes to read, found " + readable);
+            final long[] values = new long[count];
+            impl(buffer)._getLongs(buffer.readIndex(), values);
+            buffer.advanceRead(byteLength);
+            return values;
+        }
+    }
+
+    record RawFloatsType(int length) implements NetworkBufferTypeImpl<float[]> {
+        @Override
+        public void write(NetworkBuffer buffer, float[] value) {
+            if (length != -1 && value.length != length) {
+                throw new IllegalArgumentException("Invalid length: " + value.length + " != " + length);
+            }
+            final long byteLength = (long) value.length * Float.BYTES;
+            buffer.ensureWritable(byteLength);
+            impl(buffer)._putFloats(buffer.writeIndex(), value);
+            buffer.advanceWrite(byteLength);
+        }
+
+        @Override
+        public float[] read(NetworkBuffer buffer) {
+            final long readable = buffer.readableBytes();
+            final int count = length != -1 ? length : Math.toIntExact(readable / Float.BYTES);
+            assert count >= 0 : "Invalid count: " + count;
+            final long byteLength = (long) count * Float.BYTES;
+            if (byteLength > readable)
+                throw new IndexOutOfBoundsException("Buffer needs " + byteLength + " bytes to read, found " + readable);
+            final float[] values = new float[count];
+            impl(buffer)._getFloats(buffer.readIndex(), values);
+            buffer.advanceRead(byteLength);
+            return values;
+        }
+    }
+
+    record RawDoublesType(int length) implements NetworkBufferTypeImpl<double[]> {
+        @Override
+        public void write(NetworkBuffer buffer, double[] value) {
+            if (length != -1 && value.length != length) {
+                throw new IllegalArgumentException("Invalid length: " + value.length + " != " + length);
+            }
+            final long byteLength = (long) value.length * Double.BYTES;
+            buffer.ensureWritable(byteLength);
+            impl(buffer)._putDoubles(buffer.writeIndex(), value);
+            buffer.advanceWrite(byteLength);
+        }
+
+        @Override
+        public double[] read(NetworkBuffer buffer) {
+            final long readable = buffer.readableBytes();
+            final int count = length != -1 ? length : Math.toIntExact(readable / Double.BYTES);
+            assert count >= 0 : "Invalid count: " + count;
+            final long byteLength = (long) count * Double.BYTES;
+            if (byteLength > readable)
+                throw new IndexOutOfBoundsException("Buffer needs " + byteLength + " bytes to read, found " + readable);
+            final double[] values = new double[count];
+            impl(buffer)._getDoubles(buffer.readIndex(), values);
+            buffer.advanceRead(byteLength);
+            return values;
         }
     }
 
@@ -381,28 +548,6 @@ interface NetworkBufferTypeImpl<T> extends NetworkBuffer.Type<T> {
         }
     }
 
-    record NbtType() implements NetworkBufferTypeImpl<BinaryTag> {
-        @Override
-        public void write(NetworkBuffer buffer, BinaryTag value) {
-            BinaryTagWriter nbtWriter = impl(buffer).nbtWriter();
-            try {
-                nbtWriter.writeNameless(value);
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
-        }
-
-        @Override
-        public BinaryTag read(NetworkBuffer buffer) {
-            BinaryTagReader nbtReader = impl(buffer).nbtReader();
-            try {
-                return nbtReader.readNameless();
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
-        }
-    }
-
     record BlockPositionType() implements NetworkBufferTypeImpl<Point> {
         @Override
         public void write(NetworkBuffer buffer, Point value) {
@@ -428,8 +573,9 @@ interface NetworkBufferTypeImpl<T> extends NetworkBuffer.Type<T> {
     record JsonComponentType() implements NetworkBufferTypeImpl<Component> {
         @Override
         public void write(NetworkBuffer buffer, Component value) {
-            final Transcoder<JsonElement> coder = buffer.registries() != null
-                    ? new RegistryTranscoder<>(Transcoder.JSON, buffer.registries())
+            final Registries registries = buffer.registries();
+            final Transcoder<JsonElement> coder = registries != null
+                    ? new RegistryTranscoder<>(Transcoder.JSON, registries)
                     : Transcoder.JSON;
             final String json = JsonUtil.toJson(Codec.COMPONENT.encode(coder, value).orElseThrow());
             buffer.write(STRING, json);
@@ -437,8 +583,9 @@ interface NetworkBufferTypeImpl<T> extends NetworkBuffer.Type<T> {
 
         @Override
         public Component read(NetworkBuffer buffer) {
-            final Transcoder<JsonElement> coder = buffer.registries() != null
-                    ? new RegistryTranscoder<>(Transcoder.JSON, buffer.registries())
+            final Registries registries = buffer.registries();
+            final Transcoder<JsonElement> coder = registries != null
+                    ? new RegistryTranscoder<>(Transcoder.JSON, registries)
                     : Transcoder.JSON;
             final JsonElement json = JsonUtil.fromJson(buffer.read(STRING));
             return Codec.COMPONENT.decode(coder, json).orElseThrow();
@@ -447,13 +594,13 @@ interface NetworkBufferTypeImpl<T> extends NetworkBuffer.Type<T> {
 
     record UUIDType() implements NetworkBufferTypeImpl<UUID> {
         @Override
-        public void write(NetworkBuffer buffer, java.util.UUID value) {
+        public void write(NetworkBuffer buffer, UUID value) {
             buffer.write(LONG, value.getMostSignificantBits());
             buffer.write(LONG, value.getLeastSignificantBits());
         }
 
         @Override
-        public java.util.UUID read(NetworkBuffer buffer) {
+        public UUID read(NetworkBuffer buffer) {
             final long mostSignificantBits = buffer.read(LONG);
             final long leastSignificantBits = buffer.read(LONG);
             return new UUID(mostSignificantBits, leastSignificantBits);
@@ -491,9 +638,6 @@ interface NetworkBufferTypeImpl<T> extends NetworkBuffer.Type<T> {
         @Override
         public byte[] read(NetworkBuffer buffer) {
             final int length = buffer.read(VAR_INT);
-            if (length == 0) return new byte[0];
-            final long remaining = buffer.readableBytes();
-            Check.argCondition(length > remaining, "String is too long (length: {0}, readable: {1})", length, remaining);
             return buffer.read(FixedRawBytes(length));
         }
     }
@@ -502,15 +646,13 @@ interface NetworkBufferTypeImpl<T> extends NetworkBuffer.Type<T> {
         @Override
         public void write(NetworkBuffer buffer, long[] value) {
             buffer.write(VAR_INT, value.length);
-            for (long l : value) buffer.write(LONG, l);
+            buffer.write(RAW_LONGS, value);
         }
 
         @Override
         public long[] read(NetworkBuffer buffer) {
             final int length = buffer.read(VAR_INT);
-            final long[] longs = new long[length];
-            for (int i = 0; i < length; i++) longs[i] = buffer.read(LONG);
-            return longs;
+            return buffer.read(FixedRawLongs(length));
         }
     }
 
@@ -634,7 +776,7 @@ interface NetworkBufferTypeImpl<T> extends NetworkBuffer.Type<T> {
             } else {
                 long i = MathUtils.ceilLong(max);
                 boolean hasContinuation = (i & SCALE_BITS_MASK) != i;
-                long flags = hasContinuation ? i & SCALE_BITS_MASK | CONTINUATION_FLAG : i;
+                long flags = hasContinuation ? (i & SCALE_BITS_MASK) | CONTINUATION_FLAG : i;
                 long px = pack(x / i) << X_OFFSET;
                 long py = pack(y / i) << Y_OFFSET;
                 long pz = pack(z / i) << Z_OFFSET;
@@ -680,43 +822,32 @@ interface NetworkBufferTypeImpl<T> extends NetworkBuffer.Type<T> {
         }
     }
 
-    record QuaternionType() implements NetworkBufferTypeImpl<float[]> {
-        @Override
-        public void write(NetworkBuffer buffer, float[] value) {
-            buffer.write(FLOAT, value[0]);
-            buffer.write(FLOAT, value[1]);
-            buffer.write(FLOAT, value[2]);
-            buffer.write(FLOAT, value[3]);
-        }
-
-        @Override
-        public float[] read(NetworkBuffer buffer) {
-            final float x = buffer.read(FLOAT);
-            final float y = buffer.read(FLOAT);
-            final float z = buffer.read(FLOAT);
-            final float w = buffer.read(FLOAT);
-            return new float[]{x, y, z, w};
-        }
-    }
-
     // Combinators
 
     record EnumSetType<E extends Enum<E>>(Class<E> enumType,
-                                          E[] values) implements NetworkBufferTypeImpl<EnumSet<E>> {
+                                          E[] values, NetworkBuffer.Type<BitSet> bitSetType) implements NetworkBuffer.Type<EnumSet<E>> {
+        public EnumSetType {
+            Objects.requireNonNull(enumType, "enumType");
+            Objects.requireNonNull(values, "values");
+            Objects.requireNonNull(bitSetType, "bitSetType");
+        }
+
+        public EnumSetType(Class<E> enumClass, E[] values) {
+            this(enumClass, values, FixedBitSet(values.length));
+        }
+
         @Override
         public void write(NetworkBuffer buffer, EnumSet<E> value) {
             BitSet bitSet = new BitSet(values.length);
             for (int i = 0; i < values.length; ++i) {
                 bitSet.set(i, value.contains(values[i]));
             }
-            final byte[] array = bitSet.toByteArray();
-            buffer.write(RAW_BYTES, array);
+            bitSetType.write(buffer, bitSet);
         }
 
         @Override
         public EnumSet<E> read(NetworkBuffer buffer) {
-            final byte[] array = buffer.read(FixedRawBytes((values.length + 7) / 8));
-            BitSet bitSet = BitSet.valueOf(array);
+            final BitSet bitSet = bitSetType.read(buffer);
             EnumSet<E> enumSet = EnumSet.noneOf(enumType);
             for (int i = 0; i < values.length; ++i) {
                 if (bitSet.get(i)) {
@@ -727,39 +858,50 @@ interface NetworkBufferTypeImpl<T> extends NetworkBuffer.Type<T> {
         }
     }
 
-    record FixedBitSetType(int length) implements NetworkBufferTypeImpl<BitSet> {
+    record FixedBitSetType(int length, NetworkBuffer.Type<byte[]> arrayType) implements NetworkBuffer.Type<BitSet> {
+        public FixedBitSetType {
+            Check.argCondition(length < 0, "Length is negative found {0}", length);
+            Objects.requireNonNull(arrayType, "arrayType");
+        }
+
+        public FixedBitSetType(int length) {
+            this(length, FixedRawBytes((length + 7) / Long.BYTES));
+        }
+
         @Override
         public void write(NetworkBuffer buffer, BitSet value) {
-            final int setLength = value.length();
-            if (setLength > length) {
-                throw new IllegalArgumentException("BitSet is larger than expected size (" + setLength + ">" + length + ")");
-            } else {
-                final byte[] array = value.toByteArray();
-                buffer.write(RAW_BYTES, array);
+            if (value.length() > length) {
+                throw new IllegalArgumentException("BitSet is larger than expected size (" + value.length() + ">" + length + ")");
             }
+            byte[] array = value.toByteArray();
+            final int length = (this.length + 7) / Long.BYTES;
+            if (array.length != length) {
+                array = Arrays.copyOf(array, length);
+            }
+            arrayType.write(buffer, array);
         }
 
         @Override
         public BitSet read(NetworkBuffer buffer) {
-            final byte[] array = buffer.read(FixedRawBytes((length + 7) / 8));
+            final byte[] array = arrayType.read(buffer);
             return BitSet.valueOf(array);
         }
     }
 
-    record OptionalType<T>(Type<T> parent) implements NetworkBufferTypeImpl<@Nullable T> {
+    record OptionalType<T>(NetworkBuffer.Type<T> parent) implements NetworkBufferTypeImpl<@Nullable T> {
         @Override
-        public void write(NetworkBuffer buffer, T value) {
+        public void write(NetworkBuffer buffer, @Nullable T value) {
             buffer.write(BOOLEAN, value != null);
             if (value != null) buffer.write(parent, value);
         }
 
         @Override
-        public T read(NetworkBuffer buffer) {
+        public @Nullable T read(NetworkBuffer buffer) {
             return buffer.read(BOOLEAN) ? buffer.read(parent) : null;
         }
     }
 
-    record LengthPrefixedType<T>(Type<T> parent, int maxLength) implements NetworkBufferTypeImpl<T> {
+    record LengthPrefixedType<T>(NetworkBuffer.Type<T> parent, int maxLength) implements NetworkBufferTypeImpl<T> {
         @Override
         public void write(NetworkBuffer buffer, T value) {
             // Write to another buffer and copy (kinda inefficient, but currently unused serverside so its ok for now)
@@ -781,9 +923,27 @@ interface NetworkBufferTypeImpl<T> extends NetworkBuffer.Type<T> {
         }
     }
 
-    final class LazyType<T> implements NetworkBufferTypeImpl<T> {
+    record MaxLength<T>(NetworkBuffer.Type<T> parent, long maxLength) implements NetworkBufferTypeImpl<T> {
+        @Override
+        public void write(NetworkBuffer buffer, T value) {
+            final long length = parent.sizeOf(value, buffer.registries());
+            Check.argCondition(length > maxLength, "Value is too long (length: {0}, max: {1})", length, maxLength);
+            buffer.write(parent, value);
+        }
+
+        @Override
+        public T read(NetworkBuffer buffer) {
+            final long index = buffer.readIndex();
+            final T value = parent.read(buffer);
+            final long length = buffer.readIndex() - index;
+            Check.argCondition(length > maxLength, "Value is too long (length: {0}, max: {1})", length, maxLength);
+            return value;
+        }
+    }
+
+    final class LazyType<T extends @UnknownNullability Object> implements NetworkBufferTypeImpl<T> {
         private final Supplier<NetworkBuffer.Type<T>> supplier;
-        private Type<T> type;
+        private @Nullable NetworkBuffer.Type<T> type;
 
         public LazyType(Supplier<NetworkBuffer.Type<T>> supplier) {
             this.supplier = supplier;
@@ -798,14 +958,33 @@ interface NetworkBufferTypeImpl<T> extends NetworkBuffer.Type<T> {
         @Override
         public T read(NetworkBuffer buffer) {
             if (type == null) type = supplier.get();
-            return null;
+            return type.read(buffer);
         }
     }
 
-    record TypedNbtType<T>(Codec<T> nbtType) implements NetworkBufferTypeImpl<T> {
+    final class RecursiveType<T extends @UnknownNullability Object> implements NetworkBufferTypeImpl<T> {
+        final NetworkBuffer.Type<T> delegate;
+
+        public RecursiveType(Function<? super NetworkBuffer.Type<T>, ? extends NetworkBuffer.Type<T>> self) {
+            Objects.requireNonNull(self, "self");
+            this.delegate = Objects.requireNonNull(self.apply(this), "delegate");
+        }
+
         @Override
         public void write(NetworkBuffer buffer, T value) {
-            final Registries registries = impl(buffer).registries;
+            delegate.write(buffer, value);
+        }
+
+        @Override
+        public T read(NetworkBuffer buffer) {
+            return delegate.read(buffer);
+        }
+    }
+
+    record TypedNbtType<T extends @UnknownNullability Object>(Codec<T> nbtType) implements NetworkBufferTypeImpl<T> {
+        @Override
+        public void write(NetworkBuffer buffer, T value) {
+            final Registries registries = buffer.registries();
             Check.stateCondition(registries == null, "Buffer does not have registries");
             final Result<BinaryTag> result = nbtType.encode(new RegistryTranscoder<>(Transcoder.NBT, registries), value);
             switch (result) {
@@ -816,9 +995,9 @@ interface NetworkBufferTypeImpl<T> extends NetworkBuffer.Type<T> {
 
         @Override
         public T read(NetworkBuffer buffer) {
-            final Registries registries = impl(buffer).registries;
+            final Registries registries = buffer.registries();
             Check.stateCondition(registries == null, "Buffer does not have registries");
-            final Result<T> result = nbtType.decode(new RegistryTranscoder<>(Transcoder.NBT, registries), buffer.read(NBT));
+            final Result<T> result = nbtType.decode(new RegistryTranscoder<>(Transcoder.NBT, registries), buffer.read(UNTRUSTED_NBT));
             return switch (result) {
                 case Result.Ok(T value) -> value;
                 case Result.Error(String message) -> throw new IllegalArgumentException("Invalid NBT tag: " + message);
@@ -852,8 +1031,8 @@ interface NetworkBufferTypeImpl<T> extends NetworkBuffer.Type<T> {
         }
     }
 
-    record TransformType<T, S>(Type<T> parent, Function<T, S> to,
-                               Function<S, T> from) implements NetworkBufferTypeImpl<S> {
+    record TransformType<T, S>(NetworkBuffer.Type<T> parent, Function<? super T, ? extends S> to,
+                               Function<? super S, ? extends T> from) implements NetworkBufferTypeImpl<S> {
         @Override
         public void write(NetworkBuffer buffer, S value) {
             parent.write(buffer, from.apply(value));
@@ -865,7 +1044,7 @@ interface NetworkBufferTypeImpl<T> extends NetworkBuffer.Type<T> {
         }
     }
 
-    record MapType<K, V>(Type<K> parent, NetworkBuffer.Type<V> valueType,
+    record MapType<K, V>(NetworkBuffer.Type<K> parent, NetworkBuffer.Type<V> valueType,
                          int maxSize) implements NetworkBufferTypeImpl<Map<K, V>> {
         @Override
         public void write(NetworkBuffer buffer, Map<K, V> map) {
@@ -880,10 +1059,17 @@ interface NetworkBufferTypeImpl<T> extends NetworkBuffer.Type<T> {
         @Override
         public Map<K, V> read(NetworkBuffer buffer) {
             final int size = buffer.read(VAR_INT);
-            Check.argCondition(size > maxSize, "Map size ({0}) is higher than the maximum allowed size ({1})", size, maxSize);
-            K[] keys = (K[]) new Object[size];
-            V[] values = (V[]) new Object[size];
+            Check.argCondition(size < 0 || size > maxSize,
+                    "Map size ({0}) is outside the allowed range (0-{1})", size, maxSize);
+            final int initialSize = initialCollectionSize(buffer, size);
+            K[] keys = (K[]) new Object[initialSize];
+            V[] values = (V[]) new Object[initialSize];
             for (int i = 0; i < size; i++) {
+                if (i == keys.length) {
+                    final int newSize = (int) Math.min(size, (long) keys.length * 2);
+                    keys = Arrays.copyOf(keys, newSize);
+                    values = Arrays.copyOf(values, newSize);
+                }
                 keys[i] = buffer.read(parent);
                 values[i] = buffer.read(valueType);
             }
@@ -891,9 +1077,9 @@ interface NetworkBufferTypeImpl<T> extends NetworkBuffer.Type<T> {
         }
     }
 
-    record ListType<T>(Type<T> parent, int maxSize) implements NetworkBufferTypeImpl<List<T>> {
+    record ListType<T>(NetworkBuffer.Type<T> parent, int maxSize) implements NetworkBufferTypeImpl<@UnknownNullability List<T>> {
         @Override
-        public void write(NetworkBuffer buffer, List<T> values) {
+        public void write(NetworkBuffer buffer, @UnknownNullability List<T> values) {
             if (values == null) {
                 buffer.write(BYTE, (byte) 0);
                 return;
@@ -906,16 +1092,23 @@ interface NetworkBufferTypeImpl<T> extends NetworkBuffer.Type<T> {
         @Override
         public List<T> read(NetworkBuffer buffer) {
             final int size = buffer.read(VAR_INT);
-            Check.argCondition(size > maxSize, "Collection size ({0}) is higher than the maximum allowed size ({1})", size, maxSize);
-            T[] values = (T[]) new Object[size];
-            for (int i = 0; i < size; i++) values[i] = buffer.read(parent);
+            Check.argCondition(size < 0 || size > maxSize,
+                    "Collection size ({0}) is outside the allowed range (0-{1})", size, maxSize);
+            T[] values = (T[]) new Object[initialCollectionSize(buffer, size)];
+            for (int i = 0; i < size; i++) {
+                if (i == values.length) {
+                    final int newSize = (int) Math.min(size, (long) values.length * 2);
+                    values = Arrays.copyOf(values, newSize);
+                }
+                values[i] = buffer.read(parent);
+            }
             return List.of(values);
         }
     }
 
-    record SetType<T>(Type<T> parent, int maxSize) implements NetworkBufferTypeImpl<Set<T>> {
+    record SetType<T>(NetworkBuffer.Type<T> parent, int maxSize) implements NetworkBufferTypeImpl<@UnknownNullability Set<T>> {
         @Override
-        public void write(NetworkBuffer buffer, Set<T> values) {
+        public void write(NetworkBuffer buffer, @UnknownNullability Set<T> values) {
             if (values == null) {
                 buffer.write(BYTE, (byte) 0);
                 return;
@@ -928,19 +1121,27 @@ interface NetworkBufferTypeImpl<T> extends NetworkBuffer.Type<T> {
         @Override
         public Set<T> read(NetworkBuffer buffer) {
             final int size = buffer.read(VAR_INT);
-            Check.argCondition(size > maxSize, "Collection size ({0}) is higher than the maximum allowed size ({1})", size, maxSize);
-            T[] values = (T[]) new Object[size];
-            for (int i = 0; i < size; i++) values[i] = buffer.read(parent);
+            Check.argCondition(size < 0 || size > maxSize,
+                    "Collection size ({0}) is outside the allowed range (0-{1})", size, maxSize);
+            T[] values = (T[]) new Object[initialCollectionSize(buffer, size)];
+            for (int i = 0; i < size; i++) {
+                if (i == values.length) {
+                    final int newSize = (int) Math.min(size, (long) values.length * 2);
+                    values = Arrays.copyOf(values, newSize);
+                }
+                values[i] = buffer.read(parent);
+            }
             return Set.of(values);
         }
     }
 
-    record UnionType<T, K, TR extends T>(
-            Type<K> keyType, Function<T, ? extends K> keyFunc,
-            Function<K, NetworkBuffer.Type<TR>> serializers
+    record UnionType<T, K>(
+            NetworkBuffer.Type<K> keyType, Function<? super T, ? extends K> keyFunc,
+            Function<? super K, NetworkBuffer.Type<? extends T>> serializers
     ) implements NetworkBufferTypeImpl<T> {
 
-        @SuppressWarnings("unchecked") // Much nicer than using the correct wildcard type for returns, pretty much ensuring T has subtypes already.
+        @SuppressWarnings("unchecked")
+        // Much nicer than using the correct wildcard type for returns, pretty much ensuring T has subtypes already.
         @Override
         public void write(NetworkBuffer buffer, T value) {
             final K key = keyFunc.apply(value);
@@ -948,13 +1149,45 @@ interface NetworkBufferTypeImpl<T> extends NetworkBuffer.Type<T> {
             var serializer = serializers.apply(key);
             if (serializer == null)
                 throw new UnsupportedOperationException("Unrecognized type: " + key);
-            serializer.write(buffer, (TR) value);
+            ((NetworkBuffer.Type<T>) serializer).write(buffer, value);
         }
 
         @Override
         public T read(NetworkBuffer buffer) {
             final K key = buffer.read(keyType);
             var serializer = serializers.apply(key);
+            if (serializer == null) throw new UnsupportedOperationException("Unrecognized type: " + key);
+            return serializer.read(buffer);
+        }
+    }
+
+    record TaggedType<T extends @UnknownNullability Object, D>(
+            NetworkBuffer.Type<D> discriminatorType, Function<? super T, ? extends D> discriminatorFromValue,
+            Map<? super D, NetworkBuffer.Type<? extends T>> serializerMap, @Nullable NetworkBuffer.Type<? extends T> fallback
+    ) implements NetworkBufferTypeImpl<T> {
+        public TaggedType {
+            Objects.requireNonNull(discriminatorType, "discriminatorType");
+            Objects.requireNonNull(discriminatorFromValue, "discriminatorFromValue");
+            serializerMap = Map.copyOf(serializerMap);
+        }
+
+        @SuppressWarnings("unchecked") // Likely fine here
+        @Override
+        public void write(NetworkBuffer buffer, T value) {
+            final D key = discriminatorFromValue.apply(value);
+            buffer.write(discriminatorType, key);
+            var serializer = serializerMap.get(key);
+            if (serializer == null) serializer = fallback;
+            if (serializer == null)
+                throw new UnsupportedOperationException("Unrecognized type: " + key);
+            ((NetworkBuffer.Type<T>) serializer).write(buffer, value);
+        }
+
+        @Override
+        public T read(NetworkBuffer buffer) {
+            final D key = buffer.read(discriminatorType);
+            var serializer = serializerMap.get(key);
+            if (serializer == null) serializer = fallback;
             if (serializer == null) throw new UnsupportedOperationException("Unrecognized type: " + key);
             return serializer.read(buffer);
         }
@@ -1077,7 +1310,7 @@ interface NetworkBufferTypeImpl<T> extends NetworkBuffer.Type<T> {
         }
     }
 
-    static <T> long sizeOf(Type<T> type, T value, Registries registries) {
+    static <T> long sizeOf(NetworkBuffer.Type<T> type, T value, @Nullable Registries registries) {
         NetworkBuffer buffer = NetworkBufferImpl.dummy(registries);
         type.write(buffer, value);
         return buffer.writeIndex();

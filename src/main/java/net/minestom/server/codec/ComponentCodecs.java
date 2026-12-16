@@ -2,26 +2,42 @@ package net.minestom.server.codec;
 
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.nbt.BinaryTag;
-import net.kyori.adventure.nbt.CompoundBinaryTag;
-import net.kyori.adventure.text.*;
+import net.kyori.adventure.nbt.api.BinaryTagHolder;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.KeybindComponent;
+import net.kyori.adventure.text.NBTComponent;
+import net.kyori.adventure.text.ObjectComponent;
+import net.kyori.adventure.text.ScoreComponent;
+import net.kyori.adventure.text.SelectorComponent;
+import net.kyori.adventure.text.TextComponent;
+import net.kyori.adventure.text.TranslatableComponent;
+import net.kyori.adventure.text.TranslationArgument;
 import net.kyori.adventure.text.event.ClickEvent;
+import net.kyori.adventure.text.event.DataComponentValue;
+import net.kyori.adventure.text.event.DataComponentValueConverterRegistry;
 import net.kyori.adventure.text.event.HoverEvent;
-import net.kyori.adventure.text.format.*;
+import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.format.ShadowColor;
+import net.kyori.adventure.text.format.Style;
+import net.kyori.adventure.text.format.TextColor;
+import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.object.ObjectContents;
 import net.kyori.adventure.text.object.PlayerHeadObjectContents;
 import net.kyori.adventure.text.object.SpriteObjectContents;
 import net.minestom.server.adventure.MinestomAdventure;
+import net.minestom.server.adventure.MinestomDataComponentValue;
 import net.minestom.server.codec.Transcoder.MapBuilder;
 import net.minestom.server.codec.Transcoder.MapLike;
+import net.minestom.server.component.DataComponent;
+import net.minestom.server.component.DataComponentMap;
 import net.minestom.server.dialog.Dialog;
-import net.minestom.server.network.player.GameProfile;
 import net.minestom.server.network.player.ResolvableProfile;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Collection;
+import java.util.HashMap;
 import java.util.List;
-import java.util.UUID;
+import java.util.Map;
 
 /**
  * Used internally to hold component codecs
@@ -52,7 +68,7 @@ public final class ComponentCodecs {
         public <D> Result<D> encode(Transcoder<D> coder, @Nullable TextColor value) {
             if (value == null) return new Result.Error<>("null");
             if (value instanceof NamedTextColor namedColor)
-                return new Result.Ok<>(coder.createString(namedColor.toString()));
+                return new Result.Ok<>(coder.createString(namedColor.name()));
             return new Result.Ok<>(coder.createString(value.asHexString()));
         }
     };
@@ -67,65 +83,75 @@ public final class ComponentCodecs {
         };
     }
 
-    public static final StructCodec<ClickEvent> CLICK_EVENT = new StructCodec<>() {
-        private static final Codec<ClickEvent.Action> ACTION_CODEC = Codec.Enum(ClickEvent.Action.class);
+    private static List<Component> extractTranslatableComponents(final TranslatableComponent component) {
+        final List<TranslationArgument> arguments = component.arguments();
+        if (arguments.isEmpty()) return List.of();
+        Component[] components = new Component[arguments.size()];
+        for (int i = 0; i < components.length; i++) {
+            components[i] = arguments.get(i).asComponent();
+        }
+        return List.of(components);
+    }
+
+    public static final StructCodec<ClickEvent<?>> CLICK_EVENT = new StructCodec<>() {
+        private static final Codec<ClickEvent.Action<?>> ACTION_CODEC = Codec.STRING.transform(ClickEvent.Action.NAMES::value, ClickEvent.Action::name);
 
         @Override
-        public <D> Result<ClickEvent> decodeFromMap(Transcoder<D> coder, MapLike<D> map) {
-            final Result<ClickEvent.Action> actionResult = map.getValue("action").map(value -> ACTION_CODEC.decode(coder, value));
+        public <D> Result<ClickEvent<?>> decodeFromMap(Transcoder<D> coder, MapLike<D> map) {
+            final Result<ClickEvent.Action<?>> actionResult = map.getValue("action").map(value -> ACTION_CODEC.decode(coder, value));
             if (!(actionResult instanceof Result.Ok(var action)))
                 return actionResult.cast();
 
             return switch (action) {
-                case OPEN_URL -> map.getValue("url").map(value -> Codec.STRING.decode(coder, value))
+                case ClickEvent.Action.OpenUrl _ -> map.getValue("url").map(value -> Codec.STRING.decode(coder, value))
                         .mapResult(ClickEvent::openUrl);
-                case OPEN_FILE -> map.getValue("path").map(value -> Codec.STRING.decode(coder, value))
+                case ClickEvent.Action.OpenFile _ -> map.getValue("path").map(value -> Codec.STRING.decode(coder, value))
                         .mapResult(ClickEvent::openFile);
-                case RUN_COMMAND -> map.getValue("command").map(value -> Codec.STRING.decode(coder, value))
+                case ClickEvent.Action.RunCommand _ -> map.getValue("command").map(value -> Codec.STRING.decode(coder, value))
                         .mapResult(ClickEvent::runCommand);
-                case SUGGEST_COMMAND -> map.getValue("command").map(value -> Codec.STRING.decode(coder, value))
+                case ClickEvent.Action.SuggestCommand _ -> map.getValue("command").map(value -> Codec.STRING.decode(coder, value))
                         .mapResult(ClickEvent::suggestCommand);
-                case CHANGE_PAGE -> map.getValue("page").map(value -> Codec.INT.decode(coder, value))
+                case ClickEvent.Action.ChangePage _ -> map.getValue("page").map(value -> Codec.INT.decode(coder, value))
                         .mapResult(ClickEvent::changePage);
-                case COPY_TO_CLIPBOARD -> map.getValue("value").map(value -> Codec.STRING.decode(coder, value))
+                case ClickEvent.Action.CopyToClipboard _ -> map.getValue("value").map(value -> Codec.STRING.decode(coder, value))
                         .mapResult(ClickEvent::copyToClipboard);
-                case SHOW_DIALOG -> map.getValue("dialog").map(value -> Dialog.CODEC.decode(coder, value))
+                case ClickEvent.Action.ShowDialog _ -> map.getValue("dialog").map(value -> Dialog.CODEC.decode(coder, value))
                         .mapResult(dialog -> ClickEvent.showDialog(Dialog.wrap(dialog)));
-                case CUSTOM -> {
+                case ClickEvent.Action.Custom _ -> {
                     final Result<Key> idResult = map.getValue("id").map(value -> Codec.KEY.decode(coder, value));
                     if (!(idResult instanceof Result.Ok(Key id)))
                         yield idResult.cast();
 
-                    BinaryTag payload = CompoundBinaryTag.empty(); // Default to empty. It is optional technically, but adventure does not support that.
+                    BinaryTagHolder payloadHolder = null;
                     if (map.hasValue("payload")) {
                         final Result<BinaryTag> payloadResult = map.getValue("payload")
                                 .map(value -> Codec.RAW_VALUE.decode(coder, value))
                                 .map(value -> value.convertTo(Transcoder.NBT));
                         if (!(payloadResult instanceof Result.Ok(BinaryTag rawValue)))
                             yield payloadResult.cast();
-                        payload = rawValue;
+                        payloadHolder = MinestomAdventure.wrapNbt(rawValue);
                     }
 
-                    yield new Result.Ok<>(ClickEvent.custom(id, MinestomAdventure.wrapNbt(payload)));
+                    yield new Result.Ok<>(ClickEvent.custom(id, payloadHolder));
                 }
             };
         }
 
         @Override
-        public <D> Result<D> encodeToMap(Transcoder<D> coder, ClickEvent value, MapBuilder<D> map) {
+        public <D> Result<D> encodeToMap(Transcoder<D> coder, ClickEvent<?> value, MapBuilder<D> map) {
             final Result<D> actionResult = ACTION_CODEC.encode(coder, value.action());
             if (!(actionResult instanceof Result.Ok(D actionValue)))
                 return actionResult.cast();
             map.put("action", actionValue);
 
             return encodePayload(coder, switch (value.action()) {
-                case OPEN_URL -> "url";
-                case OPEN_FILE -> "path";
-                case RUN_COMMAND, SUGGEST_COMMAND -> "command";
-                case CHANGE_PAGE -> "page";
-                case COPY_TO_CLIPBOARD -> "value";
-                case SHOW_DIALOG -> "dialog";
-                case CUSTOM -> "__IGNORED__"; // Custom payload keys are written inside its writer
+                case ClickEvent.Action.OpenUrl _ -> "url";
+                case ClickEvent.Action.OpenFile _ -> "path";
+                case ClickEvent.Action.RunCommand _, ClickEvent.Action.SuggestCommand _ -> "command";
+                case ClickEvent.Action.ChangePage _  -> "page";
+                case ClickEvent.Action.CopyToClipboard _ -> "value";
+                case ClickEvent.Action.ShowDialog _ -> "dialog";
+                case ClickEvent.Action.Custom _ -> "__IGNORED__"; // Custom payload keys are written inside its writer
             }, value.payload(), map);
         }
 
@@ -148,15 +174,15 @@ public final class ComponentCodecs {
                 }
                 case ClickEvent.Payload.Custom custom -> {
                     map.put("id", coder.createString(custom.key().asString()));
-                    final RawValue payloadRawValue = RawValue.of(Transcoder.NBT, MinestomAdventure.unwrapNbt(custom.nbt()));
-                    final Result<D> payloadResult = Codec.RAW_VALUE.encode(coder, payloadRawValue);
-                    if (!(payloadResult instanceof Result.Ok(D customPayload)))
-                        yield payloadResult.cast();
-                    map.put("payload", customPayload);
+                    if (custom.nbt() != null) {
+                        final RawValue payloadRawValue = RawValue.of(Transcoder.NBT, MinestomAdventure.unwrapNbt(custom.nbt()));
+                        final Result<D> payloadResult = Codec.RAW_VALUE.encode(coder, payloadRawValue);
+                        if (!(payloadResult instanceof Result.Ok(D customPayload)))
+                            yield payloadResult.cast();
+                        map.put("payload", customPayload);
+                    }
                     yield new Result.Ok<>(map.build());
                 }
-                default ->
-                        throw new UnsupportedOperationException("Unknown click event payload type: " + payload.getClass());
             };
         }
     };
@@ -164,13 +190,39 @@ public final class ComponentCodecs {
     private static final Codec<HoverEvent.Action<?>> HOVER_EVENT_ACTION = Codec.STRING.transform(HoverEvent.Action.NAMES::value, HoverEvent.Action::toString);
     private static final Codec<HoverEvent<?>> HOVER_EVENT = HOVER_EVENT_ACTION.unionType("action", ComponentCodecs::hoverEventCodec, HoverEvent::action);
 
+    // Forward reference because DataComponent may still be initializing when this class loads.
+    private static final Codec<Map<Key, DataComponentValue>> SHOW_ITEM_COMPONENTS = Codec.ForwardRef(() -> DataComponent.PATCH_CODEC).transform(
+            patch -> {
+                final Map<Key, DataComponentValue> components = new HashMap<>();
+                for (final DataComponent.Value entry : patch.entrySet()) {
+                    components.put(entry.component().key(), entry.value() == null
+                            ? MinestomDataComponentValue.removed()
+                            : MinestomDataComponentValue.dataComponentValue(entry.value()));
+                }
+                return components;
+            },
+            components -> {
+                final DataComponentMap.PatchBuilder patch = DataComponentMap.patchBuilder();
+                components.forEach((key, value) -> {
+                    @SuppressWarnings("unchecked")
+                    final DataComponent<Object> type = (DataComponent<Object>) DataComponent.fromKey(key);
+                    if (type == null) throw new IllegalArgumentException("unknown data component: " + key);
+                    final Object data = value instanceof DataComponentValue.Removed ? null
+                            : DataComponentValueConverterRegistry.convert(MinestomDataComponentValue.class, key, value).value();
+                    if (data == null) patch.remove(type);
+                    else patch.set(type, data);
+                });
+                return patch.build();
+            });
+
     private static final StructCodec<HoverEvent<Component>> SHOW_TEXT = StructCodec.struct(
             "value", COMPONENT_FORWARD, HoverEvent::value,
             HoverEvent::showText);
     private static final StructCodec<HoverEvent<HoverEvent.ShowItem>> SHOW_ITEM = StructCodec.struct(
             "id", Codec.KEY, hoverEvent -> hoverEvent.value().item(),
             "count", Codec.INT.optional(1), hoverEvent -> hoverEvent.value().count(),
-            HoverEvent::showItem); // TODO(1.21.5): components
+            "components", SHOW_ITEM_COMPONENTS.optional(Map.of()), hoverEvent -> hoverEvent.value().dataComponents(),
+            HoverEvent::showItem);
     private static final StructCodec<HoverEvent<HoverEvent.ShowEntity>> SHOW_ENTITY = StructCodec.struct(
             "id", Codec.KEY, hoverEvent -> hoverEvent.value().type(),
             "uuid", Codec.UUID_COERCED, hoverEvent -> hoverEvent.value().id(),
@@ -217,7 +269,7 @@ public final class ComponentCodecs {
     private static final StructCodec<TranslatableComponent> TRANSLATABLE_CONTENT = StructCodec.struct(
             "translate", Codec.STRING, TranslatableComponent::key,
             "fallback", Codec.STRING.optional(), TranslatableComponent::fallback,
-            "with", COMPONENT_FORWARD.list().optional(List.of()), TranslatableComponent::args,
+            "with", COMPONENT_FORWARD.list().optional(List.of()), ComponentCodecs::extractTranslatableComponents,
             Component::translatable);
     private static final StructCodec<ScoreComponent> SCORE_INNER_CONTENT = StructCodec.struct(
             "name", Codec.STRING, ScoreComponent::name,
@@ -242,16 +294,9 @@ public final class ComponentCodecs {
                 "player", ResolvableProfile.CODEC, ResolvableProfile::fromPlayerHeadContents,
                 "hat", Codec.BOOLEAN.optional(true), PlayerHeadObjectContents::hat,
                 (player, hat) -> {
-                    final @Nullable String name = player.profile().unify(GameProfile::name, ResolvableProfile.Partial::name);
-                    final @Nullable UUID uuid = player.profile().unify(GameProfile::uuid, ResolvableProfile.Partial::uuid);
-                    final List<GameProfile.Property> properties = player.profile().unify(GameProfile::properties, ResolvableProfile.Partial::properties);
-                    return ObjectContents.playerHead()
-                            .name(name)
-                            .id(uuid)
-                            .profileProperties((Collection<PlayerHeadObjectContents.ProfileProperty>) (Collection<?>) properties) //TODO(adventure) upstream ? extends
-                            .skin(player)
-                            .hat(hat)
-                            .build();
+                    final PlayerHeadObjectContents.Builder builder = ObjectContents.playerHead();
+                    player.applySkinToPlayerHeadContents(builder);
+                    return builder.hat(hat).build();
                 });
 
         @Override
@@ -259,26 +304,43 @@ public final class ComponentCodecs {
             final Result<? extends ObjectContents> contents = map.hasValue("player")
                     ? PLAYER_HEAD_CONTENTS.decodeFromMap(coder, map)
                     : SPRITE_CONTENT.decodeFromMap(coder, map);
-            return contents.mapResult(Component::object);
+            // fallback is inlined into the map.
+            if (!map.hasValue("fallback")) {
+                return contents.mapResult(Component::object);
+            }
+
+            final Result<Component> fallback = map.getValue("fallback")
+                    .map(value -> ComponentCodecs.COMPONENT.decode(coder, value))
+                    .mapError(error -> "fallback: " + error);
+            return contents.map(objectContents -> fallback.mapResult(fallbackComponent ->
+                    Component.object().contents(objectContents).fallback(fallbackComponent).build()));
         }
 
         @Override
         public <D> Result<D> encodeToMap(Transcoder<D> coder, ObjectComponent value, MapBuilder<D> map) {
+            var fallback = value.fallback();
+            if (fallback != null) {
+                switch (ComponentCodecs.COMPONENT.encode(coder, fallback)) {
+                    case Result.Ok<D>(D component) -> map.put("fallback", component);
+                    case Result.Error<D>(String error) -> {
+                        return new Result.Error<>("fallback: " + error);
+                    }
+                }
+            }
             return switch (value.contents()) {
                 case SpriteObjectContents sprite -> SPRITE_CONTENT.encodeToMap(coder, sprite, map);
                 case PlayerHeadObjectContents playerHead -> PLAYER_HEAD_CONTENTS.encodeToMap(coder, playerHead, map);
-                default -> new Result.Error<>("Unknown object contents type: " + value.contents().getClass());
             };
         }
     };
-    private static final StructCodec<NBTComponent<?, ?>> NBT_CONTENT = new StructCodec<>() {
+    private static final StructCodec<NBTComponent<?>> NBT_CONTENT = new StructCodec<>() {
         @Override
-        public <D> Result<NBTComponent<?, ?>> decodeFromMap(Transcoder<D> coder, MapLike<D> map) {
+        public <D> Result<NBTComponent<?>> decodeFromMap(Transcoder<D> coder, MapLike<D> map) {
             return new Result.Error<>("NBTComponent not yet supported");
         }
 
         @Override
-        public <D> Result<D> encodeToMap(Transcoder<D> coder, NBTComponent<?, ?> value, MapBuilder<D> map) {
+        public <D> Result<D> encodeToMap(Transcoder<D> coder, NBTComponent<?> value, MapBuilder<D> map) {
             return new Result.Error<>("NBTComponent not yet supported");
         }
     };
@@ -364,15 +426,14 @@ public final class ComponentCodecs {
                     case SelectorComponent selectorComponent ->
                             SELECTOR_CONTENT.encodeToMap(coder, selectorComponent, map);
                     case KeybindComponent keybindComponent -> KEYBIND_CONTENT.encodeToMap(coder, keybindComponent, map);
-                    case NBTComponent<?, ?> nbtComponent -> NBT_CONTENT.encodeToMap(coder, nbtComponent, map);
+                    case NBTComponent<?> nbtComponent -> NBT_CONTENT.encodeToMap(coder, nbtComponent, map);
                     case ObjectComponent objectComponent -> OBJECT_CONTENT.encodeToMap(coder, objectComponent, map);
-                    default -> new Result.Error<>("Unknown component type: " + value.getClass());
                 };
 
                 return baseResult
-                        .map(ignored -> childrenCodec.encodeToMap(coder, value.children(), map))
-                        .map(ignored -> STYLE.encodeToMap(coder, value.style(), map))
-                        .mapResult(ignored -> map.build());
+                        .map(_ -> childrenCodec.encodeToMap(coder, value.children(), map))
+                        .map(_ -> STYLE.encodeToMap(coder, value.style(), map))
+                        .mapResult(_ -> map.build());
             }
         };
     });

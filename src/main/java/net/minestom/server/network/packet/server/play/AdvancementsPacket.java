@@ -4,6 +4,7 @@ import net.kyori.adventure.text.Component;
 import net.minestom.server.advancements.FrameType;
 import net.minestom.server.adventure.ComponentHolder;
 import net.minestom.server.item.ItemStack;
+import net.minestom.server.item.ItemStackTemplate;
 import net.minestom.server.network.NetworkBuffer;
 import net.minestom.server.network.NetworkBufferTemplate;
 import net.minestom.server.network.packet.server.ServerPacket;
@@ -41,7 +42,7 @@ public record AdvancementsPacket(
 
     // TODO is the display-item needed to be updated?
     @Override
-    public Collection<Component> components() {
+    public List<Component> components() {
         final var displayData = this.advancementMappings.stream().map(AdvancementMapping::value).map(Advancement::displayData).filter(Objects::nonNull).toList();
         final var titles = displayData.stream().map(DisplayData::title).toList();
         final var descriptions = displayData.stream().map(DisplayData::description).toList();
@@ -67,12 +68,19 @@ public record AdvancementsPacket(
 
     /**
      * AdvancementMapping maps the namespaced ID to the Advancement.
+     *
+     * @param key   the namespaced ID of the advancement
+     * @param value the advancement
+     * @param x     the horizontal position of the advancement in its tab
+     * @param y     the vertical position of the advancement in its tab
      */
-    public record AdvancementMapping(String key,
-                                     Advancement value) implements ComponentHolder<AdvancementMapping> {
+    public record AdvancementMapping(String key, Advancement value,
+                                     float x, float y) implements ComponentHolder<AdvancementMapping> {
         public static final NetworkBuffer.Type<AdvancementMapping> SERIALIZER = NetworkBufferTemplate.template(
                 NetworkBuffer.STRING, AdvancementMapping::key,
                 Advancement.SERIALIZER, AdvancementMapping::value,
+                NetworkBuffer.FLOAT, AdvancementMapping::x,
+                NetworkBuffer.FLOAT, AdvancementMapping::y,
                 AdvancementMapping::new
         );
 
@@ -83,7 +91,8 @@ public record AdvancementsPacket(
 
         @Override
         public AdvancementMapping copyWithOperator(UnaryOperator<Component> operator) {
-            return this.value.displayData == null ? this : new AdvancementMapping(this.key, this.value.copyWithOperator(operator));
+            return this.value.displayData == null ? this
+                    : new AdvancementMapping(this.key, this.value.copyWithOperator(operator), this.x, this.y);
         }
     }
 
@@ -126,50 +135,44 @@ public record AdvancementsPacket(
 
     public record DisplayData(Component title, Component description,
                               ItemStack icon, FrameType frameType,
-                              int flags, @Nullable String backgroundTexture,
-                              float x, float y) implements ComponentHolder<DisplayData> {
+                              int flags, @Nullable String backgroundTexture) implements ComponentHolder<DisplayData> {
 
         public static final NetworkBuffer.Type<DisplayData> SERIALIZER = new NetworkBuffer.Type<>() {
             @Override
             public void write(NetworkBuffer buffer, DisplayData value) {
                 buffer.write(NetworkBuffer.COMPONENT, value.title);
                 buffer.write(NetworkBuffer.COMPONENT, value.description);
-                buffer.write(ItemStack.NETWORK_TYPE, value.icon);
+                buffer.write(ItemStackTemplate.NETWORK_TYPE, value.icon);
                 buffer.write(NetworkBuffer.Enum(FrameType.class), value.frameType);
                 buffer.write(NetworkBuffer.INT, value.flags);
                 if ((value.flags & 0x1) != 0) {
                     assert value.backgroundTexture != null;
                     buffer.write(NetworkBuffer.STRING, value.backgroundTexture);
                 }
-                buffer.write(NetworkBuffer.FLOAT, value.x);
-                buffer.write(NetworkBuffer.FLOAT, value.y);
             }
 
             @Override
             public DisplayData read(NetworkBuffer buffer) {
                 var title = buffer.read(NetworkBuffer.COMPONENT);
                 var description = buffer.read(NetworkBuffer.COMPONENT);
-                var icon = buffer.read(ItemStack.NETWORK_TYPE);
+                var icon = buffer.read(ItemStackTemplate.NETWORK_TYPE);
                 var frameType = FrameType.values()[buffer.read(NetworkBuffer.VAR_INT)];
                 var flags = buffer.read(NetworkBuffer.INT);
                 var backgroundTexture = (flags & 0x1) != 0 ? buffer.read(NetworkBuffer.STRING) : null;
-                var x = buffer.read(NetworkBuffer.FLOAT);
-                var y = buffer.read(NetworkBuffer.FLOAT);
                 return new DisplayData(title, description,
                         icon, frameType,
-                        flags, backgroundTexture,
-                        x, y);
+                        flags, backgroundTexture);
             }
         };
 
         @Override
-        public Collection<Component> components() {
+        public List<Component> components() {
             return List.of(this.title, this.description);
         }
 
         @Override
         public DisplayData copyWithOperator(UnaryOperator<Component> operator) {
-            return new DisplayData(operator.apply(this.title), operator.apply(this.description), this.icon, this.frameType, this.flags, this.backgroundTexture, this.x, this.y);
+            return new DisplayData(operator.apply(this.title), operator.apply(this.description), this.icon, this.frameType, this.flags, this.backgroundTexture);
         }
     }
 

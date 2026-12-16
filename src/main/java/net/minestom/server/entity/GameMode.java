@@ -1,8 +1,9 @@
 package net.minestom.server.entity;
 
 import net.minestom.server.network.NetworkBuffer;
+import org.jetbrains.annotations.Nullable;
 
-import static net.minestom.server.network.NetworkBuffer.BYTE;
+import static net.minestom.server.network.NetworkBuffer.OPTIONAL_VAR_INT;
 
 /**
  * Represents the game mode of a player.
@@ -39,21 +40,10 @@ public enum GameMode {
 
     private static final GameMode[] VALUES = values();
 
-    public static final NetworkBuffer.Type<GameMode> NETWORK_TYPE = BYTE.transform(
-            id -> VALUES[id],
-            gameMode -> (byte) gameMode.ordinal()
+    public static final NetworkBuffer.Type<GameMode> NETWORK_TYPE = NetworkBuffer.Enum(GameMode.class);
+
+    public static final NetworkBuffer.Type<@Nullable GameMode> OPT_NETWORK_TYPE = OPTIONAL_VAR_INT.transform(
+            id -> id != null ? VALUES[id] : null,
+            gameMode -> gameMode != null ? gameMode.ordinal() : null
     );
-
-    public static final NetworkBuffer.Type<GameMode> OPT_NETWORK_TYPE = new NetworkBuffer.Type<>() {
-        @Override
-        public void write(NetworkBuffer buffer, GameMode value) {
-            buffer.write(BYTE, value != null ? (byte) value.ordinal() : -1);
-        }
-
-        @Override
-        public GameMode read(NetworkBuffer buffer) {
-            final byte id = buffer.read(BYTE);
-            return id != -1 ? VALUES[id] : null;
-        }
-    };
 }

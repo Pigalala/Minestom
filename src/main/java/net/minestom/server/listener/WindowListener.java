@@ -1,27 +1,39 @@
 package net.minestom.server.listener;
 
+import net.minestom.server.MinecraftServer;
 import net.minestom.server.entity.GameMode;
 import net.minestom.server.entity.Player;
 import net.minestom.server.event.EventDispatcher;
+import net.minestom.server.event.inventory.InventoryBundleItemSelectEvent;
+import net.minestom.server.event.inventory.InventoryButtonClickEvent;
 import net.minestom.server.event.inventory.InventoryPreClickEvent;
 import net.minestom.server.inventory.AbstractInventory;
+import net.minestom.server.inventory.PlayerInventory;
 import net.minestom.server.inventory.click.Click;
 import net.minestom.server.item.ItemStack;
 import net.minestom.server.network.packet.client.common.ClientPongPacket;
+import net.minestom.server.network.packet.client.play.ClientClickWindowButtonPacket;
 import net.minestom.server.network.packet.client.play.ClientClickWindowPacket;
 import net.minestom.server.network.packet.client.play.ClientCloseWindowPacket;
+import net.minestom.server.network.packet.client.play.ClientSelectBundleItemPacket;
 import net.minestom.server.network.packet.server.play.SetCursorItemPacket;
+import net.minestom.server.utils.inventory.PlayerInventoryUtils;
 import org.jetbrains.annotations.Nullable;
 
 public class WindowListener {
 
+    @SuppressWarnings("LabelledBreakTarget")
     public static void clickWindowListener(ClientClickWindowPacket packet, Player player) {
-        final int windowId = packet.windowId();
-        final boolean playerInventory = windowId == 0;
-        final AbstractInventory inventory = playerInventory ? player.getInventory() : player.getOpenInventory();
+        final AbstractInventory openInventory = player.getOpenInventory();
+        final boolean playerInventory = openInventory == null;
+        final AbstractInventory inventory = playerInventory ? player.getInventory() : openInventory;
+        if (packet.windowId() != inventory.getWindowId()) {
+            player.getInventory().update(player);
+            return;
+        }
 
         // Prevent some invalid packets
-        if (inventory == null || packet.slot() == -1) return;
+        if (packet.slot() == -1) return;
 
         // Process the click
         @Nullable Integer size = playerInventory ? null : inventory.getSize();
@@ -69,7 +81,7 @@ public class WindowListener {
 
         // Resync in case the client sent item does not match what we think it should be.
         ItemStack cursorItem = player.getInventory().getCursorItem();
-        if (!ItemStack.Hash.of(cursorItem).equals(packet.clickedItem()))
+        if (!ItemStack.Hash.of(cursorItem, MinecraftServer.process()).equals(packet.clickedItem()))
             player.sendPacket(new SetCursorItemPacket(cursorItem));
     }
 
@@ -81,4 +93,51 @@ public class WindowListener {
         player.closeInventory(true, (byte) packet.windowId());
     }
 
+    public static void inventoryButtonClickListener(ClientClickWindowButtonPacket packet, Player player) {
+        AbstractInventory inventory = player.getOpenInventory();
+
+        // Can't press a button if the inventory is not open
+        if (inventory == null) return;
+
+        // Can't press a button if the inventory is different from the packet's window id
+        if (packet.windowId() != (int) inventory.getWindowId()) return;
+
+        EventDispatcher.call(new InventoryButtonClickEvent(player, inventory, packet.buttonId()));
+    }
+
+    public static void selectBundleItemListener(ClientSelectBundleItemPacket packet, Player player) {
+        final int selectedItemIndex = packet.selectedIndex();
+        if (selectedItemIndex < -1) {
+            throw new IllegalArgumentException("Selected item index cannot be less than -1: " + selectedItemIndex);
+        }
+
+        final int rawSlot = packet.slot();
+        final AbstractInventory openInventory = player.getOpenInventory();
+        final AbstractInventory targetInventory;
+        final int translatedSlot;
+
+        if (openInventory == null) {
+            if (rawSlot < 0 || rawSlot >= PlayerInventory.INVENTORY_SIZE) return;
+            translatedSlot = PlayerInventoryUtils.convertWindow0SlotToMinestomSlot(rawSlot);
+            targetInventory = player.getInventory();
+        } else {
+            final int containerSize = openInventory.getSize();
+            if (rawSlot < 0 || rawSlot >= containerSize + PlayerInventory.INNER_INVENTORY_SIZE) return;
+            if (rawSlot < containerSize) {
+                targetInventory = openInventory;
+                translatedSlot = rawSlot;
+            } else {
+                translatedSlot = PlayerInventoryUtils.convertWindowSlotToMinestomSlot(rawSlot, containerSize);
+                targetInventory = player.getInventory();
+            }
+        }
+
+        InventoryBundleItemSelectEvent event = new InventoryBundleItemSelectEvent(
+                player,
+                targetInventory,
+                translatedSlot,
+                selectedItemIndex
+        );
+        EventDispatcher.call(event);
+    }
 }

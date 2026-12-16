@@ -1,13 +1,26 @@
+import net.kyori.adventure.text.event.ClickCallback;
+import net.kyori.adventure.text.event.DataComponentValueConverterRegistry;
+import net.kyori.adventure.text.logger.slf4j.ComponentLoggerProvider;
+import net.kyori.adventure.text.serializer.ansi.ANSIComponentSerializer;
+import net.kyori.adventure.text.serializer.gson.GsonComponentSerializer;
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
+import net.minestom.server.adventure.provider.MinestomAnsiComponentSerializerProvider;
+import net.minestom.server.adventure.provider.MinestomClickCallbackProvider;
+import net.minestom.server.adventure.provider.MinestomComponentLoggerProvider;
+import net.minestom.server.adventure.provider.MinestomDataComponentValueConverterProvider;
+import net.minestom.server.adventure.provider.MinestomGsonComponentSerializerProvider;
+import net.minestom.server.adventure.provider.MinestomLegacyComponentSerializerProvider;
+import net.minestom.server.adventure.provider.MinestomPlainTextComponentSerializerProvider;
+
+@SuppressWarnings({"UnstableApiUsage"}) // We are allowed to implement these
 module net.minestom.server {
     requires transitive static org.jetbrains.annotations;  // TODO remove this when jspecify matures.
     requires transitive com.google.gson;
     requires it.unimi.dsi.fastutil;
     requires space.vectrix.flare.fastutil;
-    requires jdk.unsupported; // Unsafe
-    requires transitive net.kyori.adventure;
+    requires transitive net.kyori.adventure.api;
     requires transitive net.kyori.adventure.nbt;
-    requires transitive net.kyori.adventure.key;
-    requires transitive net.kyori.examination.api;
     requires net.kyori.adventure.text.logger.slf4j;
     requires net.kyori.adventure.text.serializer.legacy;
     requires net.kyori.adventure.text.serializer.gson;
@@ -15,10 +28,9 @@ module net.minestom.server {
     requires net.kyori.adventure.text.serializer.json;
     requires net.kyori.adventure.text.serializer.ansi;
     requires org.slf4j;
-    requires org.jctools.core;
+    requires org.jctools.core.jdk11;
     requires jdk.jfr;
-    requires java.desktop;
-    requires java.management;
+    requires net.minestom.data;
 
     // EXPORTS
     exports net.minestom.server;
@@ -58,6 +70,7 @@ module net.minestom.server {
     exports net.minestom.server.entity.metadata.animal;
     exports net.minestom.server.entity.metadata.animal.tameable;
     exports net.minestom.server.entity.metadata.avatar;
+    exports net.minestom.server.entity.metadata.cube;
     exports net.minestom.server.entity.metadata.display;
     exports net.minestom.server.entity.metadata.flying;
     exports net.minestom.server.entity.metadata.golem;
@@ -88,10 +101,6 @@ module net.minestom.server {
     exports net.minestom.server.event.trait;
     exports net.minestom.server.exception;
     exports net.minestom.server.extras.lan;
-    exports net.minestom.server.extras.mojangAuth;
-    exports net.minestom.server.extras.query;
-    exports net.minestom.server.extras.query.event;
-    exports net.minestom.server.extras.query.response;
     exports net.minestom.server.game;
     exports net.minestom.server.gamedata;
     exports net.minestom.server.instance;
@@ -100,9 +109,12 @@ module net.minestom.server {
     exports net.minestom.server.instance.block;
     exports net.minestom.server.instance.block.banner;
     exports net.minestom.server.instance.block.jukebox;
+    exports net.minestom.server.instance.block.pot;
     exports net.minestom.server.instance.block.predicate;
     exports net.minestom.server.instance.block.rule;
+    exports net.minestom.server.instance.block.transformer;
     exports net.minestom.server.instance.fluid;
+    exports net.minestom.server.instance.gamerule;
     exports net.minestom.server.instance.generator;
     exports net.minestom.server.instance.heightmap;
     exports net.minestom.server.instance.light;
@@ -115,14 +127,15 @@ module net.minestom.server {
     exports net.minestom.server.item.book;
     exports net.minestom.server.item.component;
     exports net.minestom.server.item.crossbow;
+    exports net.minestom.server.item.dispense;
     exports net.minestom.server.item.enchant;
     exports net.minestom.server.item.instrument;
+    exports net.minestom.server.item.predicate;
     exports net.minestom.server.listener;
     exports net.minestom.server.listener.common;
     exports net.minestom.server.listener.manager;
     exports net.minestom.server.listener.preplay;
-    exports net.minestom.server.map;
-    exports net.minestom.server.map.framebuffers;
+    exports net.minestom.server.loot.number;
     exports net.minestom.server.message;
     exports net.minestom.server.monitoring;
     exports net.minestom.server.network;
@@ -149,6 +162,7 @@ module net.minestom.server {
     exports net.minestom.server.particle;
     exports net.minestom.server.ping;
     exports net.minestom.server.potion;
+    exports net.minestom.server.property;
     exports net.minestom.server.recipe;
     exports net.minestom.server.recipe.display;
     exports net.minestom.server.registry;
@@ -178,8 +192,18 @@ module net.minestom.server {
     exports net.minestom.server.utils.url;
     exports net.minestom.server.utils.validate;
     exports net.minestom.server.world;
+    exports net.minestom.server.worldevent;
     exports net.minestom.server.world.attribute;
     exports net.minestom.server.world.biome;
     exports net.minestom.server.world.timeline;
+    exports net.minestom.server.world.clock;
+    exports net.minestom.server.world.generation;
 
+    provides ComponentLoggerProvider with MinestomComponentLoggerProvider;
+    provides ANSIComponentSerializer.Provider with MinestomAnsiComponentSerializerProvider;
+    provides ClickCallback.Provider with MinestomClickCallbackProvider;
+    provides PlainTextComponentSerializer.Provider with MinestomPlainTextComponentSerializerProvider;
+    provides LegacyComponentSerializer.Provider with MinestomLegacyComponentSerializerProvider;
+    provides GsonComponentSerializer.Provider with MinestomGsonComponentSerializerProvider;
+    provides DataComponentValueConverterRegistry.Provider with MinestomDataComponentValueConverterProvider;
 }

@@ -1,62 +1,77 @@
 package net.minestom.server.world;
 
-import net.kyori.adventure.key.Key;
 import net.minestom.server.codec.Codec;
 import net.minestom.server.codec.StructCodec;
+import net.minestom.server.registry.BuiltinRegistries;
 import net.minestom.server.registry.DynamicRegistry;
+import net.minestom.server.registry.HolderSet;
 import net.minestom.server.registry.Registries;
-import net.minestom.server.registry.RegistryData;
-import net.minestom.server.registry.RegistryTag;
+import net.minestom.server.registry.RegistryKey;
 import net.minestom.server.utils.IntProvider;
 import net.minestom.server.utils.validate.Check;
 import net.minestom.server.world.attribute.EnvironmentAttribute;
 import net.minestom.server.world.attribute.EnvironmentAttributeMap;
+import net.minestom.server.world.clock.WorldClock;
 import net.minestom.server.world.timeline.Timeline;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Contract;
+import org.jetbrains.annotations.Nullable;
 
 /**
- * https://minecraft.wiki/w/Dimension_type
+ * <a href="https://minecraft.wiki/w/Dimension_type">Dimension type</a>
  */
 public sealed interface DimensionType extends DimensionTypes permits DimensionTypeImpl {
     int VANILLA_MIN_Y = -64;
     int VANILLA_MAX_Y = 319;
+    int MIN_Y = -2032;
+    int MAX_Y = 2031;
 
-    Codec<DimensionType> REGISTRY_CODEC = StructCodec.struct(
-            "has_fixed_time", Codec.BOOLEAN.optional(false), DimensionType::hasFixedTime,
-            "has_skylight", Codec.BOOLEAN, DimensionType::hasSkylight,
-            "has_ceiling", Codec.BOOLEAN, DimensionType::hasCeiling,
-            "coordinate_scale", Codec.DOUBLE, DimensionType::coordinateScale,
-            "min_y", Codec.INT, DimensionType::minY,
-            "height", Codec.INT, DimensionType::height,
-            "logical_height", Codec.INT, DimensionType::logicalHeight,
-            "infiniburn", Codec.STRING, DimensionType::infiniburn,
-            "ambient_light", Codec.FLOAT, DimensionType::ambientLight,
-            "monster_spawn_light_level", IntProvider.CODEC, DimensionType::monsterSpawnLightLevel,
-            "monster_spawn_block_light_limit", Codec.INT, DimensionType::monsterSpawnBlockLightLimit,
-            "skybox", Skybox.CODEC.optional(Skybox.OVERWORLD), DimensionType::skybox,
-            "cardinal_light", CardinalLight.CODEC.optional(CardinalLight.DEFAULT), DimensionType::cardinalLight,
-            "attributes", EnvironmentAttributeMap.CODEC.optional(EnvironmentAttributeMap.EMPTY), DimensionType::attributes,
-            "timelines", RegistryTag.codec(Registries::timeline).optional(RegistryTag.empty()), DimensionType::timelines,
-            DimensionType::create);
+    Codec<DimensionType> REGISTRY_CODEC = codec(EnvironmentAttributeMap.CODEC);
+    Codec<DimensionType> NETWORK_CODEC = codec(EnvironmentAttributeMap.NETWORK_CODEC);
+
+    private static Codec<DimensionType> codec(Codec<EnvironmentAttributeMap> attributes) {
+        return StructCodec.struct(
+                "has_fixed_time", Codec.BOOLEAN.optional(false), DimensionType::hasFixedTime,
+                "has_skylight", Codec.BOOLEAN, DimensionType::hasSkylight,
+                "has_ceiling", Codec.BOOLEAN, DimensionType::hasCeiling,
+                "has_ender_dragon_fight", Codec.BOOLEAN, DimensionType::hasEnderDragonFight,
+                "coordinate_scale", Codec.DOUBLE, DimensionType::coordinateScale,
+                "min_y", Codec.INT, DimensionType::minY,
+                "height", Codec.INT, DimensionType::height,
+                "logical_height", Codec.INT, DimensionType::logicalHeight,
+                "infiniburn", Codec.STRING, DimensionType::infiniburn,
+                "ambient_light", Codec.FLOAT, DimensionType::ambientLight,
+                "monster_spawn_light_level", IntProvider.CODEC, DimensionType::monsterSpawnLightLevel,
+                "monster_spawn_block_light_limit", Codec.INT, DimensionType::monsterSpawnBlockLightLimit,
+                "skybox", Skybox.CODEC.optional(Skybox.OVERWORLD), DimensionType::skybox,
+                "cardinal_light", CardinalLight.CODEC.optional(CardinalLight.DEFAULT), DimensionType::cardinalLight,
+                "attributes", attributes.optional(EnvironmentAttributeMap.EMPTY), DimensionType::attributes,
+                "timelines", HolderSet.codec(Registries::timeline).optional(HolderSet.empty()), DimensionType::timelines,
+                "default_clock", WorldClock.CODEC.optional(), DimensionType::defaultClock,
+                DimensionType::create);
+    }
 
     static DimensionType create(
-            boolean hasFixedTime, boolean hasSkyLight, boolean hasCeiling,
+            boolean hasFixedTime, boolean hasSkyLight, boolean hasCeiling, boolean hasEnderDragonFight,
             double coordinateScale, int minY, int height, int logicalHeight,
             String infiniburn, float ambientLight,
             IntProvider monsterSpawnLightLevel, int monsterSpawnBlockLightLimit,
             Skybox skybox, CardinalLight cardinalLight,
-            EnvironmentAttributeMap attributes, RegistryTag<Timeline> timelines
+            EnvironmentAttributeMap attributes, HolderSet<Timeline> timelines, RegistryKey<WorldClock> defaultClock
     ) {
-        return new DimensionTypeImpl(hasFixedTime, hasSkyLight, hasCeiling,
+        return new DimensionTypeImpl(hasFixedTime, hasSkyLight, hasCeiling, hasEnderDragonFight,
                 coordinateScale, minY, height, logicalHeight, infiniburn,
                 ambientLight, monsterSpawnLightLevel, monsterSpawnBlockLightLimit,
-                skybox, cardinalLight, attributes, timelines
+                skybox, cardinalLight, attributes, timelines, defaultClock
         );
     }
 
     static Builder builder() {
         return new Builder();
+    }
+
+    static Builder builder(DimensionType existing) {
+        return new Builder(existing);
     }
 
     /**
@@ -66,8 +81,7 @@ public sealed interface DimensionType extends DimensionTypes permits DimensionTy
      */
     @ApiStatus.Internal
     static DynamicRegistry<DimensionType> createDefaultRegistry(Registries registries) {
-        return DynamicRegistry.create(Key.key("dimension_type"),
-                REGISTRY_CODEC, registries, RegistryData.Resource.DIMENSION_TYPES);
+        return DynamicRegistry.create(BuiltinRegistries.DIMENSION_TYPE, NETWORK_CODEC, registries, null, REGISTRY_CODEC);
     }
 
     boolean hasFixedTime();
@@ -75,6 +89,8 @@ public sealed interface DimensionType extends DimensionTypes permits DimensionTy
     boolean hasSkylight();
 
     boolean hasCeiling();
+
+    boolean hasEnderDragonFight();
 
     double coordinateScale();
 
@@ -102,7 +118,9 @@ public sealed interface DimensionType extends DimensionTypes permits DimensionTy
 
     EnvironmentAttributeMap attributes();
 
-    RegistryTag<Timeline> timelines();
+    HolderSet<Timeline> timelines();
+
+    RegistryKey<WorldClock> defaultClock();
 
     default int totalHeight() {
         return minY() + height();
@@ -127,6 +145,7 @@ public sealed interface DimensionType extends DimensionTypes permits DimensionTy
         private boolean hasFixedTime = false;
         private boolean hasSkylight = true;
         private boolean hasCeiling = false;
+        private boolean hasEnderDragonFight = false;
         private double coordinateScale = 1;
         private int minY = VANILLA_MIN_Y;
         private int height = VANILLA_MAX_Y - VANILLA_MIN_Y + 1;
@@ -137,10 +156,32 @@ public sealed interface DimensionType extends DimensionTypes permits DimensionTy
         private int monsterSpawnBlockLightLimit = 0;
         private Skybox skybox = Skybox.OVERWORLD;
         private CardinalLight cardinalLight = CardinalLight.DEFAULT;
-        private EnvironmentAttributeMap.Builder attributes = EnvironmentAttributeMap.builder();
-        private RegistryTag<Timeline> timelines = RegistryTag.empty();
+        private final EnvironmentAttributeMap.Builder attributes;
+        private HolderSet<Timeline> timelines = HolderSet.empty();
+        private @Nullable RegistryKey<WorldClock> defaultClock = null;
 
         private Builder() {
+            attributes = EnvironmentAttributeMap.builder();
+        }
+
+        private Builder(DimensionType existing) {
+            this.hasFixedTime = existing.hasFixedTime();
+            this.hasSkylight = existing.hasSkylight();
+            this.hasCeiling = existing.hasCeiling();
+            this.hasEnderDragonFight = existing.hasEnderDragonFight();
+            this.coordinateScale = existing.coordinateScale();
+            this.minY = existing.minY();
+            this.height = existing.height();
+            this.logicalHeight = existing.logicalHeight();
+            this.infiniburn = existing.infiniburn();
+            this.ambientLight = existing.ambientLight();
+            this.monsterSpawnLightLevel = existing.monsterSpawnLightLevel();
+            this.monsterSpawnBlockLightLimit = existing.monsterSpawnBlockLightLimit();
+            this.skybox = existing.skybox();
+            this.cardinalLight = existing.cardinalLight();
+            this.attributes = EnvironmentAttributeMap.builder(existing.attributes());
+            this.timelines = existing.timelines();
+            this.defaultClock = existing.defaultClock();
         }
 
         @Contract(value = "_ -> this")
@@ -161,6 +202,12 @@ public sealed interface DimensionType extends DimensionTypes permits DimensionTy
             return this;
         }
 
+        @Contract
+        public Builder enderDragonFight(boolean hasEnderDragonFight) {
+            this.hasEnderDragonFight = hasEnderDragonFight;
+            return this;
+        }
+
         @Contract(value = "_ -> this")
         public Builder coordinateScale(double coordinateScale) {
             Check.argCondition(coordinateScale < 0.00001 || coordinateScale > 30000000.0, "coordinateScale must be between 0.00001 and 30000000.0");
@@ -171,7 +218,7 @@ public sealed interface DimensionType extends DimensionTypes permits DimensionTy
         @Contract(value = "_ -> this")
         public Builder minY(int minY) {
             Check.argCondition(minY % 16 != 0, "minY must be a multiple of 16");
-            Check.argCondition(minY < -2032 || minY > 2031, "minY must be between -2032 and 2031");
+            Check.argCondition(minY < MIN_Y || minY > MAX_Y, "minY must be between " + MIN_Y + " and " + MAX_Y);
             this.minY = minY;
             return this;
         }
@@ -242,19 +289,25 @@ public sealed interface DimensionType extends DimensionTypes permits DimensionTy
         }
 
         @Contract(value = "_ -> this")
-        public Builder timelines(RegistryTag<Timeline> timelines) {
+        public Builder timelines(HolderSet<Timeline> timelines) {
             this.timelines = timelines;
+            return this;
+        }
+
+        @Contract(value = "_ -> this")
+        public Builder defaultClock(RegistryKey<WorldClock> defaultClock) {
+            this.defaultClock = defaultClock;
             return this;
         }
 
         @Contract(pure = true)
         public DimensionType build() {
             Check.argCondition(height < logicalHeight, "logicalHeight must be less than or equals height");
-            Check.argCondition(minY + height - 1 > 2031, "the maximum building height (minY + height -1) must be less than 3032");
+            Check.argCondition(minY + height - 1 > MAX_Y, "the maximum building height (minY + height - 1) must be at most " + MAX_Y);
 
-            return DimensionType.create(hasFixedTime, hasSkylight, hasCeiling, coordinateScale,
+            return DimensionType.create(hasFixedTime, hasSkylight, hasCeiling, hasEnderDragonFight, coordinateScale,
                     minY, height, logicalHeight, infiniburn, ambientLight, monsterSpawnLightLevel,
-                    monsterSpawnBlockLightLimit, skybox, cardinalLight, attributes.build(), timelines);
+                    monsterSpawnBlockLightLimit, skybox, cardinalLight, attributes.build(), timelines, defaultClock);
         }
     }
 }

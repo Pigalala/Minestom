@@ -6,18 +6,22 @@ import net.minestom.server.command.builder.CommandContext;
 import net.minestom.server.command.builder.CommandData;
 import net.minestom.server.command.builder.CommandExecutor;
 import net.minestom.server.command.builder.arguments.Argument;
-import net.minestom.server.command.builder.arguments.ArgumentLiteral;
-import net.minestom.server.command.builder.arguments.ArgumentWord;
 import net.minestom.server.command.builder.condition.CommandCondition;
 import net.minestom.server.command.builder.exception.ArgumentSyntaxException;
 import net.minestom.server.command.builder.suggestion.Suggestion;
 import net.minestom.server.command.builder.suggestion.SuggestionCallback;
+import net.minestom.server.utils.StringUtils;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.*;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -27,7 +31,7 @@ final class CommandParserImpl implements CommandParser {
 
     static final class Chain {
         @Nullable CommandExecutor defaultExecutor = null;
-        @Nullable SuggestionCallback suggestionCallback = null;
+        @Nullable Node suggestionNode = null;
         final ArrayDeque<NodeResult> nodeResults = new ArrayDeque<>();
         final List<CommandCondition> conditions = new ArrayList<>();
         final List<CommandExecutor> globalListeners = new ArrayList<>();
@@ -71,6 +75,15 @@ final class CommandParserImpl implements CommandParser {
 
         List<Argument<?>> getArgs() {
             return nodeResults.stream().map(x -> x.node.argument()).collect(Collectors.toList());
+        }
+
+        List<Node> suggestionPath() {
+            final Node suggestionNode = this.suggestionNode;
+            if (suggestionNode == null) return List.of();
+            final List<Node> path = new ArrayList<>(nodeResults.size() + 1);
+            for (NodeResult result : nodeResults) path.add(result.node());
+            path.add(suggestionNode);
+            return path;
         }
 
         int size() {
@@ -137,22 +150,23 @@ final class CommandParserImpl implements CommandParser {
             return previousNode;
         }
 
-        Chain() {}
+        Chain() {
+        }
 
         Chain(@Nullable CommandExecutor defaultExecutor,
-              @Nullable SuggestionCallback suggestionCallback,
+              @Nullable Node suggestionNode,
               ArrayDeque<NodeResult> nodeResults,
               List<CommandCondition> conditions,
               List<CommandExecutor> globalListeners) {
             this.defaultExecutor = defaultExecutor;
-            this.suggestionCallback = suggestionCallback;
+            this.suggestionNode = suggestionNode;
             this.nodeResults.addAll(nodeResults);
             this.conditions.addAll(conditions);
             this.globalListeners.addAll(globalListeners);
         }
 
         Chain fork() {
-            return new Chain(defaultExecutor, suggestionCallback, nodeResults, conditions, globalListeners);
+            return new Chain(defaultExecutor, suggestionNode, nodeResults, conditions, globalListeners);
         }
     }
 
@@ -198,9 +212,10 @@ final class CommandParserImpl implements CommandParser {
         if (reader.hasRemaining()) {
             SuggestionCallback suggestionCallback = argument.getSuggestionCallback();
             ArgumentResult<?> result = parseArgument(sender, argument, reader);
+            @SuppressWarnings("unchecked")
             NodeResult nodeResult = new NodeResult(node, chain, (ArgumentResult<Object>) result, suggestionCallback);
             chain.append(nodeResult);
-            if (suggestionCallback != null) chain.suggestionCallback = suggestionCallback;
+            if (suggestionCallback != null) chain.suggestionNode = node;
             if (chain.size() == 1) { // If this is the root node (usually "Literal<>")
                 reader.cursor(start);
             } else {
@@ -208,7 +223,17 @@ final class CommandParserImpl implements CommandParser {
                     reader.cursor(start);
                     return nodeResult;
                 }
+                if (!argument.useRemaining() && reader.atTrailingSpace()) {
+                    // the input ends with a space, so suggest for the first child being typed that has suggestions
+                    chain.suggestionNode = node.next().stream()
+                            .filter(child -> child.argument().getSuggestionCallback() != null)
+                            .findFirst().orElse(null);
+                }
             }
+        } else if (reader.atTrailingSpace()) {
+            // the input ends with a space, so this is the argument being typed and it has no value yet
+            return new NodeResult(node, chain,
+                    new ArgumentResult.SyntaxError<>("Not enough arguments", "", -1), argument.getSuggestionCallback());
         } else {
             // Nothing left, yet we're still being asked to parse? There must be defaults then
             Function<CommandSender, ?> defaultSupplier = node.argument().getDefaultValue();
@@ -222,14 +247,13 @@ final class CommandParserImpl implements CommandParser {
                 return new NodeResult(
                         node,
                         chain,
-                        new ArgumentResult.SyntaxError<>("Not enough arguments","",-1),
+                        new ArgumentResult.SyntaxError<>("Not enough arguments", "", -1),
                         argument.getSuggestionCallback()
                 );
             }
         }
         // Successfully matched this node's argument
         start = reader.cursor();
-        if (!reader.hasRemaining()) start--; // This is needed otherwise the reader throws an AssertionError
 
         NodeResult error = null;
         for (Node child : node.next()) {
@@ -249,7 +273,21 @@ final class CommandParserImpl implements CommandParser {
                     // correct thing would be to say that the command is unknown.
                     if (!(childResult.chain.size() == 2 && childResult.argumentResult instanceof ArgumentResult.IncompatibleType<?>)) {
                         // If the last successful result is null, throw an exception instead of having unintended behaviour
-                        error = Objects.requireNonNull(childResult.chain().lastSuccessfulResult());
+                        NodeResult lastSuccess = Objects.requireNonNull(childResult.chain().lastSuccessfulResult());
+                        final Node deepestSuggestion = childResult.chain().suggestionNode;
+
+                        if (deepestSuggestion != null) {
+                            final Chain errorChain = lastSuccess.chain().fork();
+                            errorChain.suggestionNode = deepestSuggestion;
+
+                            lastSuccess = new NodeResult(
+                                    lastSuccess.node(),
+                                    errorChain,
+                                    lastSuccess.argumentResult(),
+                                    lastSuccess.callback()
+                            );
+                        }
+                        error = lastSuccess;
                     }
                 }
                 reader.cursor(start);
@@ -284,7 +322,7 @@ final class CommandParserImpl implements CommandParser {
                     new ArgumentResult.SyntaxError<>("Command has trailing data", "", -1),
                     suggestionCallback
             );
-            chain.suggestionCallback = suggestionCallback;
+            chain.suggestionNode = returnNode;
             // prevent duplicates from being added (Fixes CommandParseTest#singleCommandWithMultipleSyntax() failure)
             if (chain.getArgs().stream().noneMatch(arg -> arg.getId().equals(argument.getId()))) {
                 chain.append(nodeResult);
@@ -297,7 +335,7 @@ final class CommandParserImpl implements CommandParser {
     }
 
     record UnknownCommandResult() implements Result.UnknownCommand {
-        private static final Result INSTANCE = new UnknownCommandResult();
+        private static final CommandParser.Result INSTANCE = new UnknownCommandResult();
 
         @Override
         public ExecutableCommand executable() {
@@ -324,12 +362,19 @@ final class CommandParserImpl implements CommandParser {
 
         CommandExecutor globalListener();
 
-        @Nullable SuggestionCallback suggestionCallback();
+        List<Node> suggestionPath();
 
         @Override
         default @Nullable Suggestion suggestion(CommandSender sender) {
-            final SuggestionCallback callback = suggestionCallback();
+            final List<Node> path = suggestionPath();
+            if (path.isEmpty()) return null;
+            final SuggestionCallback callback = path.getLast().argument().getSuggestionCallback();
             if (callback == null) return null;
+            // Only suggest along nodes that are visible to the sender in the declared command tree
+            for (Node node : path) {
+                final Graph.Execution execution = node.execution();
+                if (execution != null && !execution.test(sender)) return null;
+            }
             final int lastSpace = input().lastIndexOf(" ");
             final Suggestion suggestion = new Suggestion(input(), lastSpace + 2, input().length() - lastSpace - 1);
             final CommandContext context = createCommandContext(input(), arguments());
@@ -338,17 +383,17 @@ final class CommandParserImpl implements CommandParser {
         }
     }
 
-    record InvalidCommand(String input, CommandCondition condition, ArgumentCallback callback,
+    record InvalidCommand(String input, CommandCondition condition, @Nullable ArgumentCallback callback,
                           ArgumentResult.SyntaxError<?> error,
                           Map<String, ArgumentResult<Object>> arguments, CommandExecutor globalListener,
-                          @Nullable SuggestionCallback suggestionCallback, List<Argument<?>> args)
+                          List<Node> suggestionPath, List<Argument<?>> args)
             implements InternalKnownCommand, Result.KnownCommand.Invalid {
 
         static InvalidCommand invalid(String input, Chain chain) {
             return new InvalidCommand(input, chain.mergedConditions(),
                     null/*todo command syntax callback*/,
                     new ArgumentResult.SyntaxError<>("Command has trailing data.", null, -1),
-                    chain.collectArguments(), chain.mergedGlobalExecutors(), chain.suggestionCallback, chain.getArgs());
+                    chain.collectArguments(), chain.mergedGlobalExecutors(), chain.suggestionPath(), chain.getArgs());
         }
 
         @Override
@@ -359,13 +404,14 @@ final class CommandParserImpl implements CommandParser {
 
     record ValidCommand(String input, CommandCondition condition, CommandExecutor executor,
                         Map<String, ArgumentResult<Object>> arguments,
-                        CommandExecutor globalListener, @Nullable SuggestionCallback suggestionCallback, List<Argument<?>> args)
+                        CommandExecutor globalListener, List<Node> suggestionPath,
+                        List<Argument<?>> args)
             implements InternalKnownCommand, Result.KnownCommand.Valid {
 
         static @Nullable ValidCommand defaultExecutor(String input, Chain chain) {
             CommandExecutor defaultExecutor = null;
 
-            for (Iterator<NodeResult> it = chain.nodeResults.descendingIterator(); it.hasNext();) {
+            for (Iterator<NodeResult> it = chain.nodeResults.descendingIterator(); it.hasNext(); ) {
                 final NodeResult node = it.next();
                 defaultExecutor = node.chain().defaultExecutor;
                 if (defaultExecutor != null) break;
@@ -373,12 +419,12 @@ final class CommandParserImpl implements CommandParser {
 
             if (defaultExecutor == null) return null;
             return new ValidCommand(input, chain.mergedConditions(), defaultExecutor, chain.collectArguments(),
-                    chain.mergedGlobalExecutors(), chain.suggestionCallback, chain.getArgs());
+                    chain.mergedGlobalExecutors(), chain.suggestionPath(), chain.getArgs());
         }
 
         static ValidCommand executor(String input, Chain chain, CommandExecutor executor) {
             return new ValidCommand(input, chain.mergedConditions(), executor, chain.collectArguments(), chain.mergedGlobalExecutors(),
-                    chain.suggestionCallback, chain.getArgs());
+                    chain.suggestionPath(), chain.getArgs());
         }
 
         @Override
@@ -391,7 +437,7 @@ final class CommandParserImpl implements CommandParser {
         static final ExecutableCommand INSTANCE = new UnknownExecutableCmd();
 
         @Override
-        public Result execute(CommandSender sender) {
+        public ExecutableCommand.Result execute(CommandSender sender) {
             return ExecutionResultImpl.UNKNOWN;
         }
     }
@@ -400,7 +446,7 @@ final class CommandParserImpl implements CommandParser {
                               String input,
                               Map<String, ArgumentResult<Object>> arguments) implements ExecutableCommand {
         @Override
-        public Result execute(CommandSender sender) {
+        public ExecutableCommand.Result execute(CommandSender sender) {
             final CommandContext context = createCommandContext(input, arguments);
 
             globalListener().apply(sender, context);
@@ -412,7 +458,7 @@ final class CommandParserImpl implements CommandParser {
                 executor().apply(sender, context);
                 return new ExecutionResultImpl(ExecutableCommand.Result.Type.SUCCESS, context.getReturnData());
             } catch (Exception e) {
-                LOGGER.error("An exception was encountered while executing command: " + input(), e);
+                LOGGER.error("An exception was encountered while executing command: {}", input(), e);
                 return ExecutionResultImpl.EXECUTOR_EXCEPTION;
             }
         }
@@ -422,7 +468,7 @@ final class CommandParserImpl implements CommandParser {
                                 ArgumentResult.SyntaxError<?> error, String input,
                                 Map<String, ArgumentResult<Object>> arguments) implements ExecutableCommand {
         @Override
-        public Result execute(CommandSender sender) {
+        public ExecutableCommand.Result execute(CommandSender sender) {
             globalListener().apply(sender, createCommandContext(input, arguments));
 
             if (condition != null && !condition.canUse(sender, input())) {
@@ -448,7 +494,7 @@ final class CommandParserImpl implements CommandParser {
         return context;
     }
 
-    record ExecutionResultImpl(Type type, CommandData commandData) implements ExecutableCommand.Result {
+    record ExecutionResultImpl(Type type, @Nullable CommandData commandData) implements ExecutableCommand.Result {
         static final ExecutableCommand.Result CANCELLED = new ExecutionResultImpl(Type.CANCELLED, null);
         static final ExecutableCommand.Result UNKNOWN = new ExecutionResultImpl(Type.UNKNOWN, null);
         static final ExecutableCommand.Result EXECUTOR_EXCEPTION = new ExecutionResultImpl(Type.EXECUTOR_EXCEPTION, null);
@@ -456,22 +502,30 @@ final class CommandParserImpl implements CommandParser {
         static final ExecutableCommand.Result INVALID_SYNTAX = new ExecutionResultImpl(Type.INVALID_SYNTAX, null);
     }
 
-    private record NodeResult(Node node, Chain chain, ArgumentResult<Object> argumentResult, SuggestionCallback callback) {
-        public String name() {
+    private record NodeResult(Node node, Chain chain, ArgumentResult<Object> argumentResult,
+                              SuggestionCallback callback) {
+        String name() {
             return node.argument().getId();
         }
     }
 
     static final class CommandStringReader {
         private final String input;
+        private final boolean trailingSpace;
         private int cursor = 0;
 
         CommandStringReader(String input) {
             this.input = input;
+            this.trailingSpace = input.endsWith(StringUtils.SPACE);
         }
 
         boolean hasRemaining() {
             return cursor < input.length();
+        }
+
+        // true when the input ends with a space and nothing was read after it
+        boolean atTrailingSpace() {
+            return trailingSpace && cursor == input.length();
         }
 
         String readWord() {
@@ -480,7 +534,7 @@ final class CommandParserImpl implements CommandParser {
 
             final int i = input.indexOf(' ', cursor);
             if (i == -1) {
-                this.cursor = input.length() + 1;
+                this.cursor = input.length();
                 return input.substring(cursor);
             }
             final String read = input.substring(cursor, i);
@@ -493,6 +547,24 @@ final class CommandParserImpl implements CommandParser {
             final String result = input.substring(cursor);
             this.cursor = input.length();
             return result;
+        }
+
+        String peekRemaining() {
+            return input.substring(cursor);
+        }
+
+        /**
+         * Reads the next {@code length} characters and the space after them, like {@link #readWord()}.
+         *
+         * @return the read characters, or null if they are not followed by a space or the end of the input
+         */
+        @Nullable String read(int length) {
+            final String input = this.input;
+            final int end = cursor + length;
+            if (end < input.length() && input.charAt(end) != ' ') return null;
+            final String read = input.substring(cursor, end);
+            this.cursor = Math.min(end + 1, input.length());
+            return read;
         }
 
         int cursor() {
@@ -520,7 +592,14 @@ final class CommandParserImpl implements CommandParser {
                 final String remaining = reader.readRemaining();
                 return new ArgumentResult.Success<>(argument.parse(sender, remaining), remaining);
             }
-        } catch (ArgumentSyntaxException ignored) {
+            // Argument that knows where its input ends
+            final int length = argument.inputLength(reader.peekRemaining());
+            if (length != -1) {
+                final String input = reader.read(length);
+                if (input == null) return new ArgumentResult.IncompatibleType<>();
+                return new ArgumentResult.Success<>(argument.parse(sender, input), input);
+            }
+        } catch (ArgumentSyntaxException _) {
             return new ArgumentResult.IncompatibleType<>();
         }
         // Bruteforce
@@ -530,7 +609,7 @@ final class CommandParserImpl implements CommandParser {
             try {
                 final String input = current.toString();
                 return new ArgumentResult.Success<>(argument.parse(sender, input), input);
-            } catch (ArgumentSyntaxException ignored) {
+            } catch (ArgumentSyntaxException _) {
                 if (!reader.hasRemaining()) break;
                 current.append(" ");
                 current.append(reader.readWord());
@@ -548,7 +627,7 @@ final class CommandParserImpl implements CommandParser {
                 implements ArgumentResult<T> {
         }
 
-        record SyntaxError<T>(String message, String input, int code)
+        record SyntaxError<T>(String message, @Nullable String input, int code)
                 implements ArgumentResult<T> {
         }
     }

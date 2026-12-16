@@ -13,10 +13,10 @@ import net.minestom.server.item.ItemStack;
 import net.minestom.server.item.Material;
 import net.minestom.server.item.component.Consumable;
 import net.minestom.server.item.component.Equippable;
-import net.minestom.server.item.component.InstrumentComponent;
 import net.minestom.server.item.instrument.Instrument;
 import net.minestom.server.network.packet.client.play.ClientUseItemPacket;
 import net.minestom.server.network.packet.server.play.AcknowledgeBlockChangePacket;
+import net.minestom.server.registry.Holder;
 
 public class UseItemListener {
 
@@ -46,7 +46,7 @@ public class UseItemListener {
             useAnimation = ItemAnimation.BLOCK;
         } else if (material == Material.TRIDENT) {
             useItemTime = 72000;
-            useAnimation = ItemAnimation.SPEAR;
+            useAnimation = ItemAnimation.TRIDENT;
         } else if (material == Material.SPYGLASS) {
             useItemTime = 1200;
             useAnimation = ItemAnimation.SPYGLASS;
@@ -63,6 +63,9 @@ public class UseItemListener {
         } else if (consumable != null) {
             useItemTime = consumable.consumeTicks();
             useAnimation = consumable.animation();
+        } else if (itemStack.has(DataComponents.KINETIC_WEAPON)) {
+            useItemTime = 72000;
+            useAnimation = ItemAnimation.SPEAR;
         }
 
         boolean usingMainHand = player.getItemUseHand() == PlayerHand.MAIN && hand == PlayerHand.OFF;
@@ -92,15 +95,16 @@ public class UseItemListener {
 
         // If the item was not usable, we can try to do an equipment swap with it.
         final Equippable equippable = itemStack.get(DataComponents.EQUIPPABLE);
-        if (equippable != null && equippable.swappable() && equippable.slot().armorSlot() > 0) {
-            final ItemStack currentlyEquipped = player.getEquipment(equippable.slot());
-            player.setEquipment(equippable.slot(), itemStack);
-            player.setItemInHand(hand, currentlyEquipped);
-        }
+        if (equippable == null || !equippable.swappable() || equippable.slot().armorSlot() <= 0) return;
+
+        final ItemStack currentlyEquipped = player.getEquipment(equippable.slot());
+        player.setEquipment(equippable.slot(), itemStack);
+        player.setItemInHand(hand, currentlyEquipped);
+        AnimationListener.interactionSwing(player, hand, itemStack);
     }
 
     private static int getInstrumentTime(ItemStack itemStack) {
-        final InstrumentComponent holder = itemStack.get(DataComponents.INSTRUMENT);
+        final Holder<Instrument> holder = itemStack.get(DataComponents.INSTRUMENT);
         if (holder == null) return 0;
 
         final Instrument instrument = holder.resolve(MinecraftServer.getInstrumentRegistry());

@@ -2,6 +2,7 @@ package net.minestom.server.inventory.click;
 
 import net.minestom.server.component.DataComponents;
 import net.minestom.server.entity.EntityType;
+import net.minestom.server.entity.EntityTypeKeys;
 import net.minestom.server.entity.EquipmentSlot;
 import net.minestom.server.entity.Player;
 import net.minestom.server.event.EventDispatcher;
@@ -10,9 +11,8 @@ import net.minestom.server.inventory.AbstractInventory;
 import net.minestom.server.inventory.PlayerInventory;
 import net.minestom.server.inventory.TransactionType;
 import net.minestom.server.item.ItemStack;
-import net.minestom.server.item.Material;
 import net.minestom.server.item.component.Equippable;
-import net.minestom.server.registry.RegistryTag;
+import net.minestom.server.registry.HolderSet;
 import net.minestom.server.utils.MathUtils;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
@@ -86,7 +86,7 @@ public final class InventoryClickProcessor {
     }
 
     public InventoryClickResult changeHeld(ItemStack clicked, ItemStack cursor) {
-        return new InventoryClickResult(cursor, clicked); // Swap items
+        return new InventoryClickResult(/* clicked= */ cursor, /* cursor= */ clicked); // Swap items
     }
 
     public InventoryClickResult shiftClick(AbstractInventory inventory, AbstractInventory targetInventory,
@@ -103,8 +103,8 @@ public final class InventoryClickProcessor {
             Equippable equippableComponent = clicked.get(DataComponents.EQUIPPABLE);
             if (equippableComponent != null) {
                 final EquipmentSlot equipmentSlot = equippableComponent.slot();
-                RegistryTag<EntityType> allowed = equippableComponent.allowedEntities();
-                if ((allowed == null || allowed.contains(EntityType.PLAYER))
+                HolderSet<EntityType> allowed = equippableComponent.allowedEntities();
+                if ((allowed == null || allowed.contains(player.getInstance().registries().entityType(), EntityTypeKeys.PLAYER))
                         && (equipmentSlot.isArmor() || equipmentSlot == EquipmentSlot.OFF_HAND)
                         && !craftingGridClick) {
                     // Shift-click equip
@@ -118,7 +118,7 @@ public final class InventoryClickProcessor {
         }
 
         clickResult.setCancel(true);
-        final var pair = TransactionType.ADD.process(targetInventory, clicked, (index, itemStack) -> {
+        final var pair = TransactionType.ADD.process(targetInventory, clicked, (index, _) -> {
             if (inventory == targetInventory && index == slot) {
                 return false; // Prevent item lose/duplication
             }
@@ -140,6 +140,10 @@ public final class InventoryClickProcessor {
 
     public @Nullable ItemStack dragging(Player player, AbstractInventory inventory,
                                         List<Integer> slots, int button, ItemStack cursor) {
+        final int slotLimit = inventory.getSize() + (inventory instanceof PlayerInventory ? 0 : player.getInventory().getSize());
+        for (int slot : slots) {
+            if (slot < 0 || slot >= slotLimit) return null;
+        }
         // Drag instruction
         if (button == 2) {
             // End left
@@ -227,7 +231,7 @@ public final class InventoryClickProcessor {
             return clickResult;
         }
         final BiFunction<AbstractInventory, ItemStack, ItemStack> func = (inv, rest) -> {
-            var pair = TransactionType.TAKE.process(inv, rest, (index, itemStack) -> {
+            var pair = TransactionType.TAKE.process(inv, rest, (index, _) -> {
                 // Prevent item loss/duplication
                 return index != slot || clickedInventory != inv;
             });
@@ -327,7 +331,7 @@ public final class InventoryClickProcessor {
         return clickResult;
     }
 
-    private void callClickEvent(Player player, AbstractInventory inventory, int slot,
+    private static void callClickEvent(Player player, AbstractInventory inventory, int slot,
                                 ClickType clickType, ItemStack clicked, ItemStack cursor) {
         EventDispatcher.call(new InventoryClickEvent(inventory, player, slot, clickType, clicked, cursor));
     }

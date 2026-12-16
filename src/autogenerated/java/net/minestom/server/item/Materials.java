@@ -7,3013 +7,3375 @@ package net.minestom.server.item;
  */
 @SuppressWarnings("unused")
 sealed interface Materials permits Material {
-    Material AIR = MaterialImpl.get("air");
+    Material AIR = MaterialImpl.get(MaterialKeys.AIR);
 
-    Material STONE = MaterialImpl.get("stone");
+    Material STONE = MaterialImpl.get(MaterialKeys.STONE);
 
-    Material GRANITE = MaterialImpl.get("granite");
+    Material GRANITE = MaterialImpl.get(MaterialKeys.GRANITE);
 
-    Material POLISHED_GRANITE = MaterialImpl.get("polished_granite");
+    Material POLISHED_GRANITE = MaterialImpl.get(MaterialKeys.POLISHED_GRANITE);
 
-    Material DIORITE = MaterialImpl.get("diorite");
+    Material DIORITE = MaterialImpl.get(MaterialKeys.DIORITE);
 
-    Material POLISHED_DIORITE = MaterialImpl.get("polished_diorite");
+    Material POLISHED_DIORITE = MaterialImpl.get(MaterialKeys.POLISHED_DIORITE);
 
-    Material ANDESITE = MaterialImpl.get("andesite");
+    Material ANDESITE = MaterialImpl.get(MaterialKeys.ANDESITE);
 
-    Material POLISHED_ANDESITE = MaterialImpl.get("polished_andesite");
+    Material POLISHED_ANDESITE = MaterialImpl.get(MaterialKeys.POLISHED_ANDESITE);
 
-    Material DEEPSLATE = MaterialImpl.get("deepslate");
+    Material DEEPSLATE = MaterialImpl.get(MaterialKeys.DEEPSLATE);
 
-    Material COBBLED_DEEPSLATE = MaterialImpl.get("cobbled_deepslate");
+    Material COBBLED_DEEPSLATE = MaterialImpl.get(MaterialKeys.COBBLED_DEEPSLATE);
 
-    Material POLISHED_DEEPSLATE = MaterialImpl.get("polished_deepslate");
+    Material POLISHED_DEEPSLATE = MaterialImpl.get(MaterialKeys.POLISHED_DEEPSLATE);
 
-    Material CALCITE = MaterialImpl.get("calcite");
+    Material CALCITE = MaterialImpl.get(MaterialKeys.CALCITE);
 
-    Material TUFF = MaterialImpl.get("tuff");
+    Material CALCITE_PILLAR = MaterialImpl.get(MaterialKeys.CALCITE_PILLAR);
 
-    Material TUFF_SLAB = MaterialImpl.get("tuff_slab");
+    Material CALCITE_SLAB = MaterialImpl.get(MaterialKeys.CALCITE_SLAB);
 
-    Material TUFF_STAIRS = MaterialImpl.get("tuff_stairs");
+    Material CALCITE_STAIRS = MaterialImpl.get(MaterialKeys.CALCITE_STAIRS);
 
-    Material TUFF_WALL = MaterialImpl.get("tuff_wall");
+    Material CALCITE_WALL = MaterialImpl.get(MaterialKeys.CALCITE_WALL);
 
-    Material CHISELED_TUFF = MaterialImpl.get("chiseled_tuff");
+    Material POLISHED_CALCITE = MaterialImpl.get(MaterialKeys.POLISHED_CALCITE);
 
-    Material POLISHED_TUFF = MaterialImpl.get("polished_tuff");
+    Material POLISHED_CALCITE_SLAB = MaterialImpl.get(MaterialKeys.POLISHED_CALCITE_SLAB);
 
-    Material POLISHED_TUFF_SLAB = MaterialImpl.get("polished_tuff_slab");
+    Material POLISHED_CALCITE_STAIRS = MaterialImpl.get(MaterialKeys.POLISHED_CALCITE_STAIRS);
 
-    Material POLISHED_TUFF_STAIRS = MaterialImpl.get("polished_tuff_stairs");
+    Material POLISHED_CALCITE_WALL = MaterialImpl.get(MaterialKeys.POLISHED_CALCITE_WALL);
 
-    Material POLISHED_TUFF_WALL = MaterialImpl.get("polished_tuff_wall");
+    Material POLISHED_CALCITE_BRICKS = MaterialImpl.get(MaterialKeys.POLISHED_CALCITE_BRICKS);
 
-    Material TUFF_BRICKS = MaterialImpl.get("tuff_bricks");
+    Material POLISHED_CALCITE_BRICK_SLAB = MaterialImpl.get(MaterialKeys.POLISHED_CALCITE_BRICK_SLAB);
 
-    Material TUFF_BRICK_SLAB = MaterialImpl.get("tuff_brick_slab");
+    Material POLISHED_CALCITE_BRICK_STAIRS = MaterialImpl.get(MaterialKeys.POLISHED_CALCITE_BRICK_STAIRS);
 
-    Material TUFF_BRICK_STAIRS = MaterialImpl.get("tuff_brick_stairs");
+    Material POLISHED_CALCITE_BRICK_WALL = MaterialImpl.get(MaterialKeys.POLISHED_CALCITE_BRICK_WALL);
 
-    Material TUFF_BRICK_WALL = MaterialImpl.get("tuff_brick_wall");
+    Material TUFF = MaterialImpl.get(MaterialKeys.TUFF);
 
-    Material CHISELED_TUFF_BRICKS = MaterialImpl.get("chiseled_tuff_bricks");
+    Material TUFF_SLAB = MaterialImpl.get(MaterialKeys.TUFF_SLAB);
 
-    Material DRIPSTONE_BLOCK = MaterialImpl.get("dripstone_block");
+    Material TUFF_STAIRS = MaterialImpl.get(MaterialKeys.TUFF_STAIRS);
 
-    Material GRASS_BLOCK = MaterialImpl.get("grass_block");
+    Material TUFF_WALL = MaterialImpl.get(MaterialKeys.TUFF_WALL);
 
-    Material DIRT = MaterialImpl.get("dirt");
+    Material CHISELED_TUFF = MaterialImpl.get(MaterialKeys.CHISELED_TUFF);
 
-    Material COARSE_DIRT = MaterialImpl.get("coarse_dirt");
+    Material POLISHED_TUFF = MaterialImpl.get(MaterialKeys.POLISHED_TUFF);
 
-    Material PODZOL = MaterialImpl.get("podzol");
+    Material POLISHED_TUFF_SLAB = MaterialImpl.get(MaterialKeys.POLISHED_TUFF_SLAB);
 
-    Material ROOTED_DIRT = MaterialImpl.get("rooted_dirt");
+    Material POLISHED_TUFF_STAIRS = MaterialImpl.get(MaterialKeys.POLISHED_TUFF_STAIRS);
 
-    Material MUD = MaterialImpl.get("mud");
+    Material POLISHED_TUFF_WALL = MaterialImpl.get(MaterialKeys.POLISHED_TUFF_WALL);
 
-    Material CRIMSON_NYLIUM = MaterialImpl.get("crimson_nylium");
+    Material TUFF_BRICKS = MaterialImpl.get(MaterialKeys.TUFF_BRICKS);
 
-    Material WARPED_NYLIUM = MaterialImpl.get("warped_nylium");
+    Material TUFF_BRICK_SLAB = MaterialImpl.get(MaterialKeys.TUFF_BRICK_SLAB);
 
-    Material COBBLESTONE = MaterialImpl.get("cobblestone");
+    Material TUFF_BRICK_STAIRS = MaterialImpl.get(MaterialKeys.TUFF_BRICK_STAIRS);
 
-    Material OAK_PLANKS = MaterialImpl.get("oak_planks");
+    Material TUFF_BRICK_WALL = MaterialImpl.get(MaterialKeys.TUFF_BRICK_WALL);
 
-    Material SPRUCE_PLANKS = MaterialImpl.get("spruce_planks");
+    Material CHISELED_TUFF_BRICKS = MaterialImpl.get(MaterialKeys.CHISELED_TUFF_BRICKS);
 
-    Material BIRCH_PLANKS = MaterialImpl.get("birch_planks");
+    Material SULFUR = MaterialImpl.get(MaterialKeys.SULFUR);
 
-    Material JUNGLE_PLANKS = MaterialImpl.get("jungle_planks");
+    Material POTENT_SULFUR = MaterialImpl.get(MaterialKeys.POTENT_SULFUR);
 
-    Material ACACIA_PLANKS = MaterialImpl.get("acacia_planks");
+    Material SULFUR_SLAB = MaterialImpl.get(MaterialKeys.SULFUR_SLAB);
 
-    Material CHERRY_PLANKS = MaterialImpl.get("cherry_planks");
+    Material SULFUR_STAIRS = MaterialImpl.get(MaterialKeys.SULFUR_STAIRS);
 
-    Material DARK_OAK_PLANKS = MaterialImpl.get("dark_oak_planks");
+    Material SULFUR_WALL = MaterialImpl.get(MaterialKeys.SULFUR_WALL);
 
-    Material PALE_OAK_PLANKS = MaterialImpl.get("pale_oak_planks");
+    Material POLISHED_SULFUR = MaterialImpl.get(MaterialKeys.POLISHED_SULFUR);
 
-    Material MANGROVE_PLANKS = MaterialImpl.get("mangrove_planks");
+    Material POLISHED_SULFUR_SLAB = MaterialImpl.get(MaterialKeys.POLISHED_SULFUR_SLAB);
 
-    Material BAMBOO_PLANKS = MaterialImpl.get("bamboo_planks");
+    Material POLISHED_SULFUR_STAIRS = MaterialImpl.get(MaterialKeys.POLISHED_SULFUR_STAIRS);
 
-    Material CRIMSON_PLANKS = MaterialImpl.get("crimson_planks");
+    Material POLISHED_SULFUR_WALL = MaterialImpl.get(MaterialKeys.POLISHED_SULFUR_WALL);
 
-    Material WARPED_PLANKS = MaterialImpl.get("warped_planks");
+    Material SULFUR_BRICKS = MaterialImpl.get(MaterialKeys.SULFUR_BRICKS);
 
-    Material BAMBOO_MOSAIC = MaterialImpl.get("bamboo_mosaic");
+    Material SULFUR_BRICK_SLAB = MaterialImpl.get(MaterialKeys.SULFUR_BRICK_SLAB);
 
-    Material OAK_SAPLING = MaterialImpl.get("oak_sapling");
+    Material SULFUR_BRICK_STAIRS = MaterialImpl.get(MaterialKeys.SULFUR_BRICK_STAIRS);
 
-    Material SPRUCE_SAPLING = MaterialImpl.get("spruce_sapling");
+    Material SULFUR_BRICK_WALL = MaterialImpl.get(MaterialKeys.SULFUR_BRICK_WALL);
 
-    Material BIRCH_SAPLING = MaterialImpl.get("birch_sapling");
+    Material CHISELED_SULFUR = MaterialImpl.get(MaterialKeys.CHISELED_SULFUR);
 
-    Material JUNGLE_SAPLING = MaterialImpl.get("jungle_sapling");
+    Material CINNABAR = MaterialImpl.get(MaterialKeys.CINNABAR);
 
-    Material ACACIA_SAPLING = MaterialImpl.get("acacia_sapling");
+    Material CINNABAR_SLAB = MaterialImpl.get(MaterialKeys.CINNABAR_SLAB);
 
-    Material CHERRY_SAPLING = MaterialImpl.get("cherry_sapling");
+    Material CINNABAR_STAIRS = MaterialImpl.get(MaterialKeys.CINNABAR_STAIRS);
 
-    Material DARK_OAK_SAPLING = MaterialImpl.get("dark_oak_sapling");
+    Material CINNABAR_WALL = MaterialImpl.get(MaterialKeys.CINNABAR_WALL);
 
-    Material PALE_OAK_SAPLING = MaterialImpl.get("pale_oak_sapling");
+    Material POLISHED_CINNABAR = MaterialImpl.get(MaterialKeys.POLISHED_CINNABAR);
 
-    Material MANGROVE_PROPAGULE = MaterialImpl.get("mangrove_propagule");
+    Material POLISHED_CINNABAR_SLAB = MaterialImpl.get(MaterialKeys.POLISHED_CINNABAR_SLAB);
 
-    Material BEDROCK = MaterialImpl.get("bedrock");
+    Material POLISHED_CINNABAR_STAIRS = MaterialImpl.get(MaterialKeys.POLISHED_CINNABAR_STAIRS);
 
-    Material SAND = MaterialImpl.get("sand");
+    Material POLISHED_CINNABAR_WALL = MaterialImpl.get(MaterialKeys.POLISHED_CINNABAR_WALL);
 
-    Material SUSPICIOUS_SAND = MaterialImpl.get("suspicious_sand");
+    Material CINNABAR_BRICKS = MaterialImpl.get(MaterialKeys.CINNABAR_BRICKS);
 
-    Material SUSPICIOUS_GRAVEL = MaterialImpl.get("suspicious_gravel");
+    Material CINNABAR_BRICK_SLAB = MaterialImpl.get(MaterialKeys.CINNABAR_BRICK_SLAB);
 
-    Material RED_SAND = MaterialImpl.get("red_sand");
+    Material CINNABAR_BRICK_STAIRS = MaterialImpl.get(MaterialKeys.CINNABAR_BRICK_STAIRS);
 
-    Material GRAVEL = MaterialImpl.get("gravel");
+    Material CINNABAR_BRICK_WALL = MaterialImpl.get(MaterialKeys.CINNABAR_BRICK_WALL);
 
-    Material COAL_ORE = MaterialImpl.get("coal_ore");
+    Material CHISELED_CINNABAR = MaterialImpl.get(MaterialKeys.CHISELED_CINNABAR);
 
-    Material DEEPSLATE_COAL_ORE = MaterialImpl.get("deepslate_coal_ore");
+    Material DRIPSTONE_BLOCK = MaterialImpl.get(MaterialKeys.DRIPSTONE_BLOCK);
 
-    Material IRON_ORE = MaterialImpl.get("iron_ore");
+    Material GRASS_BLOCK = MaterialImpl.get(MaterialKeys.GRASS_BLOCK);
 
-    Material DEEPSLATE_IRON_ORE = MaterialImpl.get("deepslate_iron_ore");
+    Material DIRT = MaterialImpl.get(MaterialKeys.DIRT);
 
-    Material COPPER_ORE = MaterialImpl.get("copper_ore");
+    Material COARSE_DIRT = MaterialImpl.get(MaterialKeys.COARSE_DIRT);
 
-    Material DEEPSLATE_COPPER_ORE = MaterialImpl.get("deepslate_copper_ore");
+    Material PODZOL = MaterialImpl.get(MaterialKeys.PODZOL);
 
-    Material GOLD_ORE = MaterialImpl.get("gold_ore");
+    Material ROOTED_DIRT = MaterialImpl.get(MaterialKeys.ROOTED_DIRT);
 
-    Material DEEPSLATE_GOLD_ORE = MaterialImpl.get("deepslate_gold_ore");
+    Material MUD = MaterialImpl.get(MaterialKeys.MUD);
 
-    Material REDSTONE_ORE = MaterialImpl.get("redstone_ore");
+    Material CRIMSON_NYLIUM = MaterialImpl.get(MaterialKeys.CRIMSON_NYLIUM);
 
-    Material DEEPSLATE_REDSTONE_ORE = MaterialImpl.get("deepslate_redstone_ore");
+    Material WARPED_NYLIUM = MaterialImpl.get(MaterialKeys.WARPED_NYLIUM);
 
-    Material EMERALD_ORE = MaterialImpl.get("emerald_ore");
+    Material COBBLESTONE = MaterialImpl.get(MaterialKeys.COBBLESTONE);
 
-    Material DEEPSLATE_EMERALD_ORE = MaterialImpl.get("deepslate_emerald_ore");
+    Material OAK_PLANKS = MaterialImpl.get(MaterialKeys.OAK_PLANKS);
 
-    Material LAPIS_ORE = MaterialImpl.get("lapis_ore");
+    Material SPRUCE_PLANKS = MaterialImpl.get(MaterialKeys.SPRUCE_PLANKS);
 
-    Material DEEPSLATE_LAPIS_ORE = MaterialImpl.get("deepslate_lapis_ore");
+    Material BIRCH_PLANKS = MaterialImpl.get(MaterialKeys.BIRCH_PLANKS);
 
-    Material DIAMOND_ORE = MaterialImpl.get("diamond_ore");
+    Material JUNGLE_PLANKS = MaterialImpl.get(MaterialKeys.JUNGLE_PLANKS);
 
-    Material DEEPSLATE_DIAMOND_ORE = MaterialImpl.get("deepslate_diamond_ore");
+    Material ACACIA_PLANKS = MaterialImpl.get(MaterialKeys.ACACIA_PLANKS);
 
-    Material NETHER_GOLD_ORE = MaterialImpl.get("nether_gold_ore");
+    Material CHERRY_PLANKS = MaterialImpl.get(MaterialKeys.CHERRY_PLANKS);
 
-    Material NETHER_QUARTZ_ORE = MaterialImpl.get("nether_quartz_ore");
+    Material DARK_OAK_PLANKS = MaterialImpl.get(MaterialKeys.DARK_OAK_PLANKS);
 
-    Material ANCIENT_DEBRIS = MaterialImpl.get("ancient_debris");
+    Material PALE_OAK_PLANKS = MaterialImpl.get(MaterialKeys.PALE_OAK_PLANKS);
 
-    Material COAL_BLOCK = MaterialImpl.get("coal_block");
+    Material MANGROVE_PLANKS = MaterialImpl.get(MaterialKeys.MANGROVE_PLANKS);
 
-    Material RAW_IRON_BLOCK = MaterialImpl.get("raw_iron_block");
+    Material POPLAR_PLANKS = MaterialImpl.get(MaterialKeys.POPLAR_PLANKS);
 
-    Material RAW_COPPER_BLOCK = MaterialImpl.get("raw_copper_block");
+    Material BAMBOO_PLANKS = MaterialImpl.get(MaterialKeys.BAMBOO_PLANKS);
 
-    Material RAW_GOLD_BLOCK = MaterialImpl.get("raw_gold_block");
+    Material CRIMSON_PLANKS = MaterialImpl.get(MaterialKeys.CRIMSON_PLANKS);
 
-    Material HEAVY_CORE = MaterialImpl.get("heavy_core");
+    Material WARPED_PLANKS = MaterialImpl.get(MaterialKeys.WARPED_PLANKS);
 
-    Material AMETHYST_BLOCK = MaterialImpl.get("amethyst_block");
+    Material BAMBOO_MOSAIC = MaterialImpl.get(MaterialKeys.BAMBOO_MOSAIC);
 
-    Material BUDDING_AMETHYST = MaterialImpl.get("budding_amethyst");
+    Material OAK_SAPLING = MaterialImpl.get(MaterialKeys.OAK_SAPLING);
 
-    Material IRON_BLOCK = MaterialImpl.get("iron_block");
+    Material SPRUCE_SAPLING = MaterialImpl.get(MaterialKeys.SPRUCE_SAPLING);
 
-    Material COPPER_BLOCK = MaterialImpl.get("copper_block");
+    Material BIRCH_SAPLING = MaterialImpl.get(MaterialKeys.BIRCH_SAPLING);
 
-    Material GOLD_BLOCK = MaterialImpl.get("gold_block");
+    Material JUNGLE_SAPLING = MaterialImpl.get(MaterialKeys.JUNGLE_SAPLING);
 
-    Material DIAMOND_BLOCK = MaterialImpl.get("diamond_block");
+    Material ACACIA_SAPLING = MaterialImpl.get(MaterialKeys.ACACIA_SAPLING);
 
-    Material NETHERITE_BLOCK = MaterialImpl.get("netherite_block");
+    Material CHERRY_SAPLING = MaterialImpl.get(MaterialKeys.CHERRY_SAPLING);
 
-    Material EXPOSED_COPPER = MaterialImpl.get("exposed_copper");
+    Material DARK_OAK_SAPLING = MaterialImpl.get(MaterialKeys.DARK_OAK_SAPLING);
 
-    Material WEATHERED_COPPER = MaterialImpl.get("weathered_copper");
+    Material PALE_OAK_SAPLING = MaterialImpl.get(MaterialKeys.PALE_OAK_SAPLING);
 
-    Material OXIDIZED_COPPER = MaterialImpl.get("oxidized_copper");
+    Material MANGROVE_PROPAGULE = MaterialImpl.get(MaterialKeys.MANGROVE_PROPAGULE);
 
-    Material CHISELED_COPPER = MaterialImpl.get("chiseled_copper");
+    Material POPLAR_SAPLING = MaterialImpl.get(MaterialKeys.POPLAR_SAPLING);
 
-    Material EXPOSED_CHISELED_COPPER = MaterialImpl.get("exposed_chiseled_copper");
+    Material BEDROCK = MaterialImpl.get(MaterialKeys.BEDROCK);
 
-    Material WEATHERED_CHISELED_COPPER = MaterialImpl.get("weathered_chiseled_copper");
+    Material SAND = MaterialImpl.get(MaterialKeys.SAND);
 
-    Material OXIDIZED_CHISELED_COPPER = MaterialImpl.get("oxidized_chiseled_copper");
+    Material SUSPICIOUS_SAND = MaterialImpl.get(MaterialKeys.SUSPICIOUS_SAND);
 
-    Material CUT_COPPER = MaterialImpl.get("cut_copper");
+    Material SUSPICIOUS_GRAVEL = MaterialImpl.get(MaterialKeys.SUSPICIOUS_GRAVEL);
 
-    Material EXPOSED_CUT_COPPER = MaterialImpl.get("exposed_cut_copper");
+    Material RED_SAND = MaterialImpl.get(MaterialKeys.RED_SAND);
 
-    Material WEATHERED_CUT_COPPER = MaterialImpl.get("weathered_cut_copper");
+    Material GRAVEL = MaterialImpl.get(MaterialKeys.GRAVEL);
 
-    Material OXIDIZED_CUT_COPPER = MaterialImpl.get("oxidized_cut_copper");
+    Material COAL_ORE = MaterialImpl.get(MaterialKeys.COAL_ORE);
 
-    Material CUT_COPPER_STAIRS = MaterialImpl.get("cut_copper_stairs");
+    Material DEEPSLATE_COAL_ORE = MaterialImpl.get(MaterialKeys.DEEPSLATE_COAL_ORE);
 
-    Material EXPOSED_CUT_COPPER_STAIRS = MaterialImpl.get("exposed_cut_copper_stairs");
+    Material IRON_ORE = MaterialImpl.get(MaterialKeys.IRON_ORE);
 
-    Material WEATHERED_CUT_COPPER_STAIRS = MaterialImpl.get("weathered_cut_copper_stairs");
+    Material DEEPSLATE_IRON_ORE = MaterialImpl.get(MaterialKeys.DEEPSLATE_IRON_ORE);
 
-    Material OXIDIZED_CUT_COPPER_STAIRS = MaterialImpl.get("oxidized_cut_copper_stairs");
+    Material COPPER_ORE = MaterialImpl.get(MaterialKeys.COPPER_ORE);
 
-    Material CUT_COPPER_SLAB = MaterialImpl.get("cut_copper_slab");
+    Material DEEPSLATE_COPPER_ORE = MaterialImpl.get(MaterialKeys.DEEPSLATE_COPPER_ORE);
 
-    Material EXPOSED_CUT_COPPER_SLAB = MaterialImpl.get("exposed_cut_copper_slab");
+    Material GOLD_ORE = MaterialImpl.get(MaterialKeys.GOLD_ORE);
 
-    Material WEATHERED_CUT_COPPER_SLAB = MaterialImpl.get("weathered_cut_copper_slab");
+    Material DEEPSLATE_GOLD_ORE = MaterialImpl.get(MaterialKeys.DEEPSLATE_GOLD_ORE);
 
-    Material OXIDIZED_CUT_COPPER_SLAB = MaterialImpl.get("oxidized_cut_copper_slab");
+    Material REDSTONE_ORE = MaterialImpl.get(MaterialKeys.REDSTONE_ORE);
 
-    Material WAXED_COPPER_BLOCK = MaterialImpl.get("waxed_copper_block");
+    Material DEEPSLATE_REDSTONE_ORE = MaterialImpl.get(MaterialKeys.DEEPSLATE_REDSTONE_ORE);
 
-    Material WAXED_EXPOSED_COPPER = MaterialImpl.get("waxed_exposed_copper");
+    Material EMERALD_ORE = MaterialImpl.get(MaterialKeys.EMERALD_ORE);
 
-    Material WAXED_WEATHERED_COPPER = MaterialImpl.get("waxed_weathered_copper");
+    Material DEEPSLATE_EMERALD_ORE = MaterialImpl.get(MaterialKeys.DEEPSLATE_EMERALD_ORE);
 
-    Material WAXED_OXIDIZED_COPPER = MaterialImpl.get("waxed_oxidized_copper");
+    Material LAPIS_ORE = MaterialImpl.get(MaterialKeys.LAPIS_ORE);
 
-    Material WAXED_CHISELED_COPPER = MaterialImpl.get("waxed_chiseled_copper");
+    Material DEEPSLATE_LAPIS_ORE = MaterialImpl.get(MaterialKeys.DEEPSLATE_LAPIS_ORE);
 
-    Material WAXED_EXPOSED_CHISELED_COPPER = MaterialImpl.get("waxed_exposed_chiseled_copper");
+    Material DIAMOND_ORE = MaterialImpl.get(MaterialKeys.DIAMOND_ORE);
 
-    Material WAXED_WEATHERED_CHISELED_COPPER = MaterialImpl.get("waxed_weathered_chiseled_copper");
+    Material DEEPSLATE_DIAMOND_ORE = MaterialImpl.get(MaterialKeys.DEEPSLATE_DIAMOND_ORE);
 
-    Material WAXED_OXIDIZED_CHISELED_COPPER = MaterialImpl.get("waxed_oxidized_chiseled_copper");
+    Material NETHER_GOLD_ORE = MaterialImpl.get(MaterialKeys.NETHER_GOLD_ORE);
 
-    Material WAXED_CUT_COPPER = MaterialImpl.get("waxed_cut_copper");
+    Material NETHER_QUARTZ_ORE = MaterialImpl.get(MaterialKeys.NETHER_QUARTZ_ORE);
 
-    Material WAXED_EXPOSED_CUT_COPPER = MaterialImpl.get("waxed_exposed_cut_copper");
+    Material ANCIENT_DEBRIS = MaterialImpl.get(MaterialKeys.ANCIENT_DEBRIS);
 
-    Material WAXED_WEATHERED_CUT_COPPER = MaterialImpl.get("waxed_weathered_cut_copper");
+    Material COAL_BLOCK = MaterialImpl.get(MaterialKeys.COAL_BLOCK);
 
-    Material WAXED_OXIDIZED_CUT_COPPER = MaterialImpl.get("waxed_oxidized_cut_copper");
+    Material RAW_IRON_BLOCK = MaterialImpl.get(MaterialKeys.RAW_IRON_BLOCK);
 
-    Material WAXED_CUT_COPPER_STAIRS = MaterialImpl.get("waxed_cut_copper_stairs");
+    Material RAW_COPPER_BLOCK = MaterialImpl.get(MaterialKeys.RAW_COPPER_BLOCK);
 
-    Material WAXED_EXPOSED_CUT_COPPER_STAIRS = MaterialImpl.get("waxed_exposed_cut_copper_stairs");
+    Material RAW_GOLD_BLOCK = MaterialImpl.get(MaterialKeys.RAW_GOLD_BLOCK);
 
-    Material WAXED_WEATHERED_CUT_COPPER_STAIRS = MaterialImpl.get("waxed_weathered_cut_copper_stairs");
+    Material HEAVY_CORE = MaterialImpl.get(MaterialKeys.HEAVY_CORE);
 
-    Material WAXED_OXIDIZED_CUT_COPPER_STAIRS = MaterialImpl.get("waxed_oxidized_cut_copper_stairs");
+    Material AMETHYST_BLOCK = MaterialImpl.get(MaterialKeys.AMETHYST_BLOCK);
 
-    Material WAXED_CUT_COPPER_SLAB = MaterialImpl.get("waxed_cut_copper_slab");
+    Material BUDDING_AMETHYST = MaterialImpl.get(MaterialKeys.BUDDING_AMETHYST);
 
-    Material WAXED_EXPOSED_CUT_COPPER_SLAB = MaterialImpl.get("waxed_exposed_cut_copper_slab");
+    Material IRON_BLOCK = MaterialImpl.get(MaterialKeys.IRON_BLOCK);
 
-    Material WAXED_WEATHERED_CUT_COPPER_SLAB = MaterialImpl.get("waxed_weathered_cut_copper_slab");
+    Material COPPER_BLOCK = MaterialImpl.get(MaterialKeys.COPPER_BLOCK);
 
-    Material WAXED_OXIDIZED_CUT_COPPER_SLAB = MaterialImpl.get("waxed_oxidized_cut_copper_slab");
+    Material EXPOSED_COPPER = MaterialImpl.get(MaterialKeys.EXPOSED_COPPER);
 
-    Material OAK_LOG = MaterialImpl.get("oak_log");
+    Material WEATHERED_COPPER = MaterialImpl.get(MaterialKeys.WEATHERED_COPPER);
 
-    Material SPRUCE_LOG = MaterialImpl.get("spruce_log");
+    Material OXIDIZED_COPPER = MaterialImpl.get(MaterialKeys.OXIDIZED_COPPER);
 
-    Material BIRCH_LOG = MaterialImpl.get("birch_log");
+    Material WAXED_COPPER_BLOCK = MaterialImpl.get(MaterialKeys.WAXED_COPPER_BLOCK);
 
-    Material JUNGLE_LOG = MaterialImpl.get("jungle_log");
+    Material WAXED_EXPOSED_COPPER = MaterialImpl.get(MaterialKeys.WAXED_EXPOSED_COPPER);
 
-    Material ACACIA_LOG = MaterialImpl.get("acacia_log");
+    Material WAXED_WEATHERED_COPPER = MaterialImpl.get(MaterialKeys.WAXED_WEATHERED_COPPER);
 
-    Material CHERRY_LOG = MaterialImpl.get("cherry_log");
+    Material WAXED_OXIDIZED_COPPER = MaterialImpl.get(MaterialKeys.WAXED_OXIDIZED_COPPER);
 
-    Material PALE_OAK_LOG = MaterialImpl.get("pale_oak_log");
+    Material GOLD_BLOCK = MaterialImpl.get(MaterialKeys.GOLD_BLOCK);
 
-    Material DARK_OAK_LOG = MaterialImpl.get("dark_oak_log");
+    Material DIAMOND_BLOCK = MaterialImpl.get(MaterialKeys.DIAMOND_BLOCK);
 
-    Material MANGROVE_LOG = MaterialImpl.get("mangrove_log");
+    Material NETHERITE_BLOCK = MaterialImpl.get(MaterialKeys.NETHERITE_BLOCK);
 
-    Material MANGROVE_ROOTS = MaterialImpl.get("mangrove_roots");
+    Material CHISELED_COPPER = MaterialImpl.get(MaterialKeys.CHISELED_COPPER);
 
-    Material MUDDY_MANGROVE_ROOTS = MaterialImpl.get("muddy_mangrove_roots");
+    Material EXPOSED_CHISELED_COPPER = MaterialImpl.get(MaterialKeys.EXPOSED_CHISELED_COPPER);
 
-    Material CRIMSON_STEM = MaterialImpl.get("crimson_stem");
+    Material WEATHERED_CHISELED_COPPER = MaterialImpl.get(MaterialKeys.WEATHERED_CHISELED_COPPER);
 
-    Material WARPED_STEM = MaterialImpl.get("warped_stem");
+    Material OXIDIZED_CHISELED_COPPER = MaterialImpl.get(MaterialKeys.OXIDIZED_CHISELED_COPPER);
 
-    Material BAMBOO_BLOCK = MaterialImpl.get("bamboo_block");
+    Material WAXED_CHISELED_COPPER = MaterialImpl.get(MaterialKeys.WAXED_CHISELED_COPPER);
 
-    Material STRIPPED_OAK_LOG = MaterialImpl.get("stripped_oak_log");
+    Material WAXED_EXPOSED_CHISELED_COPPER = MaterialImpl.get(MaterialKeys.WAXED_EXPOSED_CHISELED_COPPER);
 
-    Material STRIPPED_SPRUCE_LOG = MaterialImpl.get("stripped_spruce_log");
+    Material WAXED_WEATHERED_CHISELED_COPPER = MaterialImpl.get(MaterialKeys.WAXED_WEATHERED_CHISELED_COPPER);
 
-    Material STRIPPED_BIRCH_LOG = MaterialImpl.get("stripped_birch_log");
+    Material WAXED_OXIDIZED_CHISELED_COPPER = MaterialImpl.get(MaterialKeys.WAXED_OXIDIZED_CHISELED_COPPER);
 
-    Material STRIPPED_JUNGLE_LOG = MaterialImpl.get("stripped_jungle_log");
+    Material CUT_COPPER = MaterialImpl.get(MaterialKeys.CUT_COPPER);
 
-    Material STRIPPED_ACACIA_LOG = MaterialImpl.get("stripped_acacia_log");
+    Material EXPOSED_CUT_COPPER = MaterialImpl.get(MaterialKeys.EXPOSED_CUT_COPPER);
 
-    Material STRIPPED_CHERRY_LOG = MaterialImpl.get("stripped_cherry_log");
+    Material WEATHERED_CUT_COPPER = MaterialImpl.get(MaterialKeys.WEATHERED_CUT_COPPER);
 
-    Material STRIPPED_DARK_OAK_LOG = MaterialImpl.get("stripped_dark_oak_log");
+    Material OXIDIZED_CUT_COPPER = MaterialImpl.get(MaterialKeys.OXIDIZED_CUT_COPPER);
 
-    Material STRIPPED_PALE_OAK_LOG = MaterialImpl.get("stripped_pale_oak_log");
+    Material WAXED_CUT_COPPER = MaterialImpl.get(MaterialKeys.WAXED_CUT_COPPER);
 
-    Material STRIPPED_MANGROVE_LOG = MaterialImpl.get("stripped_mangrove_log");
+    Material WAXED_EXPOSED_CUT_COPPER = MaterialImpl.get(MaterialKeys.WAXED_EXPOSED_CUT_COPPER);
 
-    Material STRIPPED_CRIMSON_STEM = MaterialImpl.get("stripped_crimson_stem");
+    Material WAXED_WEATHERED_CUT_COPPER = MaterialImpl.get(MaterialKeys.WAXED_WEATHERED_CUT_COPPER);
 
-    Material STRIPPED_WARPED_STEM = MaterialImpl.get("stripped_warped_stem");
+    Material WAXED_OXIDIZED_CUT_COPPER = MaterialImpl.get(MaterialKeys.WAXED_OXIDIZED_CUT_COPPER);
 
-    Material STRIPPED_OAK_WOOD = MaterialImpl.get("stripped_oak_wood");
+    Material CUT_COPPER_STAIRS = MaterialImpl.get(MaterialKeys.CUT_COPPER_STAIRS);
 
-    Material STRIPPED_SPRUCE_WOOD = MaterialImpl.get("stripped_spruce_wood");
+    Material EXPOSED_CUT_COPPER_STAIRS = MaterialImpl.get(MaterialKeys.EXPOSED_CUT_COPPER_STAIRS);
 
-    Material STRIPPED_BIRCH_WOOD = MaterialImpl.get("stripped_birch_wood");
+    Material WEATHERED_CUT_COPPER_STAIRS = MaterialImpl.get(MaterialKeys.WEATHERED_CUT_COPPER_STAIRS);
 
-    Material STRIPPED_JUNGLE_WOOD = MaterialImpl.get("stripped_jungle_wood");
+    Material OXIDIZED_CUT_COPPER_STAIRS = MaterialImpl.get(MaterialKeys.OXIDIZED_CUT_COPPER_STAIRS);
 
-    Material STRIPPED_ACACIA_WOOD = MaterialImpl.get("stripped_acacia_wood");
+    Material WAXED_CUT_COPPER_STAIRS = MaterialImpl.get(MaterialKeys.WAXED_CUT_COPPER_STAIRS);
 
-    Material STRIPPED_CHERRY_WOOD = MaterialImpl.get("stripped_cherry_wood");
+    Material WAXED_EXPOSED_CUT_COPPER_STAIRS = MaterialImpl.get(MaterialKeys.WAXED_EXPOSED_CUT_COPPER_STAIRS);
 
-    Material STRIPPED_DARK_OAK_WOOD = MaterialImpl.get("stripped_dark_oak_wood");
+    Material WAXED_WEATHERED_CUT_COPPER_STAIRS = MaterialImpl.get(MaterialKeys.WAXED_WEATHERED_CUT_COPPER_STAIRS);
 
-    Material STRIPPED_PALE_OAK_WOOD = MaterialImpl.get("stripped_pale_oak_wood");
+    Material WAXED_OXIDIZED_CUT_COPPER_STAIRS = MaterialImpl.get(MaterialKeys.WAXED_OXIDIZED_CUT_COPPER_STAIRS);
 
-    Material STRIPPED_MANGROVE_WOOD = MaterialImpl.get("stripped_mangrove_wood");
+    Material CUT_COPPER_SLAB = MaterialImpl.get(MaterialKeys.CUT_COPPER_SLAB);
 
-    Material STRIPPED_CRIMSON_HYPHAE = MaterialImpl.get("stripped_crimson_hyphae");
+    Material EXPOSED_CUT_COPPER_SLAB = MaterialImpl.get(MaterialKeys.EXPOSED_CUT_COPPER_SLAB);
 
-    Material STRIPPED_WARPED_HYPHAE = MaterialImpl.get("stripped_warped_hyphae");
+    Material WEATHERED_CUT_COPPER_SLAB = MaterialImpl.get(MaterialKeys.WEATHERED_CUT_COPPER_SLAB);
 
-    Material STRIPPED_BAMBOO_BLOCK = MaterialImpl.get("stripped_bamboo_block");
+    Material OXIDIZED_CUT_COPPER_SLAB = MaterialImpl.get(MaterialKeys.OXIDIZED_CUT_COPPER_SLAB);
 
-    Material OAK_WOOD = MaterialImpl.get("oak_wood");
+    Material WAXED_CUT_COPPER_SLAB = MaterialImpl.get(MaterialKeys.WAXED_CUT_COPPER_SLAB);
 
-    Material SPRUCE_WOOD = MaterialImpl.get("spruce_wood");
+    Material WAXED_EXPOSED_CUT_COPPER_SLAB = MaterialImpl.get(MaterialKeys.WAXED_EXPOSED_CUT_COPPER_SLAB);
 
-    Material BIRCH_WOOD = MaterialImpl.get("birch_wood");
+    Material WAXED_WEATHERED_CUT_COPPER_SLAB = MaterialImpl.get(MaterialKeys.WAXED_WEATHERED_CUT_COPPER_SLAB);
 
-    Material JUNGLE_WOOD = MaterialImpl.get("jungle_wood");
+    Material WAXED_OXIDIZED_CUT_COPPER_SLAB = MaterialImpl.get(MaterialKeys.WAXED_OXIDIZED_CUT_COPPER_SLAB);
 
-    Material ACACIA_WOOD = MaterialImpl.get("acacia_wood");
+    Material OAK_LOG = MaterialImpl.get(MaterialKeys.OAK_LOG);
 
-    Material CHERRY_WOOD = MaterialImpl.get("cherry_wood");
+    Material SPRUCE_LOG = MaterialImpl.get(MaterialKeys.SPRUCE_LOG);
 
-    Material PALE_OAK_WOOD = MaterialImpl.get("pale_oak_wood");
+    Material BIRCH_LOG = MaterialImpl.get(MaterialKeys.BIRCH_LOG);
 
-    Material DARK_OAK_WOOD = MaterialImpl.get("dark_oak_wood");
+    Material JUNGLE_LOG = MaterialImpl.get(MaterialKeys.JUNGLE_LOG);
 
-    Material MANGROVE_WOOD = MaterialImpl.get("mangrove_wood");
+    Material ACACIA_LOG = MaterialImpl.get(MaterialKeys.ACACIA_LOG);
 
-    Material CRIMSON_HYPHAE = MaterialImpl.get("crimson_hyphae");
+    Material CHERRY_LOG = MaterialImpl.get(MaterialKeys.CHERRY_LOG);
 
-    Material WARPED_HYPHAE = MaterialImpl.get("warped_hyphae");
+    Material PALE_OAK_LOG = MaterialImpl.get(MaterialKeys.PALE_OAK_LOG);
 
-    Material OAK_LEAVES = MaterialImpl.get("oak_leaves");
+    Material DARK_OAK_LOG = MaterialImpl.get(MaterialKeys.DARK_OAK_LOG);
 
-    Material SPRUCE_LEAVES = MaterialImpl.get("spruce_leaves");
+    Material MANGROVE_LOG = MaterialImpl.get(MaterialKeys.MANGROVE_LOG);
 
-    Material BIRCH_LEAVES = MaterialImpl.get("birch_leaves");
+    Material POPLAR_LOG = MaterialImpl.get(MaterialKeys.POPLAR_LOG);
 
-    Material JUNGLE_LEAVES = MaterialImpl.get("jungle_leaves");
+    Material MANGROVE_ROOTS = MaterialImpl.get(MaterialKeys.MANGROVE_ROOTS);
 
-    Material ACACIA_LEAVES = MaterialImpl.get("acacia_leaves");
+    Material MUDDY_MANGROVE_ROOTS = MaterialImpl.get(MaterialKeys.MUDDY_MANGROVE_ROOTS);
 
-    Material CHERRY_LEAVES = MaterialImpl.get("cherry_leaves");
+    Material CRIMSON_STEM = MaterialImpl.get(MaterialKeys.CRIMSON_STEM);
 
-    Material DARK_OAK_LEAVES = MaterialImpl.get("dark_oak_leaves");
+    Material WARPED_STEM = MaterialImpl.get(MaterialKeys.WARPED_STEM);
 
-    Material PALE_OAK_LEAVES = MaterialImpl.get("pale_oak_leaves");
+    Material BAMBOO_BLOCK = MaterialImpl.get(MaterialKeys.BAMBOO_BLOCK);
 
-    Material MANGROVE_LEAVES = MaterialImpl.get("mangrove_leaves");
+    Material STRIPPED_OAK_LOG = MaterialImpl.get(MaterialKeys.STRIPPED_OAK_LOG);
 
-    Material AZALEA_LEAVES = MaterialImpl.get("azalea_leaves");
+    Material STRIPPED_SPRUCE_LOG = MaterialImpl.get(MaterialKeys.STRIPPED_SPRUCE_LOG);
 
-    Material FLOWERING_AZALEA_LEAVES = MaterialImpl.get("flowering_azalea_leaves");
+    Material STRIPPED_BIRCH_LOG = MaterialImpl.get(MaterialKeys.STRIPPED_BIRCH_LOG);
 
-    Material SPONGE = MaterialImpl.get("sponge");
+    Material STRIPPED_JUNGLE_LOG = MaterialImpl.get(MaterialKeys.STRIPPED_JUNGLE_LOG);
 
-    Material WET_SPONGE = MaterialImpl.get("wet_sponge");
+    Material STRIPPED_ACACIA_LOG = MaterialImpl.get(MaterialKeys.STRIPPED_ACACIA_LOG);
 
-    Material GLASS = MaterialImpl.get("glass");
+    Material STRIPPED_CHERRY_LOG = MaterialImpl.get(MaterialKeys.STRIPPED_CHERRY_LOG);
 
-    Material TINTED_GLASS = MaterialImpl.get("tinted_glass");
+    Material STRIPPED_DARK_OAK_LOG = MaterialImpl.get(MaterialKeys.STRIPPED_DARK_OAK_LOG);
 
-    Material LAPIS_BLOCK = MaterialImpl.get("lapis_block");
+    Material STRIPPED_PALE_OAK_LOG = MaterialImpl.get(MaterialKeys.STRIPPED_PALE_OAK_LOG);
 
-    Material SANDSTONE = MaterialImpl.get("sandstone");
+    Material STRIPPED_MANGROVE_LOG = MaterialImpl.get(MaterialKeys.STRIPPED_MANGROVE_LOG);
 
-    Material CHISELED_SANDSTONE = MaterialImpl.get("chiseled_sandstone");
+    Material STRIPPED_POPLAR_LOG = MaterialImpl.get(MaterialKeys.STRIPPED_POPLAR_LOG);
 
-    Material CUT_SANDSTONE = MaterialImpl.get("cut_sandstone");
+    Material STRIPPED_CRIMSON_STEM = MaterialImpl.get(MaterialKeys.STRIPPED_CRIMSON_STEM);
 
-    Material COBWEB = MaterialImpl.get("cobweb");
+    Material STRIPPED_WARPED_STEM = MaterialImpl.get(MaterialKeys.STRIPPED_WARPED_STEM);
 
-    Material SHORT_GRASS = MaterialImpl.get("short_grass");
+    Material STRIPPED_OAK_WOOD = MaterialImpl.get(MaterialKeys.STRIPPED_OAK_WOOD);
 
-    Material FERN = MaterialImpl.get("fern");
+    Material STRIPPED_SPRUCE_WOOD = MaterialImpl.get(MaterialKeys.STRIPPED_SPRUCE_WOOD);
 
-    Material BUSH = MaterialImpl.get("bush");
+    Material STRIPPED_BIRCH_WOOD = MaterialImpl.get(MaterialKeys.STRIPPED_BIRCH_WOOD);
 
-    Material AZALEA = MaterialImpl.get("azalea");
+    Material STRIPPED_JUNGLE_WOOD = MaterialImpl.get(MaterialKeys.STRIPPED_JUNGLE_WOOD);
 
-    Material FLOWERING_AZALEA = MaterialImpl.get("flowering_azalea");
+    Material STRIPPED_ACACIA_WOOD = MaterialImpl.get(MaterialKeys.STRIPPED_ACACIA_WOOD);
 
-    Material DEAD_BUSH = MaterialImpl.get("dead_bush");
+    Material STRIPPED_CHERRY_WOOD = MaterialImpl.get(MaterialKeys.STRIPPED_CHERRY_WOOD);
 
-    Material FIREFLY_BUSH = MaterialImpl.get("firefly_bush");
+    Material STRIPPED_DARK_OAK_WOOD = MaterialImpl.get(MaterialKeys.STRIPPED_DARK_OAK_WOOD);
 
-    Material SHORT_DRY_GRASS = MaterialImpl.get("short_dry_grass");
+    Material STRIPPED_PALE_OAK_WOOD = MaterialImpl.get(MaterialKeys.STRIPPED_PALE_OAK_WOOD);
 
-    Material TALL_DRY_GRASS = MaterialImpl.get("tall_dry_grass");
+    Material STRIPPED_MANGROVE_WOOD = MaterialImpl.get(MaterialKeys.STRIPPED_MANGROVE_WOOD);
 
-    Material SEAGRASS = MaterialImpl.get("seagrass");
+    Material STRIPPED_POPLAR_WOOD = MaterialImpl.get(MaterialKeys.STRIPPED_POPLAR_WOOD);
 
-    Material SEA_PICKLE = MaterialImpl.get("sea_pickle");
+    Material STRIPPED_CRIMSON_HYPHAE = MaterialImpl.get(MaterialKeys.STRIPPED_CRIMSON_HYPHAE);
 
-    Material WHITE_WOOL = MaterialImpl.get("white_wool");
+    Material STRIPPED_WARPED_HYPHAE = MaterialImpl.get(MaterialKeys.STRIPPED_WARPED_HYPHAE);
 
-    Material ORANGE_WOOL = MaterialImpl.get("orange_wool");
+    Material STRIPPED_BAMBOO_BLOCK = MaterialImpl.get(MaterialKeys.STRIPPED_BAMBOO_BLOCK);
 
-    Material MAGENTA_WOOL = MaterialImpl.get("magenta_wool");
+    Material OAK_WOOD = MaterialImpl.get(MaterialKeys.OAK_WOOD);
 
-    Material LIGHT_BLUE_WOOL = MaterialImpl.get("light_blue_wool");
+    Material SPRUCE_WOOD = MaterialImpl.get(MaterialKeys.SPRUCE_WOOD);
 
-    Material YELLOW_WOOL = MaterialImpl.get("yellow_wool");
+    Material BIRCH_WOOD = MaterialImpl.get(MaterialKeys.BIRCH_WOOD);
 
-    Material LIME_WOOL = MaterialImpl.get("lime_wool");
+    Material JUNGLE_WOOD = MaterialImpl.get(MaterialKeys.JUNGLE_WOOD);
 
-    Material PINK_WOOL = MaterialImpl.get("pink_wool");
+    Material ACACIA_WOOD = MaterialImpl.get(MaterialKeys.ACACIA_WOOD);
 
-    Material GRAY_WOOL = MaterialImpl.get("gray_wool");
+    Material CHERRY_WOOD = MaterialImpl.get(MaterialKeys.CHERRY_WOOD);
 
-    Material LIGHT_GRAY_WOOL = MaterialImpl.get("light_gray_wool");
+    Material PALE_OAK_WOOD = MaterialImpl.get(MaterialKeys.PALE_OAK_WOOD);
 
-    Material CYAN_WOOL = MaterialImpl.get("cyan_wool");
+    Material DARK_OAK_WOOD = MaterialImpl.get(MaterialKeys.DARK_OAK_WOOD);
 
-    Material PURPLE_WOOL = MaterialImpl.get("purple_wool");
+    Material MANGROVE_WOOD = MaterialImpl.get(MaterialKeys.MANGROVE_WOOD);
 
-    Material BLUE_WOOL = MaterialImpl.get("blue_wool");
+    Material POPLAR_WOOD = MaterialImpl.get(MaterialKeys.POPLAR_WOOD);
 
-    Material BROWN_WOOL = MaterialImpl.get("brown_wool");
+    Material CRIMSON_HYPHAE = MaterialImpl.get(MaterialKeys.CRIMSON_HYPHAE);
 
-    Material GREEN_WOOL = MaterialImpl.get("green_wool");
+    Material WARPED_HYPHAE = MaterialImpl.get(MaterialKeys.WARPED_HYPHAE);
 
-    Material RED_WOOL = MaterialImpl.get("red_wool");
+    Material OAK_LEAVES = MaterialImpl.get(MaterialKeys.OAK_LEAVES);
 
-    Material BLACK_WOOL = MaterialImpl.get("black_wool");
+    Material SPRUCE_LEAVES = MaterialImpl.get(MaterialKeys.SPRUCE_LEAVES);
 
-    Material DANDELION = MaterialImpl.get("dandelion");
+    Material BIRCH_LEAVES = MaterialImpl.get(MaterialKeys.BIRCH_LEAVES);
 
-    Material OPEN_EYEBLOSSOM = MaterialImpl.get("open_eyeblossom");
+    Material JUNGLE_LEAVES = MaterialImpl.get(MaterialKeys.JUNGLE_LEAVES);
 
-    Material CLOSED_EYEBLOSSOM = MaterialImpl.get("closed_eyeblossom");
+    Material ACACIA_LEAVES = MaterialImpl.get(MaterialKeys.ACACIA_LEAVES);
 
-    Material POPPY = MaterialImpl.get("poppy");
+    Material CHERRY_LEAVES = MaterialImpl.get(MaterialKeys.CHERRY_LEAVES);
 
-    Material BLUE_ORCHID = MaterialImpl.get("blue_orchid");
+    Material DARK_OAK_LEAVES = MaterialImpl.get(MaterialKeys.DARK_OAK_LEAVES);
 
-    Material ALLIUM = MaterialImpl.get("allium");
+    Material PALE_OAK_LEAVES = MaterialImpl.get(MaterialKeys.PALE_OAK_LEAVES);
 
-    Material AZURE_BLUET = MaterialImpl.get("azure_bluet");
+    Material MANGROVE_LEAVES = MaterialImpl.get(MaterialKeys.MANGROVE_LEAVES);
 
-    Material RED_TULIP = MaterialImpl.get("red_tulip");
+    Material RED_POPLAR_LEAVES = MaterialImpl.get(MaterialKeys.RED_POPLAR_LEAVES);
 
-    Material ORANGE_TULIP = MaterialImpl.get("orange_tulip");
+    Material ORANGE_POPLAR_LEAVES = MaterialImpl.get(MaterialKeys.ORANGE_POPLAR_LEAVES);
 
-    Material WHITE_TULIP = MaterialImpl.get("white_tulip");
+    Material YELLOW_POPLAR_LEAVES = MaterialImpl.get(MaterialKeys.YELLOW_POPLAR_LEAVES);
 
-    Material PINK_TULIP = MaterialImpl.get("pink_tulip");
+    Material AZALEA_LEAVES = MaterialImpl.get(MaterialKeys.AZALEA_LEAVES);
 
-    Material OXEYE_DAISY = MaterialImpl.get("oxeye_daisy");
+    Material FLOWERING_AZALEA_LEAVES = MaterialImpl.get(MaterialKeys.FLOWERING_AZALEA_LEAVES);
 
-    Material CORNFLOWER = MaterialImpl.get("cornflower");
+    Material SPONGE = MaterialImpl.get(MaterialKeys.SPONGE);
 
-    Material LILY_OF_THE_VALLEY = MaterialImpl.get("lily_of_the_valley");
+    Material WET_SPONGE = MaterialImpl.get(MaterialKeys.WET_SPONGE);
 
-    Material WITHER_ROSE = MaterialImpl.get("wither_rose");
+    Material GLASS = MaterialImpl.get(MaterialKeys.GLASS);
 
-    Material TORCHFLOWER = MaterialImpl.get("torchflower");
+    Material TINTED_GLASS = MaterialImpl.get(MaterialKeys.TINTED_GLASS);
 
-    Material PITCHER_PLANT = MaterialImpl.get("pitcher_plant");
+    Material LAPIS_BLOCK = MaterialImpl.get(MaterialKeys.LAPIS_BLOCK);
 
-    Material SPORE_BLOSSOM = MaterialImpl.get("spore_blossom");
+    Material SANDSTONE = MaterialImpl.get(MaterialKeys.SANDSTONE);
 
-    Material BROWN_MUSHROOM = MaterialImpl.get("brown_mushroom");
+    Material CHISELED_SANDSTONE = MaterialImpl.get(MaterialKeys.CHISELED_SANDSTONE);
 
-    Material RED_MUSHROOM = MaterialImpl.get("red_mushroom");
+    Material CUT_SANDSTONE = MaterialImpl.get(MaterialKeys.CUT_SANDSTONE);
 
-    Material CRIMSON_FUNGUS = MaterialImpl.get("crimson_fungus");
+    Material COBWEB = MaterialImpl.get(MaterialKeys.COBWEB);
 
-    Material WARPED_FUNGUS = MaterialImpl.get("warped_fungus");
+    Material SHORT_GRASS = MaterialImpl.get(MaterialKeys.SHORT_GRASS);
 
-    Material CRIMSON_ROOTS = MaterialImpl.get("crimson_roots");
+    Material FERN = MaterialImpl.get(MaterialKeys.FERN);
 
-    Material WARPED_ROOTS = MaterialImpl.get("warped_roots");
+    Material BUSH = MaterialImpl.get(MaterialKeys.BUSH);
 
-    Material NETHER_SPROUTS = MaterialImpl.get("nether_sprouts");
+    Material RED_SHRUB = MaterialImpl.get(MaterialKeys.RED_SHRUB);
 
-    Material WEEPING_VINES = MaterialImpl.get("weeping_vines");
+    Material AZALEA = MaterialImpl.get(MaterialKeys.AZALEA);
 
-    Material TWISTING_VINES = MaterialImpl.get("twisting_vines");
+    Material FLOWERING_AZALEA = MaterialImpl.get(MaterialKeys.FLOWERING_AZALEA);
 
-    Material SUGAR_CANE = MaterialImpl.get("sugar_cane");
+    Material DEAD_BUSH = MaterialImpl.get(MaterialKeys.DEAD_BUSH);
 
-    Material KELP = MaterialImpl.get("kelp");
+    Material FIREFLY_BUSH = MaterialImpl.get(MaterialKeys.FIREFLY_BUSH);
 
-    Material PINK_PETALS = MaterialImpl.get("pink_petals");
+    Material SHORT_DRY_GRASS = MaterialImpl.get(MaterialKeys.SHORT_DRY_GRASS);
 
-    Material WILDFLOWERS = MaterialImpl.get("wildflowers");
+    Material TALL_DRY_GRASS = MaterialImpl.get(MaterialKeys.TALL_DRY_GRASS);
 
-    Material LEAF_LITTER = MaterialImpl.get("leaf_litter");
+    Material SEAGRASS = MaterialImpl.get(MaterialKeys.SEAGRASS);
 
-    Material MOSS_CARPET = MaterialImpl.get("moss_carpet");
+    Material SEA_PICKLE = MaterialImpl.get(MaterialKeys.SEA_PICKLE);
 
-    Material MOSS_BLOCK = MaterialImpl.get("moss_block");
+    Material WHITE_WOOL = MaterialImpl.get(MaterialKeys.WHITE_WOOL);
 
-    Material PALE_MOSS_CARPET = MaterialImpl.get("pale_moss_carpet");
+    Material ORANGE_WOOL = MaterialImpl.get(MaterialKeys.ORANGE_WOOL);
 
-    Material PALE_HANGING_MOSS = MaterialImpl.get("pale_hanging_moss");
+    Material MAGENTA_WOOL = MaterialImpl.get(MaterialKeys.MAGENTA_WOOL);
 
-    Material PALE_MOSS_BLOCK = MaterialImpl.get("pale_moss_block");
+    Material LIGHT_BLUE_WOOL = MaterialImpl.get(MaterialKeys.LIGHT_BLUE_WOOL);
 
-    Material HANGING_ROOTS = MaterialImpl.get("hanging_roots");
+    Material YELLOW_WOOL = MaterialImpl.get(MaterialKeys.YELLOW_WOOL);
 
-    Material BIG_DRIPLEAF = MaterialImpl.get("big_dripleaf");
+    Material LIME_WOOL = MaterialImpl.get(MaterialKeys.LIME_WOOL);
 
-    Material SMALL_DRIPLEAF = MaterialImpl.get("small_dripleaf");
+    Material PINK_WOOL = MaterialImpl.get(MaterialKeys.PINK_WOOL);
 
-    Material BAMBOO = MaterialImpl.get("bamboo");
+    Material GRAY_WOOL = MaterialImpl.get(MaterialKeys.GRAY_WOOL);
 
-    Material OAK_SLAB = MaterialImpl.get("oak_slab");
+    Material LIGHT_GRAY_WOOL = MaterialImpl.get(MaterialKeys.LIGHT_GRAY_WOOL);
 
-    Material SPRUCE_SLAB = MaterialImpl.get("spruce_slab");
+    Material CYAN_WOOL = MaterialImpl.get(MaterialKeys.CYAN_WOOL);
 
-    Material BIRCH_SLAB = MaterialImpl.get("birch_slab");
+    Material PURPLE_WOOL = MaterialImpl.get(MaterialKeys.PURPLE_WOOL);
 
-    Material JUNGLE_SLAB = MaterialImpl.get("jungle_slab");
+    Material BLUE_WOOL = MaterialImpl.get(MaterialKeys.BLUE_WOOL);
 
-    Material ACACIA_SLAB = MaterialImpl.get("acacia_slab");
+    Material BROWN_WOOL = MaterialImpl.get(MaterialKeys.BROWN_WOOL);
 
-    Material CHERRY_SLAB = MaterialImpl.get("cherry_slab");
+    Material GREEN_WOOL = MaterialImpl.get(MaterialKeys.GREEN_WOOL);
 
-    Material DARK_OAK_SLAB = MaterialImpl.get("dark_oak_slab");
+    Material RED_WOOL = MaterialImpl.get(MaterialKeys.RED_WOOL);
 
-    Material PALE_OAK_SLAB = MaterialImpl.get("pale_oak_slab");
+    Material BLACK_WOOL = MaterialImpl.get(MaterialKeys.BLACK_WOOL);
 
-    Material MANGROVE_SLAB = MaterialImpl.get("mangrove_slab");
+    Material WHITE_WOOL_STAIRS = MaterialImpl.get(MaterialKeys.WHITE_WOOL_STAIRS);
 
-    Material BAMBOO_SLAB = MaterialImpl.get("bamboo_slab");
+    Material ORANGE_WOOL_STAIRS = MaterialImpl.get(MaterialKeys.ORANGE_WOOL_STAIRS);
 
-    Material BAMBOO_MOSAIC_SLAB = MaterialImpl.get("bamboo_mosaic_slab");
+    Material MAGENTA_WOOL_STAIRS = MaterialImpl.get(MaterialKeys.MAGENTA_WOOL_STAIRS);
 
-    Material CRIMSON_SLAB = MaterialImpl.get("crimson_slab");
+    Material LIGHT_BLUE_WOOL_STAIRS = MaterialImpl.get(MaterialKeys.LIGHT_BLUE_WOOL_STAIRS);
 
-    Material WARPED_SLAB = MaterialImpl.get("warped_slab");
+    Material YELLOW_WOOL_STAIRS = MaterialImpl.get(MaterialKeys.YELLOW_WOOL_STAIRS);
 
-    Material STONE_SLAB = MaterialImpl.get("stone_slab");
+    Material LIME_WOOL_STAIRS = MaterialImpl.get(MaterialKeys.LIME_WOOL_STAIRS);
 
-    Material SMOOTH_STONE_SLAB = MaterialImpl.get("smooth_stone_slab");
+    Material PINK_WOOL_STAIRS = MaterialImpl.get(MaterialKeys.PINK_WOOL_STAIRS);
 
-    Material SANDSTONE_SLAB = MaterialImpl.get("sandstone_slab");
+    Material GRAY_WOOL_STAIRS = MaterialImpl.get(MaterialKeys.GRAY_WOOL_STAIRS);
 
-    Material CUT_SANDSTONE_SLAB = MaterialImpl.get("cut_sandstone_slab");
+    Material LIGHT_GRAY_WOOL_STAIRS = MaterialImpl.get(MaterialKeys.LIGHT_GRAY_WOOL_STAIRS);
 
-    Material PETRIFIED_OAK_SLAB = MaterialImpl.get("petrified_oak_slab");
+    Material CYAN_WOOL_STAIRS = MaterialImpl.get(MaterialKeys.CYAN_WOOL_STAIRS);
 
-    Material COBBLESTONE_SLAB = MaterialImpl.get("cobblestone_slab");
+    Material PURPLE_WOOL_STAIRS = MaterialImpl.get(MaterialKeys.PURPLE_WOOL_STAIRS);
 
-    Material BRICK_SLAB = MaterialImpl.get("brick_slab");
+    Material BLUE_WOOL_STAIRS = MaterialImpl.get(MaterialKeys.BLUE_WOOL_STAIRS);
 
-    Material STONE_BRICK_SLAB = MaterialImpl.get("stone_brick_slab");
+    Material BROWN_WOOL_STAIRS = MaterialImpl.get(MaterialKeys.BROWN_WOOL_STAIRS);
 
-    Material MUD_BRICK_SLAB = MaterialImpl.get("mud_brick_slab");
+    Material GREEN_WOOL_STAIRS = MaterialImpl.get(MaterialKeys.GREEN_WOOL_STAIRS);
 
-    Material NETHER_BRICK_SLAB = MaterialImpl.get("nether_brick_slab");
+    Material RED_WOOL_STAIRS = MaterialImpl.get(MaterialKeys.RED_WOOL_STAIRS);
 
-    Material QUARTZ_SLAB = MaterialImpl.get("quartz_slab");
+    Material BLACK_WOOL_STAIRS = MaterialImpl.get(MaterialKeys.BLACK_WOOL_STAIRS);
 
-    Material RED_SANDSTONE_SLAB = MaterialImpl.get("red_sandstone_slab");
+    Material WHITE_WOOL_SLAB = MaterialImpl.get(MaterialKeys.WHITE_WOOL_SLAB);
 
-    Material CUT_RED_SANDSTONE_SLAB = MaterialImpl.get("cut_red_sandstone_slab");
+    Material ORANGE_WOOL_SLAB = MaterialImpl.get(MaterialKeys.ORANGE_WOOL_SLAB);
 
-    Material PURPUR_SLAB = MaterialImpl.get("purpur_slab");
+    Material MAGENTA_WOOL_SLAB = MaterialImpl.get(MaterialKeys.MAGENTA_WOOL_SLAB);
 
-    Material PRISMARINE_SLAB = MaterialImpl.get("prismarine_slab");
+    Material LIGHT_BLUE_WOOL_SLAB = MaterialImpl.get(MaterialKeys.LIGHT_BLUE_WOOL_SLAB);
 
-    Material PRISMARINE_BRICK_SLAB = MaterialImpl.get("prismarine_brick_slab");
+    Material YELLOW_WOOL_SLAB = MaterialImpl.get(MaterialKeys.YELLOW_WOOL_SLAB);
 
-    Material DARK_PRISMARINE_SLAB = MaterialImpl.get("dark_prismarine_slab");
+    Material LIME_WOOL_SLAB = MaterialImpl.get(MaterialKeys.LIME_WOOL_SLAB);
 
-    Material SMOOTH_QUARTZ = MaterialImpl.get("smooth_quartz");
+    Material PINK_WOOL_SLAB = MaterialImpl.get(MaterialKeys.PINK_WOOL_SLAB);
 
-    Material SMOOTH_RED_SANDSTONE = MaterialImpl.get("smooth_red_sandstone");
+    Material GRAY_WOOL_SLAB = MaterialImpl.get(MaterialKeys.GRAY_WOOL_SLAB);
 
-    Material SMOOTH_SANDSTONE = MaterialImpl.get("smooth_sandstone");
+    Material LIGHT_GRAY_WOOL_SLAB = MaterialImpl.get(MaterialKeys.LIGHT_GRAY_WOOL_SLAB);
 
-    Material SMOOTH_STONE = MaterialImpl.get("smooth_stone");
+    Material CYAN_WOOL_SLAB = MaterialImpl.get(MaterialKeys.CYAN_WOOL_SLAB);
 
-    Material BRICKS = MaterialImpl.get("bricks");
+    Material PURPLE_WOOL_SLAB = MaterialImpl.get(MaterialKeys.PURPLE_WOOL_SLAB);
 
-    Material ACACIA_SHELF = MaterialImpl.get("acacia_shelf");
+    Material BLUE_WOOL_SLAB = MaterialImpl.get(MaterialKeys.BLUE_WOOL_SLAB);
 
-    Material BAMBOO_SHELF = MaterialImpl.get("bamboo_shelf");
+    Material BROWN_WOOL_SLAB = MaterialImpl.get(MaterialKeys.BROWN_WOOL_SLAB);
 
-    Material BIRCH_SHELF = MaterialImpl.get("birch_shelf");
+    Material GREEN_WOOL_SLAB = MaterialImpl.get(MaterialKeys.GREEN_WOOL_SLAB);
 
-    Material CHERRY_SHELF = MaterialImpl.get("cherry_shelf");
+    Material RED_WOOL_SLAB = MaterialImpl.get(MaterialKeys.RED_WOOL_SLAB);
 
-    Material CRIMSON_SHELF = MaterialImpl.get("crimson_shelf");
+    Material BLACK_WOOL_SLAB = MaterialImpl.get(MaterialKeys.BLACK_WOOL_SLAB);
 
-    Material DARK_OAK_SHELF = MaterialImpl.get("dark_oak_shelf");
+    Material DANDELION = MaterialImpl.get(MaterialKeys.DANDELION);
 
-    Material JUNGLE_SHELF = MaterialImpl.get("jungle_shelf");
+    Material GOLDEN_DANDELION = MaterialImpl.get(MaterialKeys.GOLDEN_DANDELION);
 
-    Material MANGROVE_SHELF = MaterialImpl.get("mangrove_shelf");
+    Material OPEN_EYEBLOSSOM = MaterialImpl.get(MaterialKeys.OPEN_EYEBLOSSOM);
 
-    Material OAK_SHELF = MaterialImpl.get("oak_shelf");
+    Material CLOSED_EYEBLOSSOM = MaterialImpl.get(MaterialKeys.CLOSED_EYEBLOSSOM);
 
-    Material PALE_OAK_SHELF = MaterialImpl.get("pale_oak_shelf");
+    Material POPPY = MaterialImpl.get(MaterialKeys.POPPY);
 
-    Material SPRUCE_SHELF = MaterialImpl.get("spruce_shelf");
+    Material BLUE_ORCHID = MaterialImpl.get(MaterialKeys.BLUE_ORCHID);
 
-    Material WARPED_SHELF = MaterialImpl.get("warped_shelf");
+    Material ALLIUM = MaterialImpl.get(MaterialKeys.ALLIUM);
 
-    Material BOOKSHELF = MaterialImpl.get("bookshelf");
+    Material AZURE_BLUET = MaterialImpl.get(MaterialKeys.AZURE_BLUET);
 
-    Material CHISELED_BOOKSHELF = MaterialImpl.get("chiseled_bookshelf");
+    Material RED_TULIP = MaterialImpl.get(MaterialKeys.RED_TULIP);
 
-    Material DECORATED_POT = MaterialImpl.get("decorated_pot");
+    Material ORANGE_TULIP = MaterialImpl.get(MaterialKeys.ORANGE_TULIP);
 
-    Material MOSSY_COBBLESTONE = MaterialImpl.get("mossy_cobblestone");
+    Material WHITE_TULIP = MaterialImpl.get(MaterialKeys.WHITE_TULIP);
 
-    Material OBSIDIAN = MaterialImpl.get("obsidian");
+    Material PINK_TULIP = MaterialImpl.get(MaterialKeys.PINK_TULIP);
 
-    Material TORCH = MaterialImpl.get("torch");
+    Material OXEYE_DAISY = MaterialImpl.get(MaterialKeys.OXEYE_DAISY);
 
-    Material END_ROD = MaterialImpl.get("end_rod");
+    Material CORNFLOWER = MaterialImpl.get(MaterialKeys.CORNFLOWER);
 
-    Material CHORUS_PLANT = MaterialImpl.get("chorus_plant");
+    Material LILY_OF_THE_VALLEY = MaterialImpl.get(MaterialKeys.LILY_OF_THE_VALLEY);
 
-    Material CHORUS_FLOWER = MaterialImpl.get("chorus_flower");
+    Material WITHER_ROSE = MaterialImpl.get(MaterialKeys.WITHER_ROSE);
 
-    Material PURPUR_BLOCK = MaterialImpl.get("purpur_block");
+    Material TORCHFLOWER = MaterialImpl.get(MaterialKeys.TORCHFLOWER);
 
-    Material PURPUR_PILLAR = MaterialImpl.get("purpur_pillar");
+    Material PITCHER_PLANT = MaterialImpl.get(MaterialKeys.PITCHER_PLANT);
 
-    Material PURPUR_STAIRS = MaterialImpl.get("purpur_stairs");
+    Material SPORE_BLOSSOM = MaterialImpl.get(MaterialKeys.SPORE_BLOSSOM);
 
-    Material SPAWNER = MaterialImpl.get("spawner");
+    Material BROWN_MUSHROOM = MaterialImpl.get(MaterialKeys.BROWN_MUSHROOM);
 
-    Material CREAKING_HEART = MaterialImpl.get("creaking_heart");
+    Material RED_MUSHROOM = MaterialImpl.get(MaterialKeys.RED_MUSHROOM);
 
-    Material CHEST = MaterialImpl.get("chest");
+    Material SHELF_MUSHROOM = MaterialImpl.get(MaterialKeys.SHELF_MUSHROOM);
 
-    Material CRAFTING_TABLE = MaterialImpl.get("crafting_table");
+    Material CRIMSON_FUNGUS = MaterialImpl.get(MaterialKeys.CRIMSON_FUNGUS);
 
-    Material FARMLAND = MaterialImpl.get("farmland");
+    Material WARPED_FUNGUS = MaterialImpl.get(MaterialKeys.WARPED_FUNGUS);
 
-    Material FURNACE = MaterialImpl.get("furnace");
+    Material CRIMSON_ROOTS = MaterialImpl.get(MaterialKeys.CRIMSON_ROOTS);
 
-    Material LADDER = MaterialImpl.get("ladder");
+    Material WARPED_ROOTS = MaterialImpl.get(MaterialKeys.WARPED_ROOTS);
 
-    Material COBBLESTONE_STAIRS = MaterialImpl.get("cobblestone_stairs");
+    Material NETHER_SPROUTS = MaterialImpl.get(MaterialKeys.NETHER_SPROUTS);
 
-    Material SNOW = MaterialImpl.get("snow");
+    Material WEEPING_VINES = MaterialImpl.get(MaterialKeys.WEEPING_VINES);
 
-    Material ICE = MaterialImpl.get("ice");
+    Material TWISTING_VINES = MaterialImpl.get(MaterialKeys.TWISTING_VINES);
 
-    Material SNOW_BLOCK = MaterialImpl.get("snow_block");
+    Material SUGAR_CANE = MaterialImpl.get(MaterialKeys.SUGAR_CANE);
 
-    Material CACTUS = MaterialImpl.get("cactus");
+    Material KELP = MaterialImpl.get(MaterialKeys.KELP);
 
-    Material CACTUS_FLOWER = MaterialImpl.get("cactus_flower");
+    Material PINK_PETALS = MaterialImpl.get(MaterialKeys.PINK_PETALS);
 
-    Material CLAY = MaterialImpl.get("clay");
+    Material WILDFLOWERS = MaterialImpl.get(MaterialKeys.WILDFLOWERS);
 
-    Material JUKEBOX = MaterialImpl.get("jukebox");
+    Material LEAF_LITTER = MaterialImpl.get(MaterialKeys.LEAF_LITTER);
 
-    Material OAK_FENCE = MaterialImpl.get("oak_fence");
+    Material MOSS_CARPET = MaterialImpl.get(MaterialKeys.MOSS_CARPET);
 
-    Material SPRUCE_FENCE = MaterialImpl.get("spruce_fence");
+    Material MOSS_BLOCK = MaterialImpl.get(MaterialKeys.MOSS_BLOCK);
 
-    Material BIRCH_FENCE = MaterialImpl.get("birch_fence");
+    Material PALE_MOSS_CARPET = MaterialImpl.get(MaterialKeys.PALE_MOSS_CARPET);
 
-    Material JUNGLE_FENCE = MaterialImpl.get("jungle_fence");
+    Material PALE_HANGING_MOSS = MaterialImpl.get(MaterialKeys.PALE_HANGING_MOSS);
 
-    Material ACACIA_FENCE = MaterialImpl.get("acacia_fence");
+    Material PALE_MOSS_BLOCK = MaterialImpl.get(MaterialKeys.PALE_MOSS_BLOCK);
 
-    Material CHERRY_FENCE = MaterialImpl.get("cherry_fence");
+    Material HANGING_ROOTS = MaterialImpl.get(MaterialKeys.HANGING_ROOTS);
 
-    Material DARK_OAK_FENCE = MaterialImpl.get("dark_oak_fence");
+    Material BIG_DRIPLEAF = MaterialImpl.get(MaterialKeys.BIG_DRIPLEAF);
 
-    Material PALE_OAK_FENCE = MaterialImpl.get("pale_oak_fence");
+    Material SMALL_DRIPLEAF = MaterialImpl.get(MaterialKeys.SMALL_DRIPLEAF);
 
-    Material MANGROVE_FENCE = MaterialImpl.get("mangrove_fence");
+    Material BAMBOO = MaterialImpl.get(MaterialKeys.BAMBOO);
 
-    Material BAMBOO_FENCE = MaterialImpl.get("bamboo_fence");
+    Material OAK_SLAB = MaterialImpl.get(MaterialKeys.OAK_SLAB);
 
-    Material CRIMSON_FENCE = MaterialImpl.get("crimson_fence");
+    Material SPRUCE_SLAB = MaterialImpl.get(MaterialKeys.SPRUCE_SLAB);
 
-    Material WARPED_FENCE = MaterialImpl.get("warped_fence");
+    Material BIRCH_SLAB = MaterialImpl.get(MaterialKeys.BIRCH_SLAB);
 
-    Material PUMPKIN = MaterialImpl.get("pumpkin");
+    Material JUNGLE_SLAB = MaterialImpl.get(MaterialKeys.JUNGLE_SLAB);
 
-    Material CARVED_PUMPKIN = MaterialImpl.get("carved_pumpkin");
+    Material ACACIA_SLAB = MaterialImpl.get(MaterialKeys.ACACIA_SLAB);
 
-    Material JACK_O_LANTERN = MaterialImpl.get("jack_o_lantern");
+    Material CHERRY_SLAB = MaterialImpl.get(MaterialKeys.CHERRY_SLAB);
 
-    Material NETHERRACK = MaterialImpl.get("netherrack");
+    Material DARK_OAK_SLAB = MaterialImpl.get(MaterialKeys.DARK_OAK_SLAB);
 
-    Material SOUL_SAND = MaterialImpl.get("soul_sand");
+    Material PALE_OAK_SLAB = MaterialImpl.get(MaterialKeys.PALE_OAK_SLAB);
 
-    Material SOUL_SOIL = MaterialImpl.get("soul_soil");
+    Material MANGROVE_SLAB = MaterialImpl.get(MaterialKeys.MANGROVE_SLAB);
 
-    Material BASALT = MaterialImpl.get("basalt");
+    Material POPLAR_SLAB = MaterialImpl.get(MaterialKeys.POPLAR_SLAB);
 
-    Material POLISHED_BASALT = MaterialImpl.get("polished_basalt");
+    Material BAMBOO_SLAB = MaterialImpl.get(MaterialKeys.BAMBOO_SLAB);
 
-    Material SMOOTH_BASALT = MaterialImpl.get("smooth_basalt");
+    Material BAMBOO_MOSAIC_SLAB = MaterialImpl.get(MaterialKeys.BAMBOO_MOSAIC_SLAB);
 
-    Material SOUL_TORCH = MaterialImpl.get("soul_torch");
+    Material CRIMSON_SLAB = MaterialImpl.get(MaterialKeys.CRIMSON_SLAB);
 
-    Material COPPER_TORCH = MaterialImpl.get("copper_torch");
+    Material WARPED_SLAB = MaterialImpl.get(MaterialKeys.WARPED_SLAB);
 
-    Material GLOWSTONE = MaterialImpl.get("glowstone");
+    Material STONE_SLAB = MaterialImpl.get(MaterialKeys.STONE_SLAB);
 
-    Material INFESTED_STONE = MaterialImpl.get("infested_stone");
+    Material SMOOTH_STONE_SLAB = MaterialImpl.get(MaterialKeys.SMOOTH_STONE_SLAB);
 
-    Material INFESTED_COBBLESTONE = MaterialImpl.get("infested_cobblestone");
+    Material SANDSTONE_SLAB = MaterialImpl.get(MaterialKeys.SANDSTONE_SLAB);
 
-    Material INFESTED_STONE_BRICKS = MaterialImpl.get("infested_stone_bricks");
+    Material CUT_SANDSTONE_SLAB = MaterialImpl.get(MaterialKeys.CUT_SANDSTONE_SLAB);
 
-    Material INFESTED_MOSSY_STONE_BRICKS = MaterialImpl.get("infested_mossy_stone_bricks");
+    Material PETRIFIED_OAK_SLAB = MaterialImpl.get(MaterialKeys.PETRIFIED_OAK_SLAB);
 
-    Material INFESTED_CRACKED_STONE_BRICKS = MaterialImpl.get("infested_cracked_stone_bricks");
+    Material COBBLESTONE_SLAB = MaterialImpl.get(MaterialKeys.COBBLESTONE_SLAB);
 
-    Material INFESTED_CHISELED_STONE_BRICKS = MaterialImpl.get("infested_chiseled_stone_bricks");
+    Material BRICK_SLAB = MaterialImpl.get(MaterialKeys.BRICK_SLAB);
 
-    Material INFESTED_DEEPSLATE = MaterialImpl.get("infested_deepslate");
+    Material STONE_BRICK_SLAB = MaterialImpl.get(MaterialKeys.STONE_BRICK_SLAB);
 
-    Material STONE_BRICKS = MaterialImpl.get("stone_bricks");
+    Material MUD_BRICK_SLAB = MaterialImpl.get(MaterialKeys.MUD_BRICK_SLAB);
 
-    Material MOSSY_STONE_BRICKS = MaterialImpl.get("mossy_stone_bricks");
+    Material NETHER_BRICK_SLAB = MaterialImpl.get(MaterialKeys.NETHER_BRICK_SLAB);
 
-    Material CRACKED_STONE_BRICKS = MaterialImpl.get("cracked_stone_bricks");
+    Material QUARTZ_SLAB = MaterialImpl.get(MaterialKeys.QUARTZ_SLAB);
 
-    Material CHISELED_STONE_BRICKS = MaterialImpl.get("chiseled_stone_bricks");
+    Material RED_SANDSTONE_SLAB = MaterialImpl.get(MaterialKeys.RED_SANDSTONE_SLAB);
 
-    Material PACKED_MUD = MaterialImpl.get("packed_mud");
+    Material CUT_RED_SANDSTONE_SLAB = MaterialImpl.get(MaterialKeys.CUT_RED_SANDSTONE_SLAB);
 
-    Material MUD_BRICKS = MaterialImpl.get("mud_bricks");
+    Material PURPUR_SLAB = MaterialImpl.get(MaterialKeys.PURPUR_SLAB);
 
-    Material DEEPSLATE_BRICKS = MaterialImpl.get("deepslate_bricks");
+    Material PRISMARINE_SLAB = MaterialImpl.get(MaterialKeys.PRISMARINE_SLAB);
 
-    Material CRACKED_DEEPSLATE_BRICKS = MaterialImpl.get("cracked_deepslate_bricks");
+    Material PRISMARINE_BRICK_SLAB = MaterialImpl.get(MaterialKeys.PRISMARINE_BRICK_SLAB);
 
-    Material DEEPSLATE_TILES = MaterialImpl.get("deepslate_tiles");
+    Material DARK_PRISMARINE_SLAB = MaterialImpl.get(MaterialKeys.DARK_PRISMARINE_SLAB);
 
-    Material CRACKED_DEEPSLATE_TILES = MaterialImpl.get("cracked_deepslate_tiles");
+    Material SMOOTH_QUARTZ = MaterialImpl.get(MaterialKeys.SMOOTH_QUARTZ);
 
-    Material CHISELED_DEEPSLATE = MaterialImpl.get("chiseled_deepslate");
+    Material SMOOTH_RED_SANDSTONE = MaterialImpl.get(MaterialKeys.SMOOTH_RED_SANDSTONE);
 
-    Material REINFORCED_DEEPSLATE = MaterialImpl.get("reinforced_deepslate");
+    Material SMOOTH_SANDSTONE = MaterialImpl.get(MaterialKeys.SMOOTH_SANDSTONE);
 
-    Material BROWN_MUSHROOM_BLOCK = MaterialImpl.get("brown_mushroom_block");
+    Material SMOOTH_STONE = MaterialImpl.get(MaterialKeys.SMOOTH_STONE);
 
-    Material RED_MUSHROOM_BLOCK = MaterialImpl.get("red_mushroom_block");
+    Material BRICKS = MaterialImpl.get(MaterialKeys.BRICKS);
 
-    Material MUSHROOM_STEM = MaterialImpl.get("mushroom_stem");
+    Material ACACIA_SHELF = MaterialImpl.get(MaterialKeys.ACACIA_SHELF);
 
-    Material IRON_BARS = MaterialImpl.get("iron_bars");
+    Material BAMBOO_SHELF = MaterialImpl.get(MaterialKeys.BAMBOO_SHELF);
 
-    Material COPPER_BARS = MaterialImpl.get("copper_bars");
+    Material BIRCH_SHELF = MaterialImpl.get(MaterialKeys.BIRCH_SHELF);
 
-    Material EXPOSED_COPPER_BARS = MaterialImpl.get("exposed_copper_bars");
+    Material CHERRY_SHELF = MaterialImpl.get(MaterialKeys.CHERRY_SHELF);
 
-    Material WEATHERED_COPPER_BARS = MaterialImpl.get("weathered_copper_bars");
+    Material CRIMSON_SHELF = MaterialImpl.get(MaterialKeys.CRIMSON_SHELF);
 
-    Material OXIDIZED_COPPER_BARS = MaterialImpl.get("oxidized_copper_bars");
+    Material DARK_OAK_SHELF = MaterialImpl.get(MaterialKeys.DARK_OAK_SHELF);
 
-    Material WAXED_COPPER_BARS = MaterialImpl.get("waxed_copper_bars");
+    Material JUNGLE_SHELF = MaterialImpl.get(MaterialKeys.JUNGLE_SHELF);
 
-    Material WAXED_EXPOSED_COPPER_BARS = MaterialImpl.get("waxed_exposed_copper_bars");
+    Material MANGROVE_SHELF = MaterialImpl.get(MaterialKeys.MANGROVE_SHELF);
 
-    Material WAXED_WEATHERED_COPPER_BARS = MaterialImpl.get("waxed_weathered_copper_bars");
+    Material POPLAR_SHELF = MaterialImpl.get(MaterialKeys.POPLAR_SHELF);
 
-    Material WAXED_OXIDIZED_COPPER_BARS = MaterialImpl.get("waxed_oxidized_copper_bars");
+    Material OAK_SHELF = MaterialImpl.get(MaterialKeys.OAK_SHELF);
 
-    Material IRON_CHAIN = MaterialImpl.get("iron_chain");
+    Material PALE_OAK_SHELF = MaterialImpl.get(MaterialKeys.PALE_OAK_SHELF);
 
-    Material COPPER_CHAIN = MaterialImpl.get("copper_chain");
+    Material SPRUCE_SHELF = MaterialImpl.get(MaterialKeys.SPRUCE_SHELF);
 
-    Material EXPOSED_COPPER_CHAIN = MaterialImpl.get("exposed_copper_chain");
+    Material WARPED_SHELF = MaterialImpl.get(MaterialKeys.WARPED_SHELF);
 
-    Material WEATHERED_COPPER_CHAIN = MaterialImpl.get("weathered_copper_chain");
+    Material BOOKSHELF = MaterialImpl.get(MaterialKeys.BOOKSHELF);
 
-    Material OXIDIZED_COPPER_CHAIN = MaterialImpl.get("oxidized_copper_chain");
+    Material CHISELED_BOOKSHELF = MaterialImpl.get(MaterialKeys.CHISELED_BOOKSHELF);
 
-    Material WAXED_COPPER_CHAIN = MaterialImpl.get("waxed_copper_chain");
+    Material DECORATED_POT = MaterialImpl.get(MaterialKeys.DECORATED_POT);
 
-    Material WAXED_EXPOSED_COPPER_CHAIN = MaterialImpl.get("waxed_exposed_copper_chain");
+    Material MOSSY_COBBLESTONE = MaterialImpl.get(MaterialKeys.MOSSY_COBBLESTONE);
 
-    Material WAXED_WEATHERED_COPPER_CHAIN = MaterialImpl.get("waxed_weathered_copper_chain");
+    Material OBSIDIAN = MaterialImpl.get(MaterialKeys.OBSIDIAN);
 
-    Material WAXED_OXIDIZED_COPPER_CHAIN = MaterialImpl.get("waxed_oxidized_copper_chain");
+    Material TORCH = MaterialImpl.get(MaterialKeys.TORCH);
 
-    Material GLASS_PANE = MaterialImpl.get("glass_pane");
+    Material END_ROD = MaterialImpl.get(MaterialKeys.END_ROD);
 
-    Material MELON = MaterialImpl.get("melon");
+    Material CHORUS_PLANT = MaterialImpl.get(MaterialKeys.CHORUS_PLANT);
 
-    Material VINE = MaterialImpl.get("vine");
+    Material CHORUS_FLOWER = MaterialImpl.get(MaterialKeys.CHORUS_FLOWER);
 
-    Material GLOW_LICHEN = MaterialImpl.get("glow_lichen");
+    Material PURPUR_BLOCK = MaterialImpl.get(MaterialKeys.PURPUR_BLOCK);
 
-    Material RESIN_CLUMP = MaterialImpl.get("resin_clump");
+    Material PURPUR_PILLAR = MaterialImpl.get(MaterialKeys.PURPUR_PILLAR);
 
-    Material RESIN_BLOCK = MaterialImpl.get("resin_block");
+    Material PURPUR_STAIRS = MaterialImpl.get(MaterialKeys.PURPUR_STAIRS);
 
-    Material RESIN_BRICKS = MaterialImpl.get("resin_bricks");
+    Material SPAWNER = MaterialImpl.get(MaterialKeys.SPAWNER);
 
-    Material RESIN_BRICK_STAIRS = MaterialImpl.get("resin_brick_stairs");
+    Material CREAKING_HEART = MaterialImpl.get(MaterialKeys.CREAKING_HEART);
 
-    Material RESIN_BRICK_SLAB = MaterialImpl.get("resin_brick_slab");
+    Material CHEST = MaterialImpl.get(MaterialKeys.CHEST);
 
-    Material RESIN_BRICK_WALL = MaterialImpl.get("resin_brick_wall");
+    Material CRAFTING_TABLE = MaterialImpl.get(MaterialKeys.CRAFTING_TABLE);
 
-    Material CHISELED_RESIN_BRICKS = MaterialImpl.get("chiseled_resin_bricks");
+    Material FARMLAND = MaterialImpl.get(MaterialKeys.FARMLAND);
 
-    Material BRICK_STAIRS = MaterialImpl.get("brick_stairs");
+    Material FURNACE = MaterialImpl.get(MaterialKeys.FURNACE);
 
-    Material STONE_BRICK_STAIRS = MaterialImpl.get("stone_brick_stairs");
+    Material LADDER = MaterialImpl.get(MaterialKeys.LADDER);
 
-    Material MUD_BRICK_STAIRS = MaterialImpl.get("mud_brick_stairs");
+    Material COBBLESTONE_STAIRS = MaterialImpl.get(MaterialKeys.COBBLESTONE_STAIRS);
 
-    Material MYCELIUM = MaterialImpl.get("mycelium");
+    Material SNOW = MaterialImpl.get(MaterialKeys.SNOW);
 
-    Material LILY_PAD = MaterialImpl.get("lily_pad");
+    Material ICE = MaterialImpl.get(MaterialKeys.ICE);
 
-    Material NETHER_BRICKS = MaterialImpl.get("nether_bricks");
+    Material SNOW_BLOCK = MaterialImpl.get(MaterialKeys.SNOW_BLOCK);
 
-    Material CRACKED_NETHER_BRICKS = MaterialImpl.get("cracked_nether_bricks");
+    Material SNOW_BRICKS = MaterialImpl.get(MaterialKeys.SNOW_BRICKS);
 
-    Material CHISELED_NETHER_BRICKS = MaterialImpl.get("chiseled_nether_bricks");
+    Material SNOW_BRICK_STAIRS = MaterialImpl.get(MaterialKeys.SNOW_BRICK_STAIRS);
 
-    Material NETHER_BRICK_FENCE = MaterialImpl.get("nether_brick_fence");
+    Material SNOW_BRICK_SLAB = MaterialImpl.get(MaterialKeys.SNOW_BRICK_SLAB);
 
-    Material NETHER_BRICK_STAIRS = MaterialImpl.get("nether_brick_stairs");
+    Material SNOW_BRICK_WALL = MaterialImpl.get(MaterialKeys.SNOW_BRICK_WALL);
 
-    Material SCULK = MaterialImpl.get("sculk");
+    Material CACTUS = MaterialImpl.get(MaterialKeys.CACTUS);
 
-    Material SCULK_VEIN = MaterialImpl.get("sculk_vein");
+    Material CACTUS_FLOWER = MaterialImpl.get(MaterialKeys.CACTUS_FLOWER);
 
-    Material SCULK_CATALYST = MaterialImpl.get("sculk_catalyst");
+    Material CLAY = MaterialImpl.get(MaterialKeys.CLAY);
 
-    Material SCULK_SHRIEKER = MaterialImpl.get("sculk_shrieker");
+    Material JUKEBOX = MaterialImpl.get(MaterialKeys.JUKEBOX);
 
-    Material ENCHANTING_TABLE = MaterialImpl.get("enchanting_table");
+    Material OAK_FENCE = MaterialImpl.get(MaterialKeys.OAK_FENCE);
 
-    Material END_PORTAL_FRAME = MaterialImpl.get("end_portal_frame");
+    Material SPRUCE_FENCE = MaterialImpl.get(MaterialKeys.SPRUCE_FENCE);
 
-    Material END_STONE = MaterialImpl.get("end_stone");
+    Material BIRCH_FENCE = MaterialImpl.get(MaterialKeys.BIRCH_FENCE);
 
-    Material END_STONE_BRICKS = MaterialImpl.get("end_stone_bricks");
+    Material JUNGLE_FENCE = MaterialImpl.get(MaterialKeys.JUNGLE_FENCE);
 
-    Material DRAGON_EGG = MaterialImpl.get("dragon_egg");
+    Material ACACIA_FENCE = MaterialImpl.get(MaterialKeys.ACACIA_FENCE);
 
-    Material SANDSTONE_STAIRS = MaterialImpl.get("sandstone_stairs");
+    Material CHERRY_FENCE = MaterialImpl.get(MaterialKeys.CHERRY_FENCE);
 
-    Material ENDER_CHEST = MaterialImpl.get("ender_chest");
+    Material DARK_OAK_FENCE = MaterialImpl.get(MaterialKeys.DARK_OAK_FENCE);
 
-    Material EMERALD_BLOCK = MaterialImpl.get("emerald_block");
+    Material PALE_OAK_FENCE = MaterialImpl.get(MaterialKeys.PALE_OAK_FENCE);
 
-    Material OAK_STAIRS = MaterialImpl.get("oak_stairs");
+    Material MANGROVE_FENCE = MaterialImpl.get(MaterialKeys.MANGROVE_FENCE);
 
-    Material SPRUCE_STAIRS = MaterialImpl.get("spruce_stairs");
+    Material POPLAR_FENCE = MaterialImpl.get(MaterialKeys.POPLAR_FENCE);
 
-    Material BIRCH_STAIRS = MaterialImpl.get("birch_stairs");
+    Material BAMBOO_FENCE = MaterialImpl.get(MaterialKeys.BAMBOO_FENCE);
 
-    Material JUNGLE_STAIRS = MaterialImpl.get("jungle_stairs");
+    Material CRIMSON_FENCE = MaterialImpl.get(MaterialKeys.CRIMSON_FENCE);
 
-    Material ACACIA_STAIRS = MaterialImpl.get("acacia_stairs");
+    Material WARPED_FENCE = MaterialImpl.get(MaterialKeys.WARPED_FENCE);
 
-    Material CHERRY_STAIRS = MaterialImpl.get("cherry_stairs");
+    Material PUMPKIN = MaterialImpl.get(MaterialKeys.PUMPKIN);
 
-    Material DARK_OAK_STAIRS = MaterialImpl.get("dark_oak_stairs");
+    Material CARVED_PUMPKIN = MaterialImpl.get(MaterialKeys.CARVED_PUMPKIN);
 
-    Material PALE_OAK_STAIRS = MaterialImpl.get("pale_oak_stairs");
+    Material JACK_O_LANTERN = MaterialImpl.get(MaterialKeys.JACK_O_LANTERN);
 
-    Material MANGROVE_STAIRS = MaterialImpl.get("mangrove_stairs");
+    Material NETHERRACK = MaterialImpl.get(MaterialKeys.NETHERRACK);
 
-    Material BAMBOO_STAIRS = MaterialImpl.get("bamboo_stairs");
+    Material SOUL_SAND = MaterialImpl.get(MaterialKeys.SOUL_SAND);
 
-    Material BAMBOO_MOSAIC_STAIRS = MaterialImpl.get("bamboo_mosaic_stairs");
+    Material SOUL_SOIL = MaterialImpl.get(MaterialKeys.SOUL_SOIL);
 
-    Material CRIMSON_STAIRS = MaterialImpl.get("crimson_stairs");
+    Material BASALT = MaterialImpl.get(MaterialKeys.BASALT);
 
-    Material WARPED_STAIRS = MaterialImpl.get("warped_stairs");
+    Material POLISHED_BASALT = MaterialImpl.get(MaterialKeys.POLISHED_BASALT);
 
-    Material COMMAND_BLOCK = MaterialImpl.get("command_block");
+    Material SMOOTH_BASALT = MaterialImpl.get(MaterialKeys.SMOOTH_BASALT);
 
-    Material BEACON = MaterialImpl.get("beacon");
+    Material SOUL_TORCH = MaterialImpl.get(MaterialKeys.SOUL_TORCH);
 
-    Material COBBLESTONE_WALL = MaterialImpl.get("cobblestone_wall");
+    Material COPPER_TORCH = MaterialImpl.get(MaterialKeys.COPPER_TORCH);
 
-    Material MOSSY_COBBLESTONE_WALL = MaterialImpl.get("mossy_cobblestone_wall");
+    Material GLOWSTONE = MaterialImpl.get(MaterialKeys.GLOWSTONE);
 
-    Material BRICK_WALL = MaterialImpl.get("brick_wall");
+    Material INFESTED_STONE = MaterialImpl.get(MaterialKeys.INFESTED_STONE);
 
-    Material PRISMARINE_WALL = MaterialImpl.get("prismarine_wall");
+    Material INFESTED_COBBLESTONE = MaterialImpl.get(MaterialKeys.INFESTED_COBBLESTONE);
 
-    Material RED_SANDSTONE_WALL = MaterialImpl.get("red_sandstone_wall");
+    Material INFESTED_STONE_BRICKS = MaterialImpl.get(MaterialKeys.INFESTED_STONE_BRICKS);
 
-    Material MOSSY_STONE_BRICK_WALL = MaterialImpl.get("mossy_stone_brick_wall");
+    Material INFESTED_MOSSY_STONE_BRICKS = MaterialImpl.get(MaterialKeys.INFESTED_MOSSY_STONE_BRICKS);
 
-    Material GRANITE_WALL = MaterialImpl.get("granite_wall");
+    Material INFESTED_CRACKED_STONE_BRICKS = MaterialImpl.get(MaterialKeys.INFESTED_CRACKED_STONE_BRICKS);
 
-    Material STONE_BRICK_WALL = MaterialImpl.get("stone_brick_wall");
+    Material INFESTED_CHISELED_STONE_BRICKS = MaterialImpl.get(MaterialKeys.INFESTED_CHISELED_STONE_BRICKS);
 
-    Material MUD_BRICK_WALL = MaterialImpl.get("mud_brick_wall");
+    Material INFESTED_DEEPSLATE = MaterialImpl.get(MaterialKeys.INFESTED_DEEPSLATE);
 
-    Material NETHER_BRICK_WALL = MaterialImpl.get("nether_brick_wall");
+    Material STONE_BRICKS = MaterialImpl.get(MaterialKeys.STONE_BRICKS);
 
-    Material ANDESITE_WALL = MaterialImpl.get("andesite_wall");
+    Material MOSSY_STONE_BRICKS = MaterialImpl.get(MaterialKeys.MOSSY_STONE_BRICKS);
 
-    Material RED_NETHER_BRICK_WALL = MaterialImpl.get("red_nether_brick_wall");
+    Material CRACKED_STONE_BRICKS = MaterialImpl.get(MaterialKeys.CRACKED_STONE_BRICKS);
 
-    Material SANDSTONE_WALL = MaterialImpl.get("sandstone_wall");
+    Material CHISELED_STONE_BRICKS = MaterialImpl.get(MaterialKeys.CHISELED_STONE_BRICKS);
 
-    Material END_STONE_BRICK_WALL = MaterialImpl.get("end_stone_brick_wall");
+    Material PACKED_MUD = MaterialImpl.get(MaterialKeys.PACKED_MUD);
 
-    Material DIORITE_WALL = MaterialImpl.get("diorite_wall");
+    Material MUD_BRICKS = MaterialImpl.get(MaterialKeys.MUD_BRICKS);
 
-    Material BLACKSTONE_WALL = MaterialImpl.get("blackstone_wall");
+    Material DEEPSLATE_BRICKS = MaterialImpl.get(MaterialKeys.DEEPSLATE_BRICKS);
 
-    Material POLISHED_BLACKSTONE_WALL = MaterialImpl.get("polished_blackstone_wall");
+    Material CRACKED_DEEPSLATE_BRICKS = MaterialImpl.get(MaterialKeys.CRACKED_DEEPSLATE_BRICKS);
 
-    Material POLISHED_BLACKSTONE_BRICK_WALL = MaterialImpl.get("polished_blackstone_brick_wall");
+    Material DEEPSLATE_TILES = MaterialImpl.get(MaterialKeys.DEEPSLATE_TILES);
 
-    Material COBBLED_DEEPSLATE_WALL = MaterialImpl.get("cobbled_deepslate_wall");
+    Material CRACKED_DEEPSLATE_TILES = MaterialImpl.get(MaterialKeys.CRACKED_DEEPSLATE_TILES);
 
-    Material POLISHED_DEEPSLATE_WALL = MaterialImpl.get("polished_deepslate_wall");
+    Material CHISELED_DEEPSLATE = MaterialImpl.get(MaterialKeys.CHISELED_DEEPSLATE);
 
-    Material DEEPSLATE_BRICK_WALL = MaterialImpl.get("deepslate_brick_wall");
+    Material REINFORCED_DEEPSLATE = MaterialImpl.get(MaterialKeys.REINFORCED_DEEPSLATE);
 
-    Material DEEPSLATE_TILE_WALL = MaterialImpl.get("deepslate_tile_wall");
+    Material BROWN_MUSHROOM_BLOCK = MaterialImpl.get(MaterialKeys.BROWN_MUSHROOM_BLOCK);
 
-    Material ANVIL = MaterialImpl.get("anvil");
+    Material RED_MUSHROOM_BLOCK = MaterialImpl.get(MaterialKeys.RED_MUSHROOM_BLOCK);
 
-    Material CHIPPED_ANVIL = MaterialImpl.get("chipped_anvil");
+    Material MUSHROOM_STEM = MaterialImpl.get(MaterialKeys.MUSHROOM_STEM);
 
-    Material DAMAGED_ANVIL = MaterialImpl.get("damaged_anvil");
+    Material IRON_BARS = MaterialImpl.get(MaterialKeys.IRON_BARS);
 
-    Material CHISELED_QUARTZ_BLOCK = MaterialImpl.get("chiseled_quartz_block");
+    Material COPPER_BARS = MaterialImpl.get(MaterialKeys.COPPER_BARS);
 
-    Material QUARTZ_BLOCK = MaterialImpl.get("quartz_block");
+    Material EXPOSED_COPPER_BARS = MaterialImpl.get(MaterialKeys.EXPOSED_COPPER_BARS);
 
-    Material QUARTZ_BRICKS = MaterialImpl.get("quartz_bricks");
+    Material WEATHERED_COPPER_BARS = MaterialImpl.get(MaterialKeys.WEATHERED_COPPER_BARS);
 
-    Material QUARTZ_PILLAR = MaterialImpl.get("quartz_pillar");
+    Material OXIDIZED_COPPER_BARS = MaterialImpl.get(MaterialKeys.OXIDIZED_COPPER_BARS);
 
-    Material QUARTZ_STAIRS = MaterialImpl.get("quartz_stairs");
+    Material WAXED_COPPER_BARS = MaterialImpl.get(MaterialKeys.WAXED_COPPER_BARS);
 
-    Material WHITE_TERRACOTTA = MaterialImpl.get("white_terracotta");
+    Material WAXED_EXPOSED_COPPER_BARS = MaterialImpl.get(MaterialKeys.WAXED_EXPOSED_COPPER_BARS);
 
-    Material ORANGE_TERRACOTTA = MaterialImpl.get("orange_terracotta");
+    Material WAXED_WEATHERED_COPPER_BARS = MaterialImpl.get(MaterialKeys.WAXED_WEATHERED_COPPER_BARS);
 
-    Material MAGENTA_TERRACOTTA = MaterialImpl.get("magenta_terracotta");
+    Material WAXED_OXIDIZED_COPPER_BARS = MaterialImpl.get(MaterialKeys.WAXED_OXIDIZED_COPPER_BARS);
 
-    Material LIGHT_BLUE_TERRACOTTA = MaterialImpl.get("light_blue_terracotta");
+    Material IRON_CHAIN = MaterialImpl.get(MaterialKeys.IRON_CHAIN);
 
-    Material YELLOW_TERRACOTTA = MaterialImpl.get("yellow_terracotta");
+    Material COPPER_CHAIN = MaterialImpl.get(MaterialKeys.COPPER_CHAIN);
 
-    Material LIME_TERRACOTTA = MaterialImpl.get("lime_terracotta");
+    Material EXPOSED_COPPER_CHAIN = MaterialImpl.get(MaterialKeys.EXPOSED_COPPER_CHAIN);
 
-    Material PINK_TERRACOTTA = MaterialImpl.get("pink_terracotta");
+    Material WEATHERED_COPPER_CHAIN = MaterialImpl.get(MaterialKeys.WEATHERED_COPPER_CHAIN);
 
-    Material GRAY_TERRACOTTA = MaterialImpl.get("gray_terracotta");
+    Material OXIDIZED_COPPER_CHAIN = MaterialImpl.get(MaterialKeys.OXIDIZED_COPPER_CHAIN);
 
-    Material LIGHT_GRAY_TERRACOTTA = MaterialImpl.get("light_gray_terracotta");
+    Material WAXED_COPPER_CHAIN = MaterialImpl.get(MaterialKeys.WAXED_COPPER_CHAIN);
 
-    Material CYAN_TERRACOTTA = MaterialImpl.get("cyan_terracotta");
+    Material WAXED_EXPOSED_COPPER_CHAIN = MaterialImpl.get(MaterialKeys.WAXED_EXPOSED_COPPER_CHAIN);
 
-    Material PURPLE_TERRACOTTA = MaterialImpl.get("purple_terracotta");
+    Material WAXED_WEATHERED_COPPER_CHAIN = MaterialImpl.get(MaterialKeys.WAXED_WEATHERED_COPPER_CHAIN);
 
-    Material BLUE_TERRACOTTA = MaterialImpl.get("blue_terracotta");
+    Material WAXED_OXIDIZED_COPPER_CHAIN = MaterialImpl.get(MaterialKeys.WAXED_OXIDIZED_COPPER_CHAIN);
 
-    Material BROWN_TERRACOTTA = MaterialImpl.get("brown_terracotta");
+    Material GLASS_PANE = MaterialImpl.get(MaterialKeys.GLASS_PANE);
 
-    Material GREEN_TERRACOTTA = MaterialImpl.get("green_terracotta");
+    Material MELON = MaterialImpl.get(MaterialKeys.MELON);
 
-    Material RED_TERRACOTTA = MaterialImpl.get("red_terracotta");
+    Material VINE = MaterialImpl.get(MaterialKeys.VINE);
 
-    Material BLACK_TERRACOTTA = MaterialImpl.get("black_terracotta");
+    Material GLOW_LICHEN = MaterialImpl.get(MaterialKeys.GLOW_LICHEN);
 
-    Material BARRIER = MaterialImpl.get("barrier");
+    Material RESIN_CLUMP = MaterialImpl.get(MaterialKeys.RESIN_CLUMP);
 
-    Material LIGHT = MaterialImpl.get("light");
+    Material RESIN_BLOCK = MaterialImpl.get(MaterialKeys.RESIN_BLOCK);
 
-    Material HAY_BLOCK = MaterialImpl.get("hay_block");
+    Material RESIN_BRICKS = MaterialImpl.get(MaterialKeys.RESIN_BRICKS);
 
-    Material WHITE_CARPET = MaterialImpl.get("white_carpet");
+    Material RESIN_BRICK_STAIRS = MaterialImpl.get(MaterialKeys.RESIN_BRICK_STAIRS);
 
-    Material ORANGE_CARPET = MaterialImpl.get("orange_carpet");
+    Material RESIN_BRICK_SLAB = MaterialImpl.get(MaterialKeys.RESIN_BRICK_SLAB);
 
-    Material MAGENTA_CARPET = MaterialImpl.get("magenta_carpet");
+    Material RESIN_BRICK_WALL = MaterialImpl.get(MaterialKeys.RESIN_BRICK_WALL);
 
-    Material LIGHT_BLUE_CARPET = MaterialImpl.get("light_blue_carpet");
+    Material CHISELED_RESIN_BRICKS = MaterialImpl.get(MaterialKeys.CHISELED_RESIN_BRICKS);
 
-    Material YELLOW_CARPET = MaterialImpl.get("yellow_carpet");
+    Material BRICK_STAIRS = MaterialImpl.get(MaterialKeys.BRICK_STAIRS);
 
-    Material LIME_CARPET = MaterialImpl.get("lime_carpet");
+    Material STONE_BRICK_STAIRS = MaterialImpl.get(MaterialKeys.STONE_BRICK_STAIRS);
 
-    Material PINK_CARPET = MaterialImpl.get("pink_carpet");
+    Material MUD_BRICK_STAIRS = MaterialImpl.get(MaterialKeys.MUD_BRICK_STAIRS);
 
-    Material GRAY_CARPET = MaterialImpl.get("gray_carpet");
+    Material MYCELIUM = MaterialImpl.get(MaterialKeys.MYCELIUM);
 
-    Material LIGHT_GRAY_CARPET = MaterialImpl.get("light_gray_carpet");
+    Material LILY_PAD = MaterialImpl.get(MaterialKeys.LILY_PAD);
 
-    Material CYAN_CARPET = MaterialImpl.get("cyan_carpet");
+    Material NETHER_BRICKS = MaterialImpl.get(MaterialKeys.NETHER_BRICKS);
 
-    Material PURPLE_CARPET = MaterialImpl.get("purple_carpet");
+    Material CRACKED_NETHER_BRICKS = MaterialImpl.get(MaterialKeys.CRACKED_NETHER_BRICKS);
 
-    Material BLUE_CARPET = MaterialImpl.get("blue_carpet");
+    Material CHISELED_NETHER_BRICKS = MaterialImpl.get(MaterialKeys.CHISELED_NETHER_BRICKS);
 
-    Material BROWN_CARPET = MaterialImpl.get("brown_carpet");
+    Material NETHER_BRICK_FENCE = MaterialImpl.get(MaterialKeys.NETHER_BRICK_FENCE);
 
-    Material GREEN_CARPET = MaterialImpl.get("green_carpet");
+    Material NETHER_BRICK_STAIRS = MaterialImpl.get(MaterialKeys.NETHER_BRICK_STAIRS);
 
-    Material RED_CARPET = MaterialImpl.get("red_carpet");
+    Material SCULK = MaterialImpl.get(MaterialKeys.SCULK);
 
-    Material BLACK_CARPET = MaterialImpl.get("black_carpet");
+    Material SCULK_VEIN = MaterialImpl.get(MaterialKeys.SCULK_VEIN);
 
-    Material TERRACOTTA = MaterialImpl.get("terracotta");
+    Material SCULK_CATALYST = MaterialImpl.get(MaterialKeys.SCULK_CATALYST);
 
-    Material PACKED_ICE = MaterialImpl.get("packed_ice");
+    Material SCULK_SHRIEKER = MaterialImpl.get(MaterialKeys.SCULK_SHRIEKER);
 
-    Material DIRT_PATH = MaterialImpl.get("dirt_path");
+    Material CHISELED_SOULSHALE = MaterialImpl.get(MaterialKeys.CHISELED_SOULSHALE);
 
-    Material SUNFLOWER = MaterialImpl.get("sunflower");
+    Material ENCHANTING_TABLE = MaterialImpl.get(MaterialKeys.ENCHANTING_TABLE);
 
-    Material LILAC = MaterialImpl.get("lilac");
+    Material END_PORTAL_FRAME = MaterialImpl.get(MaterialKeys.END_PORTAL_FRAME);
 
-    Material ROSE_BUSH = MaterialImpl.get("rose_bush");
+    Material END_STONE = MaterialImpl.get(MaterialKeys.END_STONE);
 
-    Material PEONY = MaterialImpl.get("peony");
+    Material END_STONE_BRICKS = MaterialImpl.get(MaterialKeys.END_STONE_BRICKS);
 
-    Material TALL_GRASS = MaterialImpl.get("tall_grass");
+    Material DRAGON_EGG = MaterialImpl.get(MaterialKeys.DRAGON_EGG);
 
-    Material LARGE_FERN = MaterialImpl.get("large_fern");
+    Material SANDSTONE_STAIRS = MaterialImpl.get(MaterialKeys.SANDSTONE_STAIRS);
 
-    Material WHITE_STAINED_GLASS = MaterialImpl.get("white_stained_glass");
+    Material ENDER_CHEST = MaterialImpl.get(MaterialKeys.ENDER_CHEST);
 
-    Material ORANGE_STAINED_GLASS = MaterialImpl.get("orange_stained_glass");
+    Material EMERALD_BLOCK = MaterialImpl.get(MaterialKeys.EMERALD_BLOCK);
 
-    Material MAGENTA_STAINED_GLASS = MaterialImpl.get("magenta_stained_glass");
+    Material OAK_STAIRS = MaterialImpl.get(MaterialKeys.OAK_STAIRS);
 
-    Material LIGHT_BLUE_STAINED_GLASS = MaterialImpl.get("light_blue_stained_glass");
+    Material SPRUCE_STAIRS = MaterialImpl.get(MaterialKeys.SPRUCE_STAIRS);
 
-    Material YELLOW_STAINED_GLASS = MaterialImpl.get("yellow_stained_glass");
+    Material BIRCH_STAIRS = MaterialImpl.get(MaterialKeys.BIRCH_STAIRS);
 
-    Material LIME_STAINED_GLASS = MaterialImpl.get("lime_stained_glass");
+    Material JUNGLE_STAIRS = MaterialImpl.get(MaterialKeys.JUNGLE_STAIRS);
 
-    Material PINK_STAINED_GLASS = MaterialImpl.get("pink_stained_glass");
+    Material ACACIA_STAIRS = MaterialImpl.get(MaterialKeys.ACACIA_STAIRS);
 
-    Material GRAY_STAINED_GLASS = MaterialImpl.get("gray_stained_glass");
+    Material CHERRY_STAIRS = MaterialImpl.get(MaterialKeys.CHERRY_STAIRS);
 
-    Material LIGHT_GRAY_STAINED_GLASS = MaterialImpl.get("light_gray_stained_glass");
+    Material DARK_OAK_STAIRS = MaterialImpl.get(MaterialKeys.DARK_OAK_STAIRS);
 
-    Material CYAN_STAINED_GLASS = MaterialImpl.get("cyan_stained_glass");
+    Material PALE_OAK_STAIRS = MaterialImpl.get(MaterialKeys.PALE_OAK_STAIRS);
 
-    Material PURPLE_STAINED_GLASS = MaterialImpl.get("purple_stained_glass");
+    Material MANGROVE_STAIRS = MaterialImpl.get(MaterialKeys.MANGROVE_STAIRS);
 
-    Material BLUE_STAINED_GLASS = MaterialImpl.get("blue_stained_glass");
+    Material POPLAR_STAIRS = MaterialImpl.get(MaterialKeys.POPLAR_STAIRS);
 
-    Material BROWN_STAINED_GLASS = MaterialImpl.get("brown_stained_glass");
+    Material BAMBOO_STAIRS = MaterialImpl.get(MaterialKeys.BAMBOO_STAIRS);
 
-    Material GREEN_STAINED_GLASS = MaterialImpl.get("green_stained_glass");
+    Material BAMBOO_MOSAIC_STAIRS = MaterialImpl.get(MaterialKeys.BAMBOO_MOSAIC_STAIRS);
 
-    Material RED_STAINED_GLASS = MaterialImpl.get("red_stained_glass");
+    Material CRIMSON_STAIRS = MaterialImpl.get(MaterialKeys.CRIMSON_STAIRS);
 
-    Material BLACK_STAINED_GLASS = MaterialImpl.get("black_stained_glass");
+    Material WARPED_STAIRS = MaterialImpl.get(MaterialKeys.WARPED_STAIRS);
 
-    Material WHITE_STAINED_GLASS_PANE = MaterialImpl.get("white_stained_glass_pane");
+    Material COMMAND_BLOCK = MaterialImpl.get(MaterialKeys.COMMAND_BLOCK);
 
-    Material ORANGE_STAINED_GLASS_PANE = MaterialImpl.get("orange_stained_glass_pane");
+    Material BEACON = MaterialImpl.get(MaterialKeys.BEACON);
 
-    Material MAGENTA_STAINED_GLASS_PANE = MaterialImpl.get("magenta_stained_glass_pane");
+    Material COBBLESTONE_WALL = MaterialImpl.get(MaterialKeys.COBBLESTONE_WALL);
 
-    Material LIGHT_BLUE_STAINED_GLASS_PANE = MaterialImpl.get("light_blue_stained_glass_pane");
+    Material MOSSY_COBBLESTONE_WALL = MaterialImpl.get(MaterialKeys.MOSSY_COBBLESTONE_WALL);
 
-    Material YELLOW_STAINED_GLASS_PANE = MaterialImpl.get("yellow_stained_glass_pane");
+    Material BRICK_WALL = MaterialImpl.get(MaterialKeys.BRICK_WALL);
 
-    Material LIME_STAINED_GLASS_PANE = MaterialImpl.get("lime_stained_glass_pane");
+    Material PRISMARINE_WALL = MaterialImpl.get(MaterialKeys.PRISMARINE_WALL);
 
-    Material PINK_STAINED_GLASS_PANE = MaterialImpl.get("pink_stained_glass_pane");
+    Material RED_SANDSTONE_WALL = MaterialImpl.get(MaterialKeys.RED_SANDSTONE_WALL);
 
-    Material GRAY_STAINED_GLASS_PANE = MaterialImpl.get("gray_stained_glass_pane");
+    Material MOSSY_STONE_BRICK_WALL = MaterialImpl.get(MaterialKeys.MOSSY_STONE_BRICK_WALL);
 
-    Material LIGHT_GRAY_STAINED_GLASS_PANE = MaterialImpl.get("light_gray_stained_glass_pane");
+    Material GRANITE_WALL = MaterialImpl.get(MaterialKeys.GRANITE_WALL);
 
-    Material CYAN_STAINED_GLASS_PANE = MaterialImpl.get("cyan_stained_glass_pane");
+    Material STONE_BRICK_WALL = MaterialImpl.get(MaterialKeys.STONE_BRICK_WALL);
 
-    Material PURPLE_STAINED_GLASS_PANE = MaterialImpl.get("purple_stained_glass_pane");
+    Material MUD_BRICK_WALL = MaterialImpl.get(MaterialKeys.MUD_BRICK_WALL);
 
-    Material BLUE_STAINED_GLASS_PANE = MaterialImpl.get("blue_stained_glass_pane");
+    Material NETHER_BRICK_WALL = MaterialImpl.get(MaterialKeys.NETHER_BRICK_WALL);
 
-    Material BROWN_STAINED_GLASS_PANE = MaterialImpl.get("brown_stained_glass_pane");
+    Material ANDESITE_WALL = MaterialImpl.get(MaterialKeys.ANDESITE_WALL);
 
-    Material GREEN_STAINED_GLASS_PANE = MaterialImpl.get("green_stained_glass_pane");
+    Material RED_NETHER_BRICK_WALL = MaterialImpl.get(MaterialKeys.RED_NETHER_BRICK_WALL);
 
-    Material RED_STAINED_GLASS_PANE = MaterialImpl.get("red_stained_glass_pane");
+    Material SANDSTONE_WALL = MaterialImpl.get(MaterialKeys.SANDSTONE_WALL);
 
-    Material BLACK_STAINED_GLASS_PANE = MaterialImpl.get("black_stained_glass_pane");
+    Material END_STONE_BRICK_WALL = MaterialImpl.get(MaterialKeys.END_STONE_BRICK_WALL);
 
-    Material PRISMARINE = MaterialImpl.get("prismarine");
+    Material DIORITE_WALL = MaterialImpl.get(MaterialKeys.DIORITE_WALL);
 
-    Material PRISMARINE_BRICKS = MaterialImpl.get("prismarine_bricks");
+    Material BLACKSTONE_WALL = MaterialImpl.get(MaterialKeys.BLACKSTONE_WALL);
 
-    Material DARK_PRISMARINE = MaterialImpl.get("dark_prismarine");
+    Material POLISHED_BLACKSTONE_WALL = MaterialImpl.get(MaterialKeys.POLISHED_BLACKSTONE_WALL);
 
-    Material PRISMARINE_STAIRS = MaterialImpl.get("prismarine_stairs");
+    Material POLISHED_BLACKSTONE_BRICK_WALL = MaterialImpl.get(MaterialKeys.POLISHED_BLACKSTONE_BRICK_WALL);
 
-    Material PRISMARINE_BRICK_STAIRS = MaterialImpl.get("prismarine_brick_stairs");
+    Material COBBLED_DEEPSLATE_WALL = MaterialImpl.get(MaterialKeys.COBBLED_DEEPSLATE_WALL);
 
-    Material DARK_PRISMARINE_STAIRS = MaterialImpl.get("dark_prismarine_stairs");
+    Material POLISHED_DEEPSLATE_WALL = MaterialImpl.get(MaterialKeys.POLISHED_DEEPSLATE_WALL);
 
-    Material SEA_LANTERN = MaterialImpl.get("sea_lantern");
+    Material DEEPSLATE_BRICK_WALL = MaterialImpl.get(MaterialKeys.DEEPSLATE_BRICK_WALL);
 
-    Material RED_SANDSTONE = MaterialImpl.get("red_sandstone");
+    Material DEEPSLATE_TILE_WALL = MaterialImpl.get(MaterialKeys.DEEPSLATE_TILE_WALL);
 
-    Material CHISELED_RED_SANDSTONE = MaterialImpl.get("chiseled_red_sandstone");
+    Material ANVIL = MaterialImpl.get(MaterialKeys.ANVIL);
 
-    Material CUT_RED_SANDSTONE = MaterialImpl.get("cut_red_sandstone");
+    Material CHIPPED_ANVIL = MaterialImpl.get(MaterialKeys.CHIPPED_ANVIL);
 
-    Material RED_SANDSTONE_STAIRS = MaterialImpl.get("red_sandstone_stairs");
+    Material DAMAGED_ANVIL = MaterialImpl.get(MaterialKeys.DAMAGED_ANVIL);
 
-    Material REPEATING_COMMAND_BLOCK = MaterialImpl.get("repeating_command_block");
+    Material CHISELED_QUARTZ_BLOCK = MaterialImpl.get(MaterialKeys.CHISELED_QUARTZ_BLOCK);
 
-    Material CHAIN_COMMAND_BLOCK = MaterialImpl.get("chain_command_block");
+    Material QUARTZ_BLOCK = MaterialImpl.get(MaterialKeys.QUARTZ_BLOCK);
 
-    Material MAGMA_BLOCK = MaterialImpl.get("magma_block");
+    Material QUARTZ_BRICKS = MaterialImpl.get(MaterialKeys.QUARTZ_BRICKS);
 
-    Material NETHER_WART_BLOCK = MaterialImpl.get("nether_wart_block");
+    Material QUARTZ_PILLAR = MaterialImpl.get(MaterialKeys.QUARTZ_PILLAR);
 
-    Material WARPED_WART_BLOCK = MaterialImpl.get("warped_wart_block");
+    Material QUARTZ_STAIRS = MaterialImpl.get(MaterialKeys.QUARTZ_STAIRS);
 
-    Material RED_NETHER_BRICKS = MaterialImpl.get("red_nether_bricks");
+    Material WHITE_TERRACOTTA = MaterialImpl.get(MaterialKeys.WHITE_TERRACOTTA);
 
-    Material BONE_BLOCK = MaterialImpl.get("bone_block");
+    Material ORANGE_TERRACOTTA = MaterialImpl.get(MaterialKeys.ORANGE_TERRACOTTA);
 
-    Material STRUCTURE_VOID = MaterialImpl.get("structure_void");
+    Material MAGENTA_TERRACOTTA = MaterialImpl.get(MaterialKeys.MAGENTA_TERRACOTTA);
 
-    Material SHULKER_BOX = MaterialImpl.get("shulker_box");
+    Material LIGHT_BLUE_TERRACOTTA = MaterialImpl.get(MaterialKeys.LIGHT_BLUE_TERRACOTTA);
 
-    Material WHITE_SHULKER_BOX = MaterialImpl.get("white_shulker_box");
+    Material YELLOW_TERRACOTTA = MaterialImpl.get(MaterialKeys.YELLOW_TERRACOTTA);
 
-    Material ORANGE_SHULKER_BOX = MaterialImpl.get("orange_shulker_box");
+    Material LIME_TERRACOTTA = MaterialImpl.get(MaterialKeys.LIME_TERRACOTTA);
 
-    Material MAGENTA_SHULKER_BOX = MaterialImpl.get("magenta_shulker_box");
+    Material PINK_TERRACOTTA = MaterialImpl.get(MaterialKeys.PINK_TERRACOTTA);
 
-    Material LIGHT_BLUE_SHULKER_BOX = MaterialImpl.get("light_blue_shulker_box");
+    Material GRAY_TERRACOTTA = MaterialImpl.get(MaterialKeys.GRAY_TERRACOTTA);
 
-    Material YELLOW_SHULKER_BOX = MaterialImpl.get("yellow_shulker_box");
+    Material LIGHT_GRAY_TERRACOTTA = MaterialImpl.get(MaterialKeys.LIGHT_GRAY_TERRACOTTA);
 
-    Material LIME_SHULKER_BOX = MaterialImpl.get("lime_shulker_box");
+    Material CYAN_TERRACOTTA = MaterialImpl.get(MaterialKeys.CYAN_TERRACOTTA);
 
-    Material PINK_SHULKER_BOX = MaterialImpl.get("pink_shulker_box");
+    Material PURPLE_TERRACOTTA = MaterialImpl.get(MaterialKeys.PURPLE_TERRACOTTA);
 
-    Material GRAY_SHULKER_BOX = MaterialImpl.get("gray_shulker_box");
+    Material BLUE_TERRACOTTA = MaterialImpl.get(MaterialKeys.BLUE_TERRACOTTA);
 
-    Material LIGHT_GRAY_SHULKER_BOX = MaterialImpl.get("light_gray_shulker_box");
+    Material BROWN_TERRACOTTA = MaterialImpl.get(MaterialKeys.BROWN_TERRACOTTA);
 
-    Material CYAN_SHULKER_BOX = MaterialImpl.get("cyan_shulker_box");
+    Material GREEN_TERRACOTTA = MaterialImpl.get(MaterialKeys.GREEN_TERRACOTTA);
 
-    Material PURPLE_SHULKER_BOX = MaterialImpl.get("purple_shulker_box");
+    Material RED_TERRACOTTA = MaterialImpl.get(MaterialKeys.RED_TERRACOTTA);
 
-    Material BLUE_SHULKER_BOX = MaterialImpl.get("blue_shulker_box");
+    Material BLACK_TERRACOTTA = MaterialImpl.get(MaterialKeys.BLACK_TERRACOTTA);
 
-    Material BROWN_SHULKER_BOX = MaterialImpl.get("brown_shulker_box");
+    Material BARRIER = MaterialImpl.get(MaterialKeys.BARRIER);
 
-    Material GREEN_SHULKER_BOX = MaterialImpl.get("green_shulker_box");
+    Material LIGHT = MaterialImpl.get(MaterialKeys.LIGHT);
 
-    Material RED_SHULKER_BOX = MaterialImpl.get("red_shulker_box");
+    Material HAY_BLOCK = MaterialImpl.get(MaterialKeys.HAY_BLOCK);
 
-    Material BLACK_SHULKER_BOX = MaterialImpl.get("black_shulker_box");
+    Material WHITE_CARPET = MaterialImpl.get(MaterialKeys.WHITE_CARPET);
 
-    Material WHITE_GLAZED_TERRACOTTA = MaterialImpl.get("white_glazed_terracotta");
+    Material ORANGE_CARPET = MaterialImpl.get(MaterialKeys.ORANGE_CARPET);
 
-    Material ORANGE_GLAZED_TERRACOTTA = MaterialImpl.get("orange_glazed_terracotta");
+    Material MAGENTA_CARPET = MaterialImpl.get(MaterialKeys.MAGENTA_CARPET);
 
-    Material MAGENTA_GLAZED_TERRACOTTA = MaterialImpl.get("magenta_glazed_terracotta");
+    Material LIGHT_BLUE_CARPET = MaterialImpl.get(MaterialKeys.LIGHT_BLUE_CARPET);
 
-    Material LIGHT_BLUE_GLAZED_TERRACOTTA = MaterialImpl.get("light_blue_glazed_terracotta");
+    Material YELLOW_CARPET = MaterialImpl.get(MaterialKeys.YELLOW_CARPET);
 
-    Material YELLOW_GLAZED_TERRACOTTA = MaterialImpl.get("yellow_glazed_terracotta");
+    Material LIME_CARPET = MaterialImpl.get(MaterialKeys.LIME_CARPET);
 
-    Material LIME_GLAZED_TERRACOTTA = MaterialImpl.get("lime_glazed_terracotta");
+    Material PINK_CARPET = MaterialImpl.get(MaterialKeys.PINK_CARPET);
 
-    Material PINK_GLAZED_TERRACOTTA = MaterialImpl.get("pink_glazed_terracotta");
+    Material GRAY_CARPET = MaterialImpl.get(MaterialKeys.GRAY_CARPET);
 
-    Material GRAY_GLAZED_TERRACOTTA = MaterialImpl.get("gray_glazed_terracotta");
+    Material LIGHT_GRAY_CARPET = MaterialImpl.get(MaterialKeys.LIGHT_GRAY_CARPET);
 
-    Material LIGHT_GRAY_GLAZED_TERRACOTTA = MaterialImpl.get("light_gray_glazed_terracotta");
+    Material CYAN_CARPET = MaterialImpl.get(MaterialKeys.CYAN_CARPET);
 
-    Material CYAN_GLAZED_TERRACOTTA = MaterialImpl.get("cyan_glazed_terracotta");
+    Material PURPLE_CARPET = MaterialImpl.get(MaterialKeys.PURPLE_CARPET);
 
-    Material PURPLE_GLAZED_TERRACOTTA = MaterialImpl.get("purple_glazed_terracotta");
+    Material BLUE_CARPET = MaterialImpl.get(MaterialKeys.BLUE_CARPET);
 
-    Material BLUE_GLAZED_TERRACOTTA = MaterialImpl.get("blue_glazed_terracotta");
+    Material BROWN_CARPET = MaterialImpl.get(MaterialKeys.BROWN_CARPET);
 
-    Material BROWN_GLAZED_TERRACOTTA = MaterialImpl.get("brown_glazed_terracotta");
+    Material GREEN_CARPET = MaterialImpl.get(MaterialKeys.GREEN_CARPET);
 
-    Material GREEN_GLAZED_TERRACOTTA = MaterialImpl.get("green_glazed_terracotta");
+    Material RED_CARPET = MaterialImpl.get(MaterialKeys.RED_CARPET);
 
-    Material RED_GLAZED_TERRACOTTA = MaterialImpl.get("red_glazed_terracotta");
+    Material BLACK_CARPET = MaterialImpl.get(MaterialKeys.BLACK_CARPET);
 
-    Material BLACK_GLAZED_TERRACOTTA = MaterialImpl.get("black_glazed_terracotta");
+    Material TERRACOTTA = MaterialImpl.get(MaterialKeys.TERRACOTTA);
 
-    Material WHITE_CONCRETE = MaterialImpl.get("white_concrete");
+    Material PACKED_ICE = MaterialImpl.get(MaterialKeys.PACKED_ICE);
 
-    Material ORANGE_CONCRETE = MaterialImpl.get("orange_concrete");
+    Material PACKED_ICE_BRICKS = MaterialImpl.get(MaterialKeys.PACKED_ICE_BRICKS);
 
-    Material MAGENTA_CONCRETE = MaterialImpl.get("magenta_concrete");
+    Material PACKED_ICE_BRICK_SLAB = MaterialImpl.get(MaterialKeys.PACKED_ICE_BRICK_SLAB);
 
-    Material LIGHT_BLUE_CONCRETE = MaterialImpl.get("light_blue_concrete");
+    Material PACKED_ICE_BRICK_STAIRS = MaterialImpl.get(MaterialKeys.PACKED_ICE_BRICK_STAIRS);
 
-    Material YELLOW_CONCRETE = MaterialImpl.get("yellow_concrete");
+    Material PACKED_ICE_BRICK_WALL = MaterialImpl.get(MaterialKeys.PACKED_ICE_BRICK_WALL);
 
-    Material LIME_CONCRETE = MaterialImpl.get("lime_concrete");
+    Material CHISELED_PACKED_ICE = MaterialImpl.get(MaterialKeys.CHISELED_PACKED_ICE);
 
-    Material PINK_CONCRETE = MaterialImpl.get("pink_concrete");
+    Material DIRT_PATH = MaterialImpl.get(MaterialKeys.DIRT_PATH);
 
-    Material GRAY_CONCRETE = MaterialImpl.get("gray_concrete");
+    Material SUNFLOWER = MaterialImpl.get(MaterialKeys.SUNFLOWER);
 
-    Material LIGHT_GRAY_CONCRETE = MaterialImpl.get("light_gray_concrete");
+    Material LILAC = MaterialImpl.get(MaterialKeys.LILAC);
 
-    Material CYAN_CONCRETE = MaterialImpl.get("cyan_concrete");
+    Material ROSE_BUSH = MaterialImpl.get(MaterialKeys.ROSE_BUSH);
 
-    Material PURPLE_CONCRETE = MaterialImpl.get("purple_concrete");
+    Material PEONY = MaterialImpl.get(MaterialKeys.PEONY);
 
-    Material BLUE_CONCRETE = MaterialImpl.get("blue_concrete");
+    Material TALL_GRASS = MaterialImpl.get(MaterialKeys.TALL_GRASS);
 
-    Material BROWN_CONCRETE = MaterialImpl.get("brown_concrete");
+    Material LARGE_FERN = MaterialImpl.get(MaterialKeys.LARGE_FERN);
 
-    Material GREEN_CONCRETE = MaterialImpl.get("green_concrete");
+    Material WHITE_STAINED_GLASS = MaterialImpl.get(MaterialKeys.WHITE_STAINED_GLASS);
 
-    Material RED_CONCRETE = MaterialImpl.get("red_concrete");
+    Material ORANGE_STAINED_GLASS = MaterialImpl.get(MaterialKeys.ORANGE_STAINED_GLASS);
 
-    Material BLACK_CONCRETE = MaterialImpl.get("black_concrete");
+    Material MAGENTA_STAINED_GLASS = MaterialImpl.get(MaterialKeys.MAGENTA_STAINED_GLASS);
 
-    Material WHITE_CONCRETE_POWDER = MaterialImpl.get("white_concrete_powder");
+    Material LIGHT_BLUE_STAINED_GLASS = MaterialImpl.get(MaterialKeys.LIGHT_BLUE_STAINED_GLASS);
 
-    Material ORANGE_CONCRETE_POWDER = MaterialImpl.get("orange_concrete_powder");
+    Material YELLOW_STAINED_GLASS = MaterialImpl.get(MaterialKeys.YELLOW_STAINED_GLASS);
 
-    Material MAGENTA_CONCRETE_POWDER = MaterialImpl.get("magenta_concrete_powder");
+    Material LIME_STAINED_GLASS = MaterialImpl.get(MaterialKeys.LIME_STAINED_GLASS);
 
-    Material LIGHT_BLUE_CONCRETE_POWDER = MaterialImpl.get("light_blue_concrete_powder");
+    Material PINK_STAINED_GLASS = MaterialImpl.get(MaterialKeys.PINK_STAINED_GLASS);
 
-    Material YELLOW_CONCRETE_POWDER = MaterialImpl.get("yellow_concrete_powder");
+    Material GRAY_STAINED_GLASS = MaterialImpl.get(MaterialKeys.GRAY_STAINED_GLASS);
 
-    Material LIME_CONCRETE_POWDER = MaterialImpl.get("lime_concrete_powder");
+    Material LIGHT_GRAY_STAINED_GLASS = MaterialImpl.get(MaterialKeys.LIGHT_GRAY_STAINED_GLASS);
 
-    Material PINK_CONCRETE_POWDER = MaterialImpl.get("pink_concrete_powder");
+    Material CYAN_STAINED_GLASS = MaterialImpl.get(MaterialKeys.CYAN_STAINED_GLASS);
 
-    Material GRAY_CONCRETE_POWDER = MaterialImpl.get("gray_concrete_powder");
+    Material PURPLE_STAINED_GLASS = MaterialImpl.get(MaterialKeys.PURPLE_STAINED_GLASS);
 
-    Material LIGHT_GRAY_CONCRETE_POWDER = MaterialImpl.get("light_gray_concrete_powder");
+    Material BLUE_STAINED_GLASS = MaterialImpl.get(MaterialKeys.BLUE_STAINED_GLASS);
 
-    Material CYAN_CONCRETE_POWDER = MaterialImpl.get("cyan_concrete_powder");
+    Material BROWN_STAINED_GLASS = MaterialImpl.get(MaterialKeys.BROWN_STAINED_GLASS);
 
-    Material PURPLE_CONCRETE_POWDER = MaterialImpl.get("purple_concrete_powder");
+    Material GREEN_STAINED_GLASS = MaterialImpl.get(MaterialKeys.GREEN_STAINED_GLASS);
 
-    Material BLUE_CONCRETE_POWDER = MaterialImpl.get("blue_concrete_powder");
+    Material RED_STAINED_GLASS = MaterialImpl.get(MaterialKeys.RED_STAINED_GLASS);
 
-    Material BROWN_CONCRETE_POWDER = MaterialImpl.get("brown_concrete_powder");
+    Material BLACK_STAINED_GLASS = MaterialImpl.get(MaterialKeys.BLACK_STAINED_GLASS);
 
-    Material GREEN_CONCRETE_POWDER = MaterialImpl.get("green_concrete_powder");
+    Material WHITE_STAINED_GLASS_PANE = MaterialImpl.get(MaterialKeys.WHITE_STAINED_GLASS_PANE);
 
-    Material RED_CONCRETE_POWDER = MaterialImpl.get("red_concrete_powder");
+    Material ORANGE_STAINED_GLASS_PANE = MaterialImpl.get(MaterialKeys.ORANGE_STAINED_GLASS_PANE);
 
-    Material BLACK_CONCRETE_POWDER = MaterialImpl.get("black_concrete_powder");
+    Material MAGENTA_STAINED_GLASS_PANE = MaterialImpl.get(MaterialKeys.MAGENTA_STAINED_GLASS_PANE);
 
-    Material TURTLE_EGG = MaterialImpl.get("turtle_egg");
+    Material LIGHT_BLUE_STAINED_GLASS_PANE = MaterialImpl.get(MaterialKeys.LIGHT_BLUE_STAINED_GLASS_PANE);
 
-    Material SNIFFER_EGG = MaterialImpl.get("sniffer_egg");
+    Material YELLOW_STAINED_GLASS_PANE = MaterialImpl.get(MaterialKeys.YELLOW_STAINED_GLASS_PANE);
 
-    Material DRIED_GHAST = MaterialImpl.get("dried_ghast");
+    Material LIME_STAINED_GLASS_PANE = MaterialImpl.get(MaterialKeys.LIME_STAINED_GLASS_PANE);
 
-    Material DEAD_TUBE_CORAL_BLOCK = MaterialImpl.get("dead_tube_coral_block");
+    Material PINK_STAINED_GLASS_PANE = MaterialImpl.get(MaterialKeys.PINK_STAINED_GLASS_PANE);
 
-    Material DEAD_BRAIN_CORAL_BLOCK = MaterialImpl.get("dead_brain_coral_block");
+    Material GRAY_STAINED_GLASS_PANE = MaterialImpl.get(MaterialKeys.GRAY_STAINED_GLASS_PANE);
 
-    Material DEAD_BUBBLE_CORAL_BLOCK = MaterialImpl.get("dead_bubble_coral_block");
+    Material LIGHT_GRAY_STAINED_GLASS_PANE = MaterialImpl.get(MaterialKeys.LIGHT_GRAY_STAINED_GLASS_PANE);
 
-    Material DEAD_FIRE_CORAL_BLOCK = MaterialImpl.get("dead_fire_coral_block");
+    Material CYAN_STAINED_GLASS_PANE = MaterialImpl.get(MaterialKeys.CYAN_STAINED_GLASS_PANE);
 
-    Material DEAD_HORN_CORAL_BLOCK = MaterialImpl.get("dead_horn_coral_block");
+    Material PURPLE_STAINED_GLASS_PANE = MaterialImpl.get(MaterialKeys.PURPLE_STAINED_GLASS_PANE);
 
-    Material TUBE_CORAL_BLOCK = MaterialImpl.get("tube_coral_block");
+    Material BLUE_STAINED_GLASS_PANE = MaterialImpl.get(MaterialKeys.BLUE_STAINED_GLASS_PANE);
 
-    Material BRAIN_CORAL_BLOCK = MaterialImpl.get("brain_coral_block");
+    Material BROWN_STAINED_GLASS_PANE = MaterialImpl.get(MaterialKeys.BROWN_STAINED_GLASS_PANE);
 
-    Material BUBBLE_CORAL_BLOCK = MaterialImpl.get("bubble_coral_block");
+    Material GREEN_STAINED_GLASS_PANE = MaterialImpl.get(MaterialKeys.GREEN_STAINED_GLASS_PANE);
 
-    Material FIRE_CORAL_BLOCK = MaterialImpl.get("fire_coral_block");
+    Material RED_STAINED_GLASS_PANE = MaterialImpl.get(MaterialKeys.RED_STAINED_GLASS_PANE);
 
-    Material HORN_CORAL_BLOCK = MaterialImpl.get("horn_coral_block");
+    Material BLACK_STAINED_GLASS_PANE = MaterialImpl.get(MaterialKeys.BLACK_STAINED_GLASS_PANE);
 
-    Material TUBE_CORAL = MaterialImpl.get("tube_coral");
+    Material PRISMARINE = MaterialImpl.get(MaterialKeys.PRISMARINE);
 
-    Material BRAIN_CORAL = MaterialImpl.get("brain_coral");
+    Material PRISMARINE_BRICKS = MaterialImpl.get(MaterialKeys.PRISMARINE_BRICKS);
 
-    Material BUBBLE_CORAL = MaterialImpl.get("bubble_coral");
+    Material DARK_PRISMARINE = MaterialImpl.get(MaterialKeys.DARK_PRISMARINE);
 
-    Material FIRE_CORAL = MaterialImpl.get("fire_coral");
+    Material PRISMARINE_STAIRS = MaterialImpl.get(MaterialKeys.PRISMARINE_STAIRS);
 
-    Material HORN_CORAL = MaterialImpl.get("horn_coral");
+    Material PRISMARINE_BRICK_STAIRS = MaterialImpl.get(MaterialKeys.PRISMARINE_BRICK_STAIRS);
 
-    Material DEAD_BRAIN_CORAL = MaterialImpl.get("dead_brain_coral");
+    Material DARK_PRISMARINE_STAIRS = MaterialImpl.get(MaterialKeys.DARK_PRISMARINE_STAIRS);
 
-    Material DEAD_BUBBLE_CORAL = MaterialImpl.get("dead_bubble_coral");
+    Material SEA_LANTERN = MaterialImpl.get(MaterialKeys.SEA_LANTERN);
 
-    Material DEAD_FIRE_CORAL = MaterialImpl.get("dead_fire_coral");
+    Material RED_SANDSTONE = MaterialImpl.get(MaterialKeys.RED_SANDSTONE);
 
-    Material DEAD_HORN_CORAL = MaterialImpl.get("dead_horn_coral");
+    Material CHISELED_RED_SANDSTONE = MaterialImpl.get(MaterialKeys.CHISELED_RED_SANDSTONE);
 
-    Material DEAD_TUBE_CORAL = MaterialImpl.get("dead_tube_coral");
+    Material CUT_RED_SANDSTONE = MaterialImpl.get(MaterialKeys.CUT_RED_SANDSTONE);
 
-    Material TUBE_CORAL_FAN = MaterialImpl.get("tube_coral_fan");
+    Material RED_SANDSTONE_STAIRS = MaterialImpl.get(MaterialKeys.RED_SANDSTONE_STAIRS);
 
-    Material BRAIN_CORAL_FAN = MaterialImpl.get("brain_coral_fan");
+    Material REPEATING_COMMAND_BLOCK = MaterialImpl.get(MaterialKeys.REPEATING_COMMAND_BLOCK);
 
-    Material BUBBLE_CORAL_FAN = MaterialImpl.get("bubble_coral_fan");
+    Material CHAIN_COMMAND_BLOCK = MaterialImpl.get(MaterialKeys.CHAIN_COMMAND_BLOCK);
 
-    Material FIRE_CORAL_FAN = MaterialImpl.get("fire_coral_fan");
+    Material MAGMA_BLOCK = MaterialImpl.get(MaterialKeys.MAGMA_BLOCK);
 
-    Material HORN_CORAL_FAN = MaterialImpl.get("horn_coral_fan");
+    Material NETHER_WART_BLOCK = MaterialImpl.get(MaterialKeys.NETHER_WART_BLOCK);
 
-    Material DEAD_TUBE_CORAL_FAN = MaterialImpl.get("dead_tube_coral_fan");
+    Material WARPED_WART_BLOCK = MaterialImpl.get(MaterialKeys.WARPED_WART_BLOCK);
 
-    Material DEAD_BRAIN_CORAL_FAN = MaterialImpl.get("dead_brain_coral_fan");
+    Material RED_NETHER_BRICKS = MaterialImpl.get(MaterialKeys.RED_NETHER_BRICKS);
 
-    Material DEAD_BUBBLE_CORAL_FAN = MaterialImpl.get("dead_bubble_coral_fan");
+    Material BONE_BLOCK = MaterialImpl.get(MaterialKeys.BONE_BLOCK);
 
-    Material DEAD_FIRE_CORAL_FAN = MaterialImpl.get("dead_fire_coral_fan");
+    Material STRUCTURE_VOID = MaterialImpl.get(MaterialKeys.STRUCTURE_VOID);
 
-    Material DEAD_HORN_CORAL_FAN = MaterialImpl.get("dead_horn_coral_fan");
+    Material SHULKER_BOX = MaterialImpl.get(MaterialKeys.SHULKER_BOX);
 
-    Material BLUE_ICE = MaterialImpl.get("blue_ice");
+    Material WHITE_SHULKER_BOX = MaterialImpl.get(MaterialKeys.WHITE_SHULKER_BOX);
 
-    Material CONDUIT = MaterialImpl.get("conduit");
+    Material ORANGE_SHULKER_BOX = MaterialImpl.get(MaterialKeys.ORANGE_SHULKER_BOX);
 
-    Material POLISHED_GRANITE_STAIRS = MaterialImpl.get("polished_granite_stairs");
+    Material MAGENTA_SHULKER_BOX = MaterialImpl.get(MaterialKeys.MAGENTA_SHULKER_BOX);
 
-    Material SMOOTH_RED_SANDSTONE_STAIRS = MaterialImpl.get("smooth_red_sandstone_stairs");
+    Material LIGHT_BLUE_SHULKER_BOX = MaterialImpl.get(MaterialKeys.LIGHT_BLUE_SHULKER_BOX);
 
-    Material MOSSY_STONE_BRICK_STAIRS = MaterialImpl.get("mossy_stone_brick_stairs");
+    Material YELLOW_SHULKER_BOX = MaterialImpl.get(MaterialKeys.YELLOW_SHULKER_BOX);
 
-    Material POLISHED_DIORITE_STAIRS = MaterialImpl.get("polished_diorite_stairs");
+    Material LIME_SHULKER_BOX = MaterialImpl.get(MaterialKeys.LIME_SHULKER_BOX);
 
-    Material MOSSY_COBBLESTONE_STAIRS = MaterialImpl.get("mossy_cobblestone_stairs");
+    Material PINK_SHULKER_BOX = MaterialImpl.get(MaterialKeys.PINK_SHULKER_BOX);
 
-    Material END_STONE_BRICK_STAIRS = MaterialImpl.get("end_stone_brick_stairs");
+    Material GRAY_SHULKER_BOX = MaterialImpl.get(MaterialKeys.GRAY_SHULKER_BOX);
 
-    Material STONE_STAIRS = MaterialImpl.get("stone_stairs");
+    Material LIGHT_GRAY_SHULKER_BOX = MaterialImpl.get(MaterialKeys.LIGHT_GRAY_SHULKER_BOX);
 
-    Material SMOOTH_SANDSTONE_STAIRS = MaterialImpl.get("smooth_sandstone_stairs");
+    Material CYAN_SHULKER_BOX = MaterialImpl.get(MaterialKeys.CYAN_SHULKER_BOX);
 
-    Material SMOOTH_QUARTZ_STAIRS = MaterialImpl.get("smooth_quartz_stairs");
+    Material PURPLE_SHULKER_BOX = MaterialImpl.get(MaterialKeys.PURPLE_SHULKER_BOX);
 
-    Material GRANITE_STAIRS = MaterialImpl.get("granite_stairs");
+    Material BLUE_SHULKER_BOX = MaterialImpl.get(MaterialKeys.BLUE_SHULKER_BOX);
 
-    Material ANDESITE_STAIRS = MaterialImpl.get("andesite_stairs");
+    Material BROWN_SHULKER_BOX = MaterialImpl.get(MaterialKeys.BROWN_SHULKER_BOX);
 
-    Material RED_NETHER_BRICK_STAIRS = MaterialImpl.get("red_nether_brick_stairs");
+    Material GREEN_SHULKER_BOX = MaterialImpl.get(MaterialKeys.GREEN_SHULKER_BOX);
 
-    Material POLISHED_ANDESITE_STAIRS = MaterialImpl.get("polished_andesite_stairs");
+    Material RED_SHULKER_BOX = MaterialImpl.get(MaterialKeys.RED_SHULKER_BOX);
 
-    Material DIORITE_STAIRS = MaterialImpl.get("diorite_stairs");
+    Material BLACK_SHULKER_BOX = MaterialImpl.get(MaterialKeys.BLACK_SHULKER_BOX);
 
-    Material COBBLED_DEEPSLATE_STAIRS = MaterialImpl.get("cobbled_deepslate_stairs");
+    Material WHITE_GLAZED_TERRACOTTA = MaterialImpl.get(MaterialKeys.WHITE_GLAZED_TERRACOTTA);
 
-    Material POLISHED_DEEPSLATE_STAIRS = MaterialImpl.get("polished_deepslate_stairs");
+    Material ORANGE_GLAZED_TERRACOTTA = MaterialImpl.get(MaterialKeys.ORANGE_GLAZED_TERRACOTTA);
 
-    Material DEEPSLATE_BRICK_STAIRS = MaterialImpl.get("deepslate_brick_stairs");
+    Material MAGENTA_GLAZED_TERRACOTTA = MaterialImpl.get(MaterialKeys.MAGENTA_GLAZED_TERRACOTTA);
 
-    Material DEEPSLATE_TILE_STAIRS = MaterialImpl.get("deepslate_tile_stairs");
+    Material LIGHT_BLUE_GLAZED_TERRACOTTA = MaterialImpl.get(MaterialKeys.LIGHT_BLUE_GLAZED_TERRACOTTA);
 
-    Material POLISHED_GRANITE_SLAB = MaterialImpl.get("polished_granite_slab");
+    Material YELLOW_GLAZED_TERRACOTTA = MaterialImpl.get(MaterialKeys.YELLOW_GLAZED_TERRACOTTA);
 
-    Material SMOOTH_RED_SANDSTONE_SLAB = MaterialImpl.get("smooth_red_sandstone_slab");
+    Material LIME_GLAZED_TERRACOTTA = MaterialImpl.get(MaterialKeys.LIME_GLAZED_TERRACOTTA);
 
-    Material MOSSY_STONE_BRICK_SLAB = MaterialImpl.get("mossy_stone_brick_slab");
+    Material PINK_GLAZED_TERRACOTTA = MaterialImpl.get(MaterialKeys.PINK_GLAZED_TERRACOTTA);
 
-    Material POLISHED_DIORITE_SLAB = MaterialImpl.get("polished_diorite_slab");
+    Material GRAY_GLAZED_TERRACOTTA = MaterialImpl.get(MaterialKeys.GRAY_GLAZED_TERRACOTTA);
 
-    Material MOSSY_COBBLESTONE_SLAB = MaterialImpl.get("mossy_cobblestone_slab");
+    Material LIGHT_GRAY_GLAZED_TERRACOTTA = MaterialImpl.get(MaterialKeys.LIGHT_GRAY_GLAZED_TERRACOTTA);
 
-    Material END_STONE_BRICK_SLAB = MaterialImpl.get("end_stone_brick_slab");
+    Material CYAN_GLAZED_TERRACOTTA = MaterialImpl.get(MaterialKeys.CYAN_GLAZED_TERRACOTTA);
 
-    Material SMOOTH_SANDSTONE_SLAB = MaterialImpl.get("smooth_sandstone_slab");
+    Material PURPLE_GLAZED_TERRACOTTA = MaterialImpl.get(MaterialKeys.PURPLE_GLAZED_TERRACOTTA);
 
-    Material SMOOTH_QUARTZ_SLAB = MaterialImpl.get("smooth_quartz_slab");
+    Material BLUE_GLAZED_TERRACOTTA = MaterialImpl.get(MaterialKeys.BLUE_GLAZED_TERRACOTTA);
 
-    Material GRANITE_SLAB = MaterialImpl.get("granite_slab");
+    Material BROWN_GLAZED_TERRACOTTA = MaterialImpl.get(MaterialKeys.BROWN_GLAZED_TERRACOTTA);
 
-    Material ANDESITE_SLAB = MaterialImpl.get("andesite_slab");
+    Material GREEN_GLAZED_TERRACOTTA = MaterialImpl.get(MaterialKeys.GREEN_GLAZED_TERRACOTTA);
 
-    Material RED_NETHER_BRICK_SLAB = MaterialImpl.get("red_nether_brick_slab");
+    Material RED_GLAZED_TERRACOTTA = MaterialImpl.get(MaterialKeys.RED_GLAZED_TERRACOTTA);
 
-    Material POLISHED_ANDESITE_SLAB = MaterialImpl.get("polished_andesite_slab");
+    Material BLACK_GLAZED_TERRACOTTA = MaterialImpl.get(MaterialKeys.BLACK_GLAZED_TERRACOTTA);
 
-    Material DIORITE_SLAB = MaterialImpl.get("diorite_slab");
+    Material WHITE_CONCRETE = MaterialImpl.get(MaterialKeys.WHITE_CONCRETE);
 
-    Material COBBLED_DEEPSLATE_SLAB = MaterialImpl.get("cobbled_deepslate_slab");
+    Material ORANGE_CONCRETE = MaterialImpl.get(MaterialKeys.ORANGE_CONCRETE);
 
-    Material POLISHED_DEEPSLATE_SLAB = MaterialImpl.get("polished_deepslate_slab");
+    Material MAGENTA_CONCRETE = MaterialImpl.get(MaterialKeys.MAGENTA_CONCRETE);
 
-    Material DEEPSLATE_BRICK_SLAB = MaterialImpl.get("deepslate_brick_slab");
+    Material LIGHT_BLUE_CONCRETE = MaterialImpl.get(MaterialKeys.LIGHT_BLUE_CONCRETE);
 
-    Material DEEPSLATE_TILE_SLAB = MaterialImpl.get("deepslate_tile_slab");
+    Material YELLOW_CONCRETE = MaterialImpl.get(MaterialKeys.YELLOW_CONCRETE);
 
-    Material SCAFFOLDING = MaterialImpl.get("scaffolding");
+    Material LIME_CONCRETE = MaterialImpl.get(MaterialKeys.LIME_CONCRETE);
 
-    Material REDSTONE = MaterialImpl.get("redstone");
+    Material PINK_CONCRETE = MaterialImpl.get(MaterialKeys.PINK_CONCRETE);
 
-    Material REDSTONE_TORCH = MaterialImpl.get("redstone_torch");
+    Material GRAY_CONCRETE = MaterialImpl.get(MaterialKeys.GRAY_CONCRETE);
 
-    Material REDSTONE_BLOCK = MaterialImpl.get("redstone_block");
+    Material LIGHT_GRAY_CONCRETE = MaterialImpl.get(MaterialKeys.LIGHT_GRAY_CONCRETE);
 
-    Material REPEATER = MaterialImpl.get("repeater");
+    Material CYAN_CONCRETE = MaterialImpl.get(MaterialKeys.CYAN_CONCRETE);
 
-    Material COMPARATOR = MaterialImpl.get("comparator");
+    Material PURPLE_CONCRETE = MaterialImpl.get(MaterialKeys.PURPLE_CONCRETE);
 
-    Material PISTON = MaterialImpl.get("piston");
+    Material BLUE_CONCRETE = MaterialImpl.get(MaterialKeys.BLUE_CONCRETE);
 
-    Material STICKY_PISTON = MaterialImpl.get("sticky_piston");
+    Material BROWN_CONCRETE = MaterialImpl.get(MaterialKeys.BROWN_CONCRETE);
 
-    Material SLIME_BLOCK = MaterialImpl.get("slime_block");
+    Material GREEN_CONCRETE = MaterialImpl.get(MaterialKeys.GREEN_CONCRETE);
 
-    Material HONEY_BLOCK = MaterialImpl.get("honey_block");
+    Material RED_CONCRETE = MaterialImpl.get(MaterialKeys.RED_CONCRETE);
 
-    Material OBSERVER = MaterialImpl.get("observer");
+    Material BLACK_CONCRETE = MaterialImpl.get(MaterialKeys.BLACK_CONCRETE);
 
-    Material HOPPER = MaterialImpl.get("hopper");
+    Material WHITE_CONCRETE_STAIRS = MaterialImpl.get(MaterialKeys.WHITE_CONCRETE_STAIRS);
 
-    Material DISPENSER = MaterialImpl.get("dispenser");
+    Material ORANGE_CONCRETE_STAIRS = MaterialImpl.get(MaterialKeys.ORANGE_CONCRETE_STAIRS);
 
-    Material DROPPER = MaterialImpl.get("dropper");
+    Material MAGENTA_CONCRETE_STAIRS = MaterialImpl.get(MaterialKeys.MAGENTA_CONCRETE_STAIRS);
 
-    Material LECTERN = MaterialImpl.get("lectern");
+    Material LIGHT_BLUE_CONCRETE_STAIRS = MaterialImpl.get(MaterialKeys.LIGHT_BLUE_CONCRETE_STAIRS);
 
-    Material TARGET = MaterialImpl.get("target");
+    Material YELLOW_CONCRETE_STAIRS = MaterialImpl.get(MaterialKeys.YELLOW_CONCRETE_STAIRS);
 
-    Material LEVER = MaterialImpl.get("lever");
+    Material LIME_CONCRETE_STAIRS = MaterialImpl.get(MaterialKeys.LIME_CONCRETE_STAIRS);
 
-    Material LIGHTNING_ROD = MaterialImpl.get("lightning_rod");
+    Material PINK_CONCRETE_STAIRS = MaterialImpl.get(MaterialKeys.PINK_CONCRETE_STAIRS);
 
-    Material EXPOSED_LIGHTNING_ROD = MaterialImpl.get("exposed_lightning_rod");
+    Material GRAY_CONCRETE_STAIRS = MaterialImpl.get(MaterialKeys.GRAY_CONCRETE_STAIRS);
 
-    Material WEATHERED_LIGHTNING_ROD = MaterialImpl.get("weathered_lightning_rod");
+    Material LIGHT_GRAY_CONCRETE_STAIRS = MaterialImpl.get(MaterialKeys.LIGHT_GRAY_CONCRETE_STAIRS);
 
-    Material OXIDIZED_LIGHTNING_ROD = MaterialImpl.get("oxidized_lightning_rod");
+    Material CYAN_CONCRETE_STAIRS = MaterialImpl.get(MaterialKeys.CYAN_CONCRETE_STAIRS);
 
-    Material WAXED_LIGHTNING_ROD = MaterialImpl.get("waxed_lightning_rod");
+    Material PURPLE_CONCRETE_STAIRS = MaterialImpl.get(MaterialKeys.PURPLE_CONCRETE_STAIRS);
 
-    Material WAXED_EXPOSED_LIGHTNING_ROD = MaterialImpl.get("waxed_exposed_lightning_rod");
+    Material BLUE_CONCRETE_STAIRS = MaterialImpl.get(MaterialKeys.BLUE_CONCRETE_STAIRS);
 
-    Material WAXED_WEATHERED_LIGHTNING_ROD = MaterialImpl.get("waxed_weathered_lightning_rod");
+    Material BROWN_CONCRETE_STAIRS = MaterialImpl.get(MaterialKeys.BROWN_CONCRETE_STAIRS);
 
-    Material WAXED_OXIDIZED_LIGHTNING_ROD = MaterialImpl.get("waxed_oxidized_lightning_rod");
+    Material GREEN_CONCRETE_STAIRS = MaterialImpl.get(MaterialKeys.GREEN_CONCRETE_STAIRS);
 
-    Material DAYLIGHT_DETECTOR = MaterialImpl.get("daylight_detector");
+    Material RED_CONCRETE_STAIRS = MaterialImpl.get(MaterialKeys.RED_CONCRETE_STAIRS);
 
-    Material SCULK_SENSOR = MaterialImpl.get("sculk_sensor");
+    Material BLACK_CONCRETE_STAIRS = MaterialImpl.get(MaterialKeys.BLACK_CONCRETE_STAIRS);
 
-    Material CALIBRATED_SCULK_SENSOR = MaterialImpl.get("calibrated_sculk_sensor");
+    Material WHITE_CONCRETE_SLAB = MaterialImpl.get(MaterialKeys.WHITE_CONCRETE_SLAB);
 
-    Material TRIPWIRE_HOOK = MaterialImpl.get("tripwire_hook");
+    Material ORANGE_CONCRETE_SLAB = MaterialImpl.get(MaterialKeys.ORANGE_CONCRETE_SLAB);
 
-    Material TRAPPED_CHEST = MaterialImpl.get("trapped_chest");
+    Material MAGENTA_CONCRETE_SLAB = MaterialImpl.get(MaterialKeys.MAGENTA_CONCRETE_SLAB);
 
-    Material TNT = MaterialImpl.get("tnt");
+    Material LIGHT_BLUE_CONCRETE_SLAB = MaterialImpl.get(MaterialKeys.LIGHT_BLUE_CONCRETE_SLAB);
 
-    Material REDSTONE_LAMP = MaterialImpl.get("redstone_lamp");
+    Material YELLOW_CONCRETE_SLAB = MaterialImpl.get(MaterialKeys.YELLOW_CONCRETE_SLAB);
 
-    Material NOTE_BLOCK = MaterialImpl.get("note_block");
+    Material LIME_CONCRETE_SLAB = MaterialImpl.get(MaterialKeys.LIME_CONCRETE_SLAB);
 
-    Material STONE_BUTTON = MaterialImpl.get("stone_button");
+    Material PINK_CONCRETE_SLAB = MaterialImpl.get(MaterialKeys.PINK_CONCRETE_SLAB);
 
-    Material POLISHED_BLACKSTONE_BUTTON = MaterialImpl.get("polished_blackstone_button");
+    Material GRAY_CONCRETE_SLAB = MaterialImpl.get(MaterialKeys.GRAY_CONCRETE_SLAB);
 
-    Material OAK_BUTTON = MaterialImpl.get("oak_button");
+    Material LIGHT_GRAY_CONCRETE_SLAB = MaterialImpl.get(MaterialKeys.LIGHT_GRAY_CONCRETE_SLAB);
 
-    Material SPRUCE_BUTTON = MaterialImpl.get("spruce_button");
+    Material CYAN_CONCRETE_SLAB = MaterialImpl.get(MaterialKeys.CYAN_CONCRETE_SLAB);
 
-    Material BIRCH_BUTTON = MaterialImpl.get("birch_button");
+    Material PURPLE_CONCRETE_SLAB = MaterialImpl.get(MaterialKeys.PURPLE_CONCRETE_SLAB);
 
-    Material JUNGLE_BUTTON = MaterialImpl.get("jungle_button");
+    Material BLUE_CONCRETE_SLAB = MaterialImpl.get(MaterialKeys.BLUE_CONCRETE_SLAB);
 
-    Material ACACIA_BUTTON = MaterialImpl.get("acacia_button");
+    Material BROWN_CONCRETE_SLAB = MaterialImpl.get(MaterialKeys.BROWN_CONCRETE_SLAB);
 
-    Material CHERRY_BUTTON = MaterialImpl.get("cherry_button");
+    Material GREEN_CONCRETE_SLAB = MaterialImpl.get(MaterialKeys.GREEN_CONCRETE_SLAB);
 
-    Material DARK_OAK_BUTTON = MaterialImpl.get("dark_oak_button");
+    Material RED_CONCRETE_SLAB = MaterialImpl.get(MaterialKeys.RED_CONCRETE_SLAB);
 
-    Material PALE_OAK_BUTTON = MaterialImpl.get("pale_oak_button");
+    Material BLACK_CONCRETE_SLAB = MaterialImpl.get(MaterialKeys.BLACK_CONCRETE_SLAB);
 
-    Material MANGROVE_BUTTON = MaterialImpl.get("mangrove_button");
+    Material WHITE_CONCRETE_POWDER = MaterialImpl.get(MaterialKeys.WHITE_CONCRETE_POWDER);
 
-    Material BAMBOO_BUTTON = MaterialImpl.get("bamboo_button");
+    Material ORANGE_CONCRETE_POWDER = MaterialImpl.get(MaterialKeys.ORANGE_CONCRETE_POWDER);
 
-    Material CRIMSON_BUTTON = MaterialImpl.get("crimson_button");
+    Material MAGENTA_CONCRETE_POWDER = MaterialImpl.get(MaterialKeys.MAGENTA_CONCRETE_POWDER);
 
-    Material WARPED_BUTTON = MaterialImpl.get("warped_button");
+    Material LIGHT_BLUE_CONCRETE_POWDER = MaterialImpl.get(MaterialKeys.LIGHT_BLUE_CONCRETE_POWDER);
 
-    Material STONE_PRESSURE_PLATE = MaterialImpl.get("stone_pressure_plate");
+    Material YELLOW_CONCRETE_POWDER = MaterialImpl.get(MaterialKeys.YELLOW_CONCRETE_POWDER);
 
-    Material POLISHED_BLACKSTONE_PRESSURE_PLATE = MaterialImpl.get("polished_blackstone_pressure_plate");
+    Material LIME_CONCRETE_POWDER = MaterialImpl.get(MaterialKeys.LIME_CONCRETE_POWDER);
 
-    Material LIGHT_WEIGHTED_PRESSURE_PLATE = MaterialImpl.get("light_weighted_pressure_plate");
+    Material PINK_CONCRETE_POWDER = MaterialImpl.get(MaterialKeys.PINK_CONCRETE_POWDER);
 
-    Material HEAVY_WEIGHTED_PRESSURE_PLATE = MaterialImpl.get("heavy_weighted_pressure_plate");
+    Material GRAY_CONCRETE_POWDER = MaterialImpl.get(MaterialKeys.GRAY_CONCRETE_POWDER);
 
-    Material OAK_PRESSURE_PLATE = MaterialImpl.get("oak_pressure_plate");
+    Material LIGHT_GRAY_CONCRETE_POWDER = MaterialImpl.get(MaterialKeys.LIGHT_GRAY_CONCRETE_POWDER);
 
-    Material SPRUCE_PRESSURE_PLATE = MaterialImpl.get("spruce_pressure_plate");
+    Material CYAN_CONCRETE_POWDER = MaterialImpl.get(MaterialKeys.CYAN_CONCRETE_POWDER);
 
-    Material BIRCH_PRESSURE_PLATE = MaterialImpl.get("birch_pressure_plate");
+    Material PURPLE_CONCRETE_POWDER = MaterialImpl.get(MaterialKeys.PURPLE_CONCRETE_POWDER);
 
-    Material JUNGLE_PRESSURE_PLATE = MaterialImpl.get("jungle_pressure_plate");
+    Material BLUE_CONCRETE_POWDER = MaterialImpl.get(MaterialKeys.BLUE_CONCRETE_POWDER);
 
-    Material ACACIA_PRESSURE_PLATE = MaterialImpl.get("acacia_pressure_plate");
+    Material BROWN_CONCRETE_POWDER = MaterialImpl.get(MaterialKeys.BROWN_CONCRETE_POWDER);
 
-    Material CHERRY_PRESSURE_PLATE = MaterialImpl.get("cherry_pressure_plate");
+    Material GREEN_CONCRETE_POWDER = MaterialImpl.get(MaterialKeys.GREEN_CONCRETE_POWDER);
 
-    Material DARK_OAK_PRESSURE_PLATE = MaterialImpl.get("dark_oak_pressure_plate");
+    Material RED_CONCRETE_POWDER = MaterialImpl.get(MaterialKeys.RED_CONCRETE_POWDER);
 
-    Material PALE_OAK_PRESSURE_PLATE = MaterialImpl.get("pale_oak_pressure_plate");
+    Material BLACK_CONCRETE_POWDER = MaterialImpl.get(MaterialKeys.BLACK_CONCRETE_POWDER);
 
-    Material MANGROVE_PRESSURE_PLATE = MaterialImpl.get("mangrove_pressure_plate");
+    Material TURTLE_EGG = MaterialImpl.get(MaterialKeys.TURTLE_EGG);
 
-    Material BAMBOO_PRESSURE_PLATE = MaterialImpl.get("bamboo_pressure_plate");
+    Material SNIFFER_EGG = MaterialImpl.get(MaterialKeys.SNIFFER_EGG);
 
-    Material CRIMSON_PRESSURE_PLATE = MaterialImpl.get("crimson_pressure_plate");
+    Material DRIED_GHAST = MaterialImpl.get(MaterialKeys.DRIED_GHAST);
 
-    Material WARPED_PRESSURE_PLATE = MaterialImpl.get("warped_pressure_plate");
+    Material DEAD_TUBE_CORAL_BLOCK = MaterialImpl.get(MaterialKeys.DEAD_TUBE_CORAL_BLOCK);
 
-    Material IRON_DOOR = MaterialImpl.get("iron_door");
+    Material DEAD_BRAIN_CORAL_BLOCK = MaterialImpl.get(MaterialKeys.DEAD_BRAIN_CORAL_BLOCK);
 
-    Material OAK_DOOR = MaterialImpl.get("oak_door");
+    Material DEAD_BUBBLE_CORAL_BLOCK = MaterialImpl.get(MaterialKeys.DEAD_BUBBLE_CORAL_BLOCK);
 
-    Material SPRUCE_DOOR = MaterialImpl.get("spruce_door");
+    Material DEAD_FIRE_CORAL_BLOCK = MaterialImpl.get(MaterialKeys.DEAD_FIRE_CORAL_BLOCK);
 
-    Material BIRCH_DOOR = MaterialImpl.get("birch_door");
+    Material DEAD_HORN_CORAL_BLOCK = MaterialImpl.get(MaterialKeys.DEAD_HORN_CORAL_BLOCK);
 
-    Material JUNGLE_DOOR = MaterialImpl.get("jungle_door");
+    Material TUBE_CORAL_BLOCK = MaterialImpl.get(MaterialKeys.TUBE_CORAL_BLOCK);
 
-    Material ACACIA_DOOR = MaterialImpl.get("acacia_door");
+    Material BRAIN_CORAL_BLOCK = MaterialImpl.get(MaterialKeys.BRAIN_CORAL_BLOCK);
 
-    Material CHERRY_DOOR = MaterialImpl.get("cherry_door");
+    Material BUBBLE_CORAL_BLOCK = MaterialImpl.get(MaterialKeys.BUBBLE_CORAL_BLOCK);
 
-    Material DARK_OAK_DOOR = MaterialImpl.get("dark_oak_door");
+    Material FIRE_CORAL_BLOCK = MaterialImpl.get(MaterialKeys.FIRE_CORAL_BLOCK);
 
-    Material PALE_OAK_DOOR = MaterialImpl.get("pale_oak_door");
+    Material HORN_CORAL_BLOCK = MaterialImpl.get(MaterialKeys.HORN_CORAL_BLOCK);
 
-    Material MANGROVE_DOOR = MaterialImpl.get("mangrove_door");
+    Material TUBE_CORAL = MaterialImpl.get(MaterialKeys.TUBE_CORAL);
 
-    Material BAMBOO_DOOR = MaterialImpl.get("bamboo_door");
+    Material BRAIN_CORAL = MaterialImpl.get(MaterialKeys.BRAIN_CORAL);
 
-    Material CRIMSON_DOOR = MaterialImpl.get("crimson_door");
+    Material BUBBLE_CORAL = MaterialImpl.get(MaterialKeys.BUBBLE_CORAL);
 
-    Material WARPED_DOOR = MaterialImpl.get("warped_door");
+    Material FIRE_CORAL = MaterialImpl.get(MaterialKeys.FIRE_CORAL);
 
-    Material COPPER_DOOR = MaterialImpl.get("copper_door");
+    Material HORN_CORAL = MaterialImpl.get(MaterialKeys.HORN_CORAL);
 
-    Material EXPOSED_COPPER_DOOR = MaterialImpl.get("exposed_copper_door");
+    Material DEAD_BRAIN_CORAL = MaterialImpl.get(MaterialKeys.DEAD_BRAIN_CORAL);
 
-    Material WEATHERED_COPPER_DOOR = MaterialImpl.get("weathered_copper_door");
+    Material DEAD_BUBBLE_CORAL = MaterialImpl.get(MaterialKeys.DEAD_BUBBLE_CORAL);
 
-    Material OXIDIZED_COPPER_DOOR = MaterialImpl.get("oxidized_copper_door");
+    Material DEAD_FIRE_CORAL = MaterialImpl.get(MaterialKeys.DEAD_FIRE_CORAL);
 
-    Material WAXED_COPPER_DOOR = MaterialImpl.get("waxed_copper_door");
+    Material DEAD_HORN_CORAL = MaterialImpl.get(MaterialKeys.DEAD_HORN_CORAL);
 
-    Material WAXED_EXPOSED_COPPER_DOOR = MaterialImpl.get("waxed_exposed_copper_door");
+    Material DEAD_TUBE_CORAL = MaterialImpl.get(MaterialKeys.DEAD_TUBE_CORAL);
 
-    Material WAXED_WEATHERED_COPPER_DOOR = MaterialImpl.get("waxed_weathered_copper_door");
+    Material TUBE_CORAL_FAN = MaterialImpl.get(MaterialKeys.TUBE_CORAL_FAN);
 
-    Material WAXED_OXIDIZED_COPPER_DOOR = MaterialImpl.get("waxed_oxidized_copper_door");
+    Material BRAIN_CORAL_FAN = MaterialImpl.get(MaterialKeys.BRAIN_CORAL_FAN);
 
-    Material IRON_TRAPDOOR = MaterialImpl.get("iron_trapdoor");
+    Material BUBBLE_CORAL_FAN = MaterialImpl.get(MaterialKeys.BUBBLE_CORAL_FAN);
 
-    Material OAK_TRAPDOOR = MaterialImpl.get("oak_trapdoor");
+    Material FIRE_CORAL_FAN = MaterialImpl.get(MaterialKeys.FIRE_CORAL_FAN);
 
-    Material SPRUCE_TRAPDOOR = MaterialImpl.get("spruce_trapdoor");
+    Material HORN_CORAL_FAN = MaterialImpl.get(MaterialKeys.HORN_CORAL_FAN);
 
-    Material BIRCH_TRAPDOOR = MaterialImpl.get("birch_trapdoor");
+    Material DEAD_TUBE_CORAL_FAN = MaterialImpl.get(MaterialKeys.DEAD_TUBE_CORAL_FAN);
 
-    Material JUNGLE_TRAPDOOR = MaterialImpl.get("jungle_trapdoor");
+    Material DEAD_BRAIN_CORAL_FAN = MaterialImpl.get(MaterialKeys.DEAD_BRAIN_CORAL_FAN);
 
-    Material ACACIA_TRAPDOOR = MaterialImpl.get("acacia_trapdoor");
+    Material DEAD_BUBBLE_CORAL_FAN = MaterialImpl.get(MaterialKeys.DEAD_BUBBLE_CORAL_FAN);
 
-    Material CHERRY_TRAPDOOR = MaterialImpl.get("cherry_trapdoor");
+    Material DEAD_FIRE_CORAL_FAN = MaterialImpl.get(MaterialKeys.DEAD_FIRE_CORAL_FAN);
 
-    Material DARK_OAK_TRAPDOOR = MaterialImpl.get("dark_oak_trapdoor");
+    Material DEAD_HORN_CORAL_FAN = MaterialImpl.get(MaterialKeys.DEAD_HORN_CORAL_FAN);
 
-    Material PALE_OAK_TRAPDOOR = MaterialImpl.get("pale_oak_trapdoor");
+    Material BLUE_ICE = MaterialImpl.get(MaterialKeys.BLUE_ICE);
 
-    Material MANGROVE_TRAPDOOR = MaterialImpl.get("mangrove_trapdoor");
+    Material BRITTLE_ICE = MaterialImpl.get(MaterialKeys.BRITTLE_ICE);
 
-    Material BAMBOO_TRAPDOOR = MaterialImpl.get("bamboo_trapdoor");
+    Material CONDUIT = MaterialImpl.get(MaterialKeys.CONDUIT);
 
-    Material CRIMSON_TRAPDOOR = MaterialImpl.get("crimson_trapdoor");
+    Material POLISHED_GRANITE_STAIRS = MaterialImpl.get(MaterialKeys.POLISHED_GRANITE_STAIRS);
 
-    Material WARPED_TRAPDOOR = MaterialImpl.get("warped_trapdoor");
+    Material SMOOTH_RED_SANDSTONE_STAIRS = MaterialImpl.get(MaterialKeys.SMOOTH_RED_SANDSTONE_STAIRS);
 
-    Material COPPER_TRAPDOOR = MaterialImpl.get("copper_trapdoor");
+    Material MOSSY_STONE_BRICK_STAIRS = MaterialImpl.get(MaterialKeys.MOSSY_STONE_BRICK_STAIRS);
 
-    Material EXPOSED_COPPER_TRAPDOOR = MaterialImpl.get("exposed_copper_trapdoor");
+    Material POLISHED_DIORITE_STAIRS = MaterialImpl.get(MaterialKeys.POLISHED_DIORITE_STAIRS);
 
-    Material WEATHERED_COPPER_TRAPDOOR = MaterialImpl.get("weathered_copper_trapdoor");
+    Material MOSSY_COBBLESTONE_STAIRS = MaterialImpl.get(MaterialKeys.MOSSY_COBBLESTONE_STAIRS);
 
-    Material OXIDIZED_COPPER_TRAPDOOR = MaterialImpl.get("oxidized_copper_trapdoor");
+    Material END_STONE_BRICK_STAIRS = MaterialImpl.get(MaterialKeys.END_STONE_BRICK_STAIRS);
 
-    Material WAXED_COPPER_TRAPDOOR = MaterialImpl.get("waxed_copper_trapdoor");
+    Material STONE_STAIRS = MaterialImpl.get(MaterialKeys.STONE_STAIRS);
 
-    Material WAXED_EXPOSED_COPPER_TRAPDOOR = MaterialImpl.get("waxed_exposed_copper_trapdoor");
+    Material SMOOTH_SANDSTONE_STAIRS = MaterialImpl.get(MaterialKeys.SMOOTH_SANDSTONE_STAIRS);
 
-    Material WAXED_WEATHERED_COPPER_TRAPDOOR = MaterialImpl.get("waxed_weathered_copper_trapdoor");
+    Material SMOOTH_QUARTZ_STAIRS = MaterialImpl.get(MaterialKeys.SMOOTH_QUARTZ_STAIRS);
 
-    Material WAXED_OXIDIZED_COPPER_TRAPDOOR = MaterialImpl.get("waxed_oxidized_copper_trapdoor");
+    Material GRANITE_STAIRS = MaterialImpl.get(MaterialKeys.GRANITE_STAIRS);
 
-    Material OAK_FENCE_GATE = MaterialImpl.get("oak_fence_gate");
+    Material ANDESITE_STAIRS = MaterialImpl.get(MaterialKeys.ANDESITE_STAIRS);
 
-    Material SPRUCE_FENCE_GATE = MaterialImpl.get("spruce_fence_gate");
+    Material RED_NETHER_BRICK_STAIRS = MaterialImpl.get(MaterialKeys.RED_NETHER_BRICK_STAIRS);
 
-    Material BIRCH_FENCE_GATE = MaterialImpl.get("birch_fence_gate");
+    Material POLISHED_ANDESITE_STAIRS = MaterialImpl.get(MaterialKeys.POLISHED_ANDESITE_STAIRS);
 
-    Material JUNGLE_FENCE_GATE = MaterialImpl.get("jungle_fence_gate");
+    Material DIORITE_STAIRS = MaterialImpl.get(MaterialKeys.DIORITE_STAIRS);
 
-    Material ACACIA_FENCE_GATE = MaterialImpl.get("acacia_fence_gate");
+    Material COBBLED_DEEPSLATE_STAIRS = MaterialImpl.get(MaterialKeys.COBBLED_DEEPSLATE_STAIRS);
 
-    Material CHERRY_FENCE_GATE = MaterialImpl.get("cherry_fence_gate");
+    Material POLISHED_DEEPSLATE_STAIRS = MaterialImpl.get(MaterialKeys.POLISHED_DEEPSLATE_STAIRS);
 
-    Material DARK_OAK_FENCE_GATE = MaterialImpl.get("dark_oak_fence_gate");
+    Material DEEPSLATE_BRICK_STAIRS = MaterialImpl.get(MaterialKeys.DEEPSLATE_BRICK_STAIRS);
 
-    Material PALE_OAK_FENCE_GATE = MaterialImpl.get("pale_oak_fence_gate");
+    Material DEEPSLATE_TILE_STAIRS = MaterialImpl.get(MaterialKeys.DEEPSLATE_TILE_STAIRS);
 
-    Material MANGROVE_FENCE_GATE = MaterialImpl.get("mangrove_fence_gate");
+    Material POLISHED_GRANITE_SLAB = MaterialImpl.get(MaterialKeys.POLISHED_GRANITE_SLAB);
 
-    Material BAMBOO_FENCE_GATE = MaterialImpl.get("bamboo_fence_gate");
+    Material SMOOTH_RED_SANDSTONE_SLAB = MaterialImpl.get(MaterialKeys.SMOOTH_RED_SANDSTONE_SLAB);
 
-    Material CRIMSON_FENCE_GATE = MaterialImpl.get("crimson_fence_gate");
+    Material MOSSY_STONE_BRICK_SLAB = MaterialImpl.get(MaterialKeys.MOSSY_STONE_BRICK_SLAB);
 
-    Material WARPED_FENCE_GATE = MaterialImpl.get("warped_fence_gate");
+    Material POLISHED_DIORITE_SLAB = MaterialImpl.get(MaterialKeys.POLISHED_DIORITE_SLAB);
 
-    Material POWERED_RAIL = MaterialImpl.get("powered_rail");
+    Material MOSSY_COBBLESTONE_SLAB = MaterialImpl.get(MaterialKeys.MOSSY_COBBLESTONE_SLAB);
 
-    Material DETECTOR_RAIL = MaterialImpl.get("detector_rail");
+    Material END_STONE_BRICK_SLAB = MaterialImpl.get(MaterialKeys.END_STONE_BRICK_SLAB);
 
-    Material RAIL = MaterialImpl.get("rail");
+    Material SMOOTH_SANDSTONE_SLAB = MaterialImpl.get(MaterialKeys.SMOOTH_SANDSTONE_SLAB);
 
-    Material ACTIVATOR_RAIL = MaterialImpl.get("activator_rail");
+    Material SMOOTH_QUARTZ_SLAB = MaterialImpl.get(MaterialKeys.SMOOTH_QUARTZ_SLAB);
 
-    Material SADDLE = MaterialImpl.get("saddle");
+    Material GRANITE_SLAB = MaterialImpl.get(MaterialKeys.GRANITE_SLAB);
 
-    Material WHITE_HARNESS = MaterialImpl.get("white_harness");
+    Material ANDESITE_SLAB = MaterialImpl.get(MaterialKeys.ANDESITE_SLAB);
 
-    Material ORANGE_HARNESS = MaterialImpl.get("orange_harness");
+    Material RED_NETHER_BRICK_SLAB = MaterialImpl.get(MaterialKeys.RED_NETHER_BRICK_SLAB);
 
-    Material MAGENTA_HARNESS = MaterialImpl.get("magenta_harness");
+    Material POLISHED_ANDESITE_SLAB = MaterialImpl.get(MaterialKeys.POLISHED_ANDESITE_SLAB);
 
-    Material LIGHT_BLUE_HARNESS = MaterialImpl.get("light_blue_harness");
+    Material DIORITE_SLAB = MaterialImpl.get(MaterialKeys.DIORITE_SLAB);
 
-    Material YELLOW_HARNESS = MaterialImpl.get("yellow_harness");
+    Material COBBLED_DEEPSLATE_SLAB = MaterialImpl.get(MaterialKeys.COBBLED_DEEPSLATE_SLAB);
 
-    Material LIME_HARNESS = MaterialImpl.get("lime_harness");
+    Material POLISHED_DEEPSLATE_SLAB = MaterialImpl.get(MaterialKeys.POLISHED_DEEPSLATE_SLAB);
 
-    Material PINK_HARNESS = MaterialImpl.get("pink_harness");
+    Material DEEPSLATE_BRICK_SLAB = MaterialImpl.get(MaterialKeys.DEEPSLATE_BRICK_SLAB);
 
-    Material GRAY_HARNESS = MaterialImpl.get("gray_harness");
+    Material DEEPSLATE_TILE_SLAB = MaterialImpl.get(MaterialKeys.DEEPSLATE_TILE_SLAB);
 
-    Material LIGHT_GRAY_HARNESS = MaterialImpl.get("light_gray_harness");
+    Material SCAFFOLDING = MaterialImpl.get(MaterialKeys.SCAFFOLDING);
 
-    Material CYAN_HARNESS = MaterialImpl.get("cyan_harness");
+    Material REDSTONE = MaterialImpl.get(MaterialKeys.REDSTONE);
 
-    Material PURPLE_HARNESS = MaterialImpl.get("purple_harness");
+    Material REDSTONE_TORCH = MaterialImpl.get(MaterialKeys.REDSTONE_TORCH);
 
-    Material BLUE_HARNESS = MaterialImpl.get("blue_harness");
+    Material REDSTONE_BLOCK = MaterialImpl.get(MaterialKeys.REDSTONE_BLOCK);
 
-    Material BROWN_HARNESS = MaterialImpl.get("brown_harness");
+    Material REPEATER = MaterialImpl.get(MaterialKeys.REPEATER);
 
-    Material GREEN_HARNESS = MaterialImpl.get("green_harness");
+    Material COMPARATOR = MaterialImpl.get(MaterialKeys.COMPARATOR);
 
-    Material RED_HARNESS = MaterialImpl.get("red_harness");
+    Material PISTON = MaterialImpl.get(MaterialKeys.PISTON);
 
-    Material BLACK_HARNESS = MaterialImpl.get("black_harness");
+    Material STICKY_PISTON = MaterialImpl.get(MaterialKeys.STICKY_PISTON);
 
-    Material MINECART = MaterialImpl.get("minecart");
+    Material SLIME_BLOCK = MaterialImpl.get(MaterialKeys.SLIME_BLOCK);
 
-    Material CHEST_MINECART = MaterialImpl.get("chest_minecart");
+    Material HONEY_BLOCK = MaterialImpl.get(MaterialKeys.HONEY_BLOCK);
 
-    Material FURNACE_MINECART = MaterialImpl.get("furnace_minecart");
+    Material OBSERVER = MaterialImpl.get(MaterialKeys.OBSERVER);
 
-    Material TNT_MINECART = MaterialImpl.get("tnt_minecart");
+    Material HOPPER = MaterialImpl.get(MaterialKeys.HOPPER);
 
-    Material HOPPER_MINECART = MaterialImpl.get("hopper_minecart");
+    Material DISPENSER = MaterialImpl.get(MaterialKeys.DISPENSER);
 
-    Material CARROT_ON_A_STICK = MaterialImpl.get("carrot_on_a_stick");
+    Material DROPPER = MaterialImpl.get(MaterialKeys.DROPPER);
 
-    Material WARPED_FUNGUS_ON_A_STICK = MaterialImpl.get("warped_fungus_on_a_stick");
+    Material LECTERN = MaterialImpl.get(MaterialKeys.LECTERN);
 
-    Material PHANTOM_MEMBRANE = MaterialImpl.get("phantom_membrane");
+    Material TARGET = MaterialImpl.get(MaterialKeys.TARGET);
 
-    Material ELYTRA = MaterialImpl.get("elytra");
+    Material LEVER = MaterialImpl.get(MaterialKeys.LEVER);
 
-    Material OAK_BOAT = MaterialImpl.get("oak_boat");
+    Material LIGHTNING_ROD = MaterialImpl.get(MaterialKeys.LIGHTNING_ROD);
 
-    Material OAK_CHEST_BOAT = MaterialImpl.get("oak_chest_boat");
+    Material EXPOSED_LIGHTNING_ROD = MaterialImpl.get(MaterialKeys.EXPOSED_LIGHTNING_ROD);
 
-    Material SPRUCE_BOAT = MaterialImpl.get("spruce_boat");
+    Material WEATHERED_LIGHTNING_ROD = MaterialImpl.get(MaterialKeys.WEATHERED_LIGHTNING_ROD);
 
-    Material SPRUCE_CHEST_BOAT = MaterialImpl.get("spruce_chest_boat");
+    Material OXIDIZED_LIGHTNING_ROD = MaterialImpl.get(MaterialKeys.OXIDIZED_LIGHTNING_ROD);
 
-    Material BIRCH_BOAT = MaterialImpl.get("birch_boat");
+    Material WAXED_LIGHTNING_ROD = MaterialImpl.get(MaterialKeys.WAXED_LIGHTNING_ROD);
 
-    Material BIRCH_CHEST_BOAT = MaterialImpl.get("birch_chest_boat");
+    Material WAXED_EXPOSED_LIGHTNING_ROD = MaterialImpl.get(MaterialKeys.WAXED_EXPOSED_LIGHTNING_ROD);
 
-    Material JUNGLE_BOAT = MaterialImpl.get("jungle_boat");
+    Material WAXED_WEATHERED_LIGHTNING_ROD = MaterialImpl.get(MaterialKeys.WAXED_WEATHERED_LIGHTNING_ROD);
 
-    Material JUNGLE_CHEST_BOAT = MaterialImpl.get("jungle_chest_boat");
+    Material WAXED_OXIDIZED_LIGHTNING_ROD = MaterialImpl.get(MaterialKeys.WAXED_OXIDIZED_LIGHTNING_ROD);
 
-    Material ACACIA_BOAT = MaterialImpl.get("acacia_boat");
+    Material DAYLIGHT_DETECTOR = MaterialImpl.get(MaterialKeys.DAYLIGHT_DETECTOR);
 
-    Material ACACIA_CHEST_BOAT = MaterialImpl.get("acacia_chest_boat");
+    Material SCULK_SENSOR = MaterialImpl.get(MaterialKeys.SCULK_SENSOR);
 
-    Material CHERRY_BOAT = MaterialImpl.get("cherry_boat");
+    Material CALIBRATED_SCULK_SENSOR = MaterialImpl.get(MaterialKeys.CALIBRATED_SCULK_SENSOR);
 
-    Material CHERRY_CHEST_BOAT = MaterialImpl.get("cherry_chest_boat");
+    Material TRIPWIRE_HOOK = MaterialImpl.get(MaterialKeys.TRIPWIRE_HOOK);
 
-    Material DARK_OAK_BOAT = MaterialImpl.get("dark_oak_boat");
+    Material TRAPPED_CHEST = MaterialImpl.get(MaterialKeys.TRAPPED_CHEST);
 
-    Material DARK_OAK_CHEST_BOAT = MaterialImpl.get("dark_oak_chest_boat");
+    Material TNT = MaterialImpl.get(MaterialKeys.TNT);
 
-    Material PALE_OAK_BOAT = MaterialImpl.get("pale_oak_boat");
+    Material REDSTONE_LAMP = MaterialImpl.get(MaterialKeys.REDSTONE_LAMP);
 
-    Material PALE_OAK_CHEST_BOAT = MaterialImpl.get("pale_oak_chest_boat");
+    Material NOTE_BLOCK = MaterialImpl.get(MaterialKeys.NOTE_BLOCK);
 
-    Material MANGROVE_BOAT = MaterialImpl.get("mangrove_boat");
+    Material STONE_BUTTON = MaterialImpl.get(MaterialKeys.STONE_BUTTON);
 
-    Material MANGROVE_CHEST_BOAT = MaterialImpl.get("mangrove_chest_boat");
+    Material POLISHED_BLACKSTONE_BUTTON = MaterialImpl.get(MaterialKeys.POLISHED_BLACKSTONE_BUTTON);
 
-    Material BAMBOO_RAFT = MaterialImpl.get("bamboo_raft");
+    Material OAK_BUTTON = MaterialImpl.get(MaterialKeys.OAK_BUTTON);
 
-    Material BAMBOO_CHEST_RAFT = MaterialImpl.get("bamboo_chest_raft");
+    Material SPRUCE_BUTTON = MaterialImpl.get(MaterialKeys.SPRUCE_BUTTON);
 
-    Material STRUCTURE_BLOCK = MaterialImpl.get("structure_block");
+    Material BIRCH_BUTTON = MaterialImpl.get(MaterialKeys.BIRCH_BUTTON);
 
-    Material JIGSAW = MaterialImpl.get("jigsaw");
+    Material JUNGLE_BUTTON = MaterialImpl.get(MaterialKeys.JUNGLE_BUTTON);
 
-    Material TEST_BLOCK = MaterialImpl.get("test_block");
+    Material ACACIA_BUTTON = MaterialImpl.get(MaterialKeys.ACACIA_BUTTON);
 
-    Material TEST_INSTANCE_BLOCK = MaterialImpl.get("test_instance_block");
+    Material CHERRY_BUTTON = MaterialImpl.get(MaterialKeys.CHERRY_BUTTON);
 
-    Material TURTLE_HELMET = MaterialImpl.get("turtle_helmet");
+    Material DARK_OAK_BUTTON = MaterialImpl.get(MaterialKeys.DARK_OAK_BUTTON);
 
-    Material TURTLE_SCUTE = MaterialImpl.get("turtle_scute");
+    Material PALE_OAK_BUTTON = MaterialImpl.get(MaterialKeys.PALE_OAK_BUTTON);
 
-    Material ARMADILLO_SCUTE = MaterialImpl.get("armadillo_scute");
+    Material MANGROVE_BUTTON = MaterialImpl.get(MaterialKeys.MANGROVE_BUTTON);
 
-    Material WOLF_ARMOR = MaterialImpl.get("wolf_armor");
+    Material POPLAR_BUTTON = MaterialImpl.get(MaterialKeys.POPLAR_BUTTON);
 
-    Material FLINT_AND_STEEL = MaterialImpl.get("flint_and_steel");
+    Material BAMBOO_BUTTON = MaterialImpl.get(MaterialKeys.BAMBOO_BUTTON);
 
-    Material BOWL = MaterialImpl.get("bowl");
+    Material CRIMSON_BUTTON = MaterialImpl.get(MaterialKeys.CRIMSON_BUTTON);
 
-    Material APPLE = MaterialImpl.get("apple");
+    Material WARPED_BUTTON = MaterialImpl.get(MaterialKeys.WARPED_BUTTON);
 
-    Material BOW = MaterialImpl.get("bow");
+    Material STONE_PRESSURE_PLATE = MaterialImpl.get(MaterialKeys.STONE_PRESSURE_PLATE);
 
-    Material ARROW = MaterialImpl.get("arrow");
+    Material POLISHED_BLACKSTONE_PRESSURE_PLATE = MaterialImpl.get(MaterialKeys.POLISHED_BLACKSTONE_PRESSURE_PLATE);
 
-    Material COAL = MaterialImpl.get("coal");
+    Material LIGHT_WEIGHTED_PRESSURE_PLATE = MaterialImpl.get(MaterialKeys.LIGHT_WEIGHTED_PRESSURE_PLATE);
 
-    Material CHARCOAL = MaterialImpl.get("charcoal");
+    Material HEAVY_WEIGHTED_PRESSURE_PLATE = MaterialImpl.get(MaterialKeys.HEAVY_WEIGHTED_PRESSURE_PLATE);
 
-    Material DIAMOND = MaterialImpl.get("diamond");
+    Material OAK_PRESSURE_PLATE = MaterialImpl.get(MaterialKeys.OAK_PRESSURE_PLATE);
 
-    Material EMERALD = MaterialImpl.get("emerald");
+    Material SPRUCE_PRESSURE_PLATE = MaterialImpl.get(MaterialKeys.SPRUCE_PRESSURE_PLATE);
 
-    Material LAPIS_LAZULI = MaterialImpl.get("lapis_lazuli");
+    Material BIRCH_PRESSURE_PLATE = MaterialImpl.get(MaterialKeys.BIRCH_PRESSURE_PLATE);
 
-    Material QUARTZ = MaterialImpl.get("quartz");
+    Material JUNGLE_PRESSURE_PLATE = MaterialImpl.get(MaterialKeys.JUNGLE_PRESSURE_PLATE);
 
-    Material AMETHYST_SHARD = MaterialImpl.get("amethyst_shard");
+    Material ACACIA_PRESSURE_PLATE = MaterialImpl.get(MaterialKeys.ACACIA_PRESSURE_PLATE);
 
-    Material RAW_IRON = MaterialImpl.get("raw_iron");
+    Material CHERRY_PRESSURE_PLATE = MaterialImpl.get(MaterialKeys.CHERRY_PRESSURE_PLATE);
 
-    Material IRON_INGOT = MaterialImpl.get("iron_ingot");
+    Material DARK_OAK_PRESSURE_PLATE = MaterialImpl.get(MaterialKeys.DARK_OAK_PRESSURE_PLATE);
 
-    Material RAW_COPPER = MaterialImpl.get("raw_copper");
+    Material PALE_OAK_PRESSURE_PLATE = MaterialImpl.get(MaterialKeys.PALE_OAK_PRESSURE_PLATE);
 
-    Material COPPER_INGOT = MaterialImpl.get("copper_ingot");
+    Material MANGROVE_PRESSURE_PLATE = MaterialImpl.get(MaterialKeys.MANGROVE_PRESSURE_PLATE);
 
-    Material RAW_GOLD = MaterialImpl.get("raw_gold");
+    Material POPLAR_PRESSURE_PLATE = MaterialImpl.get(MaterialKeys.POPLAR_PRESSURE_PLATE);
 
-    Material GOLD_INGOT = MaterialImpl.get("gold_ingot");
+    Material BAMBOO_PRESSURE_PLATE = MaterialImpl.get(MaterialKeys.BAMBOO_PRESSURE_PLATE);
 
-    Material NETHERITE_INGOT = MaterialImpl.get("netherite_ingot");
+    Material CRIMSON_PRESSURE_PLATE = MaterialImpl.get(MaterialKeys.CRIMSON_PRESSURE_PLATE);
 
-    Material NETHERITE_SCRAP = MaterialImpl.get("netherite_scrap");
+    Material WARPED_PRESSURE_PLATE = MaterialImpl.get(MaterialKeys.WARPED_PRESSURE_PLATE);
 
-    Material WOODEN_SWORD = MaterialImpl.get("wooden_sword");
+    Material IRON_DOOR = MaterialImpl.get(MaterialKeys.IRON_DOOR);
 
-    Material WOODEN_SHOVEL = MaterialImpl.get("wooden_shovel");
+    Material OAK_DOOR = MaterialImpl.get(MaterialKeys.OAK_DOOR);
 
-    Material WOODEN_PICKAXE = MaterialImpl.get("wooden_pickaxe");
+    Material SPRUCE_DOOR = MaterialImpl.get(MaterialKeys.SPRUCE_DOOR);
 
-    Material WOODEN_AXE = MaterialImpl.get("wooden_axe");
+    Material BIRCH_DOOR = MaterialImpl.get(MaterialKeys.BIRCH_DOOR);
 
-    Material WOODEN_HOE = MaterialImpl.get("wooden_hoe");
+    Material JUNGLE_DOOR = MaterialImpl.get(MaterialKeys.JUNGLE_DOOR);
 
-    Material COPPER_SWORD = MaterialImpl.get("copper_sword");
+    Material ACACIA_DOOR = MaterialImpl.get(MaterialKeys.ACACIA_DOOR);
 
-    Material COPPER_SHOVEL = MaterialImpl.get("copper_shovel");
+    Material CHERRY_DOOR = MaterialImpl.get(MaterialKeys.CHERRY_DOOR);
 
-    Material COPPER_PICKAXE = MaterialImpl.get("copper_pickaxe");
+    Material DARK_OAK_DOOR = MaterialImpl.get(MaterialKeys.DARK_OAK_DOOR);
 
-    Material COPPER_AXE = MaterialImpl.get("copper_axe");
+    Material PALE_OAK_DOOR = MaterialImpl.get(MaterialKeys.PALE_OAK_DOOR);
 
-    Material COPPER_HOE = MaterialImpl.get("copper_hoe");
+    Material MANGROVE_DOOR = MaterialImpl.get(MaterialKeys.MANGROVE_DOOR);
 
-    Material STONE_SWORD = MaterialImpl.get("stone_sword");
+    Material POPLAR_DOOR = MaterialImpl.get(MaterialKeys.POPLAR_DOOR);
 
-    Material STONE_SHOVEL = MaterialImpl.get("stone_shovel");
+    Material BAMBOO_DOOR = MaterialImpl.get(MaterialKeys.BAMBOO_DOOR);
 
-    Material STONE_PICKAXE = MaterialImpl.get("stone_pickaxe");
+    Material CRIMSON_DOOR = MaterialImpl.get(MaterialKeys.CRIMSON_DOOR);
 
-    Material STONE_AXE = MaterialImpl.get("stone_axe");
+    Material WARPED_DOOR = MaterialImpl.get(MaterialKeys.WARPED_DOOR);
 
-    Material STONE_HOE = MaterialImpl.get("stone_hoe");
+    Material COPPER_DOOR = MaterialImpl.get(MaterialKeys.COPPER_DOOR);
 
-    Material GOLDEN_SWORD = MaterialImpl.get("golden_sword");
+    Material EXPOSED_COPPER_DOOR = MaterialImpl.get(MaterialKeys.EXPOSED_COPPER_DOOR);
 
-    Material GOLDEN_SHOVEL = MaterialImpl.get("golden_shovel");
+    Material WEATHERED_COPPER_DOOR = MaterialImpl.get(MaterialKeys.WEATHERED_COPPER_DOOR);
 
-    Material GOLDEN_PICKAXE = MaterialImpl.get("golden_pickaxe");
+    Material OXIDIZED_COPPER_DOOR = MaterialImpl.get(MaterialKeys.OXIDIZED_COPPER_DOOR);
 
-    Material GOLDEN_AXE = MaterialImpl.get("golden_axe");
+    Material WAXED_COPPER_DOOR = MaterialImpl.get(MaterialKeys.WAXED_COPPER_DOOR);
 
-    Material GOLDEN_HOE = MaterialImpl.get("golden_hoe");
+    Material WAXED_EXPOSED_COPPER_DOOR = MaterialImpl.get(MaterialKeys.WAXED_EXPOSED_COPPER_DOOR);
 
-    Material IRON_SWORD = MaterialImpl.get("iron_sword");
+    Material WAXED_WEATHERED_COPPER_DOOR = MaterialImpl.get(MaterialKeys.WAXED_WEATHERED_COPPER_DOOR);
 
-    Material IRON_SHOVEL = MaterialImpl.get("iron_shovel");
+    Material WAXED_OXIDIZED_COPPER_DOOR = MaterialImpl.get(MaterialKeys.WAXED_OXIDIZED_COPPER_DOOR);
 
-    Material IRON_PICKAXE = MaterialImpl.get("iron_pickaxe");
+    Material IRON_TRAPDOOR = MaterialImpl.get(MaterialKeys.IRON_TRAPDOOR);
 
-    Material IRON_AXE = MaterialImpl.get("iron_axe");
+    Material OAK_TRAPDOOR = MaterialImpl.get(MaterialKeys.OAK_TRAPDOOR);
 
-    Material IRON_HOE = MaterialImpl.get("iron_hoe");
+    Material SPRUCE_TRAPDOOR = MaterialImpl.get(MaterialKeys.SPRUCE_TRAPDOOR);
 
-    Material DIAMOND_SWORD = MaterialImpl.get("diamond_sword");
+    Material BIRCH_TRAPDOOR = MaterialImpl.get(MaterialKeys.BIRCH_TRAPDOOR);
 
-    Material DIAMOND_SHOVEL = MaterialImpl.get("diamond_shovel");
+    Material JUNGLE_TRAPDOOR = MaterialImpl.get(MaterialKeys.JUNGLE_TRAPDOOR);
 
-    Material DIAMOND_PICKAXE = MaterialImpl.get("diamond_pickaxe");
+    Material ACACIA_TRAPDOOR = MaterialImpl.get(MaterialKeys.ACACIA_TRAPDOOR);
 
-    Material DIAMOND_AXE = MaterialImpl.get("diamond_axe");
+    Material CHERRY_TRAPDOOR = MaterialImpl.get(MaterialKeys.CHERRY_TRAPDOOR);
 
-    Material DIAMOND_HOE = MaterialImpl.get("diamond_hoe");
+    Material DARK_OAK_TRAPDOOR = MaterialImpl.get(MaterialKeys.DARK_OAK_TRAPDOOR);
 
-    Material NETHERITE_SWORD = MaterialImpl.get("netherite_sword");
+    Material PALE_OAK_TRAPDOOR = MaterialImpl.get(MaterialKeys.PALE_OAK_TRAPDOOR);
 
-    Material NETHERITE_SHOVEL = MaterialImpl.get("netherite_shovel");
+    Material MANGROVE_TRAPDOOR = MaterialImpl.get(MaterialKeys.MANGROVE_TRAPDOOR);
 
-    Material NETHERITE_PICKAXE = MaterialImpl.get("netherite_pickaxe");
+    Material POPLAR_TRAPDOOR = MaterialImpl.get(MaterialKeys.POPLAR_TRAPDOOR);
 
-    Material NETHERITE_AXE = MaterialImpl.get("netherite_axe");
+    Material BAMBOO_TRAPDOOR = MaterialImpl.get(MaterialKeys.BAMBOO_TRAPDOOR);
 
-    Material NETHERITE_HOE = MaterialImpl.get("netherite_hoe");
+    Material CRIMSON_TRAPDOOR = MaterialImpl.get(MaterialKeys.CRIMSON_TRAPDOOR);
 
-    Material STICK = MaterialImpl.get("stick");
+    Material WARPED_TRAPDOOR = MaterialImpl.get(MaterialKeys.WARPED_TRAPDOOR);
 
-    Material MUSHROOM_STEW = MaterialImpl.get("mushroom_stew");
+    Material COPPER_TRAPDOOR = MaterialImpl.get(MaterialKeys.COPPER_TRAPDOOR);
 
-    Material STRING = MaterialImpl.get("string");
+    Material EXPOSED_COPPER_TRAPDOOR = MaterialImpl.get(MaterialKeys.EXPOSED_COPPER_TRAPDOOR);
 
-    Material FEATHER = MaterialImpl.get("feather");
+    Material WEATHERED_COPPER_TRAPDOOR = MaterialImpl.get(MaterialKeys.WEATHERED_COPPER_TRAPDOOR);
 
-    Material GUNPOWDER = MaterialImpl.get("gunpowder");
+    Material OXIDIZED_COPPER_TRAPDOOR = MaterialImpl.get(MaterialKeys.OXIDIZED_COPPER_TRAPDOOR);
 
-    Material WHEAT_SEEDS = MaterialImpl.get("wheat_seeds");
+    Material WAXED_COPPER_TRAPDOOR = MaterialImpl.get(MaterialKeys.WAXED_COPPER_TRAPDOOR);
 
-    Material WHEAT = MaterialImpl.get("wheat");
+    Material WAXED_EXPOSED_COPPER_TRAPDOOR = MaterialImpl.get(MaterialKeys.WAXED_EXPOSED_COPPER_TRAPDOOR);
 
-    Material BREAD = MaterialImpl.get("bread");
+    Material WAXED_WEATHERED_COPPER_TRAPDOOR = MaterialImpl.get(MaterialKeys.WAXED_WEATHERED_COPPER_TRAPDOOR);
 
-    Material LEATHER_HELMET = MaterialImpl.get("leather_helmet");
+    Material WAXED_OXIDIZED_COPPER_TRAPDOOR = MaterialImpl.get(MaterialKeys.WAXED_OXIDIZED_COPPER_TRAPDOOR);
 
-    Material LEATHER_CHESTPLATE = MaterialImpl.get("leather_chestplate");
+    Material OAK_FENCE_GATE = MaterialImpl.get(MaterialKeys.OAK_FENCE_GATE);
 
-    Material LEATHER_LEGGINGS = MaterialImpl.get("leather_leggings");
+    Material SPRUCE_FENCE_GATE = MaterialImpl.get(MaterialKeys.SPRUCE_FENCE_GATE);
 
-    Material LEATHER_BOOTS = MaterialImpl.get("leather_boots");
+    Material BIRCH_FENCE_GATE = MaterialImpl.get(MaterialKeys.BIRCH_FENCE_GATE);
 
-    Material COPPER_HELMET = MaterialImpl.get("copper_helmet");
+    Material JUNGLE_FENCE_GATE = MaterialImpl.get(MaterialKeys.JUNGLE_FENCE_GATE);
 
-    Material COPPER_CHESTPLATE = MaterialImpl.get("copper_chestplate");
+    Material ACACIA_FENCE_GATE = MaterialImpl.get(MaterialKeys.ACACIA_FENCE_GATE);
 
-    Material COPPER_LEGGINGS = MaterialImpl.get("copper_leggings");
+    Material CHERRY_FENCE_GATE = MaterialImpl.get(MaterialKeys.CHERRY_FENCE_GATE);
 
-    Material COPPER_BOOTS = MaterialImpl.get("copper_boots");
+    Material DARK_OAK_FENCE_GATE = MaterialImpl.get(MaterialKeys.DARK_OAK_FENCE_GATE);
 
-    Material CHAINMAIL_HELMET = MaterialImpl.get("chainmail_helmet");
+    Material PALE_OAK_FENCE_GATE = MaterialImpl.get(MaterialKeys.PALE_OAK_FENCE_GATE);
 
-    Material CHAINMAIL_CHESTPLATE = MaterialImpl.get("chainmail_chestplate");
+    Material MANGROVE_FENCE_GATE = MaterialImpl.get(MaterialKeys.MANGROVE_FENCE_GATE);
 
-    Material CHAINMAIL_LEGGINGS = MaterialImpl.get("chainmail_leggings");
+    Material POPLAR_FENCE_GATE = MaterialImpl.get(MaterialKeys.POPLAR_FENCE_GATE);
 
-    Material CHAINMAIL_BOOTS = MaterialImpl.get("chainmail_boots");
+    Material BAMBOO_FENCE_GATE = MaterialImpl.get(MaterialKeys.BAMBOO_FENCE_GATE);
 
-    Material IRON_HELMET = MaterialImpl.get("iron_helmet");
+    Material CRIMSON_FENCE_GATE = MaterialImpl.get(MaterialKeys.CRIMSON_FENCE_GATE);
 
-    Material IRON_CHESTPLATE = MaterialImpl.get("iron_chestplate");
+    Material WARPED_FENCE_GATE = MaterialImpl.get(MaterialKeys.WARPED_FENCE_GATE);
 
-    Material IRON_LEGGINGS = MaterialImpl.get("iron_leggings");
+    Material POWERED_RAIL = MaterialImpl.get(MaterialKeys.POWERED_RAIL);
 
-    Material IRON_BOOTS = MaterialImpl.get("iron_boots");
+    Material DETECTOR_RAIL = MaterialImpl.get(MaterialKeys.DETECTOR_RAIL);
 
-    Material DIAMOND_HELMET = MaterialImpl.get("diamond_helmet");
+    Material RAIL = MaterialImpl.get(MaterialKeys.RAIL);
 
-    Material DIAMOND_CHESTPLATE = MaterialImpl.get("diamond_chestplate");
+    Material ACTIVATOR_RAIL = MaterialImpl.get(MaterialKeys.ACTIVATOR_RAIL);
 
-    Material DIAMOND_LEGGINGS = MaterialImpl.get("diamond_leggings");
+    Material SADDLE = MaterialImpl.get(MaterialKeys.SADDLE);
 
-    Material DIAMOND_BOOTS = MaterialImpl.get("diamond_boots");
+    Material WHITE_HARNESS = MaterialImpl.get(MaterialKeys.WHITE_HARNESS);
 
-    Material GOLDEN_HELMET = MaterialImpl.get("golden_helmet");
+    Material ORANGE_HARNESS = MaterialImpl.get(MaterialKeys.ORANGE_HARNESS);
 
-    Material GOLDEN_CHESTPLATE = MaterialImpl.get("golden_chestplate");
+    Material MAGENTA_HARNESS = MaterialImpl.get(MaterialKeys.MAGENTA_HARNESS);
 
-    Material GOLDEN_LEGGINGS = MaterialImpl.get("golden_leggings");
+    Material LIGHT_BLUE_HARNESS = MaterialImpl.get(MaterialKeys.LIGHT_BLUE_HARNESS);
 
-    Material GOLDEN_BOOTS = MaterialImpl.get("golden_boots");
+    Material YELLOW_HARNESS = MaterialImpl.get(MaterialKeys.YELLOW_HARNESS);
 
-    Material NETHERITE_HELMET = MaterialImpl.get("netherite_helmet");
+    Material LIME_HARNESS = MaterialImpl.get(MaterialKeys.LIME_HARNESS);
 
-    Material NETHERITE_CHESTPLATE = MaterialImpl.get("netherite_chestplate");
+    Material PINK_HARNESS = MaterialImpl.get(MaterialKeys.PINK_HARNESS);
 
-    Material NETHERITE_LEGGINGS = MaterialImpl.get("netherite_leggings");
+    Material GRAY_HARNESS = MaterialImpl.get(MaterialKeys.GRAY_HARNESS);
 
-    Material NETHERITE_BOOTS = MaterialImpl.get("netherite_boots");
+    Material LIGHT_GRAY_HARNESS = MaterialImpl.get(MaterialKeys.LIGHT_GRAY_HARNESS);
 
-    Material FLINT = MaterialImpl.get("flint");
+    Material CYAN_HARNESS = MaterialImpl.get(MaterialKeys.CYAN_HARNESS);
 
-    Material PORKCHOP = MaterialImpl.get("porkchop");
+    Material PURPLE_HARNESS = MaterialImpl.get(MaterialKeys.PURPLE_HARNESS);
 
-    Material COOKED_PORKCHOP = MaterialImpl.get("cooked_porkchop");
+    Material BLUE_HARNESS = MaterialImpl.get(MaterialKeys.BLUE_HARNESS);
 
-    Material PAINTING = MaterialImpl.get("painting");
+    Material BROWN_HARNESS = MaterialImpl.get(MaterialKeys.BROWN_HARNESS);
 
-    Material GOLDEN_APPLE = MaterialImpl.get("golden_apple");
+    Material GREEN_HARNESS = MaterialImpl.get(MaterialKeys.GREEN_HARNESS);
 
-    Material ENCHANTED_GOLDEN_APPLE = MaterialImpl.get("enchanted_golden_apple");
+    Material RED_HARNESS = MaterialImpl.get(MaterialKeys.RED_HARNESS);
 
-    Material OAK_SIGN = MaterialImpl.get("oak_sign");
+    Material BLACK_HARNESS = MaterialImpl.get(MaterialKeys.BLACK_HARNESS);
 
-    Material SPRUCE_SIGN = MaterialImpl.get("spruce_sign");
+    Material MINECART = MaterialImpl.get(MaterialKeys.MINECART);
 
-    Material BIRCH_SIGN = MaterialImpl.get("birch_sign");
+    Material CHEST_MINECART = MaterialImpl.get(MaterialKeys.CHEST_MINECART);
 
-    Material JUNGLE_SIGN = MaterialImpl.get("jungle_sign");
+    Material FURNACE_MINECART = MaterialImpl.get(MaterialKeys.FURNACE_MINECART);
 
-    Material ACACIA_SIGN = MaterialImpl.get("acacia_sign");
+    Material TNT_MINECART = MaterialImpl.get(MaterialKeys.TNT_MINECART);
 
-    Material CHERRY_SIGN = MaterialImpl.get("cherry_sign");
+    Material HOPPER_MINECART = MaterialImpl.get(MaterialKeys.HOPPER_MINECART);
 
-    Material DARK_OAK_SIGN = MaterialImpl.get("dark_oak_sign");
+    Material CARROT_ON_A_STICK = MaterialImpl.get(MaterialKeys.CARROT_ON_A_STICK);
 
-    Material PALE_OAK_SIGN = MaterialImpl.get("pale_oak_sign");
+    Material WARPED_FUNGUS_ON_A_STICK = MaterialImpl.get(MaterialKeys.WARPED_FUNGUS_ON_A_STICK);
 
-    Material MANGROVE_SIGN = MaterialImpl.get("mangrove_sign");
+    Material PHANTOM_MEMBRANE = MaterialImpl.get(MaterialKeys.PHANTOM_MEMBRANE);
 
-    Material BAMBOO_SIGN = MaterialImpl.get("bamboo_sign");
+    Material ELYTRA = MaterialImpl.get(MaterialKeys.ELYTRA);
 
-    Material CRIMSON_SIGN = MaterialImpl.get("crimson_sign");
+    Material OAK_BOAT = MaterialImpl.get(MaterialKeys.OAK_BOAT);
 
-    Material WARPED_SIGN = MaterialImpl.get("warped_sign");
+    Material OAK_CHEST_BOAT = MaterialImpl.get(MaterialKeys.OAK_CHEST_BOAT);
 
-    Material OAK_HANGING_SIGN = MaterialImpl.get("oak_hanging_sign");
+    Material SPRUCE_BOAT = MaterialImpl.get(MaterialKeys.SPRUCE_BOAT);
 
-    Material SPRUCE_HANGING_SIGN = MaterialImpl.get("spruce_hanging_sign");
+    Material SPRUCE_CHEST_BOAT = MaterialImpl.get(MaterialKeys.SPRUCE_CHEST_BOAT);
 
-    Material BIRCH_HANGING_SIGN = MaterialImpl.get("birch_hanging_sign");
+    Material BIRCH_BOAT = MaterialImpl.get(MaterialKeys.BIRCH_BOAT);
 
-    Material JUNGLE_HANGING_SIGN = MaterialImpl.get("jungle_hanging_sign");
+    Material BIRCH_CHEST_BOAT = MaterialImpl.get(MaterialKeys.BIRCH_CHEST_BOAT);
 
-    Material ACACIA_HANGING_SIGN = MaterialImpl.get("acacia_hanging_sign");
+    Material JUNGLE_BOAT = MaterialImpl.get(MaterialKeys.JUNGLE_BOAT);
 
-    Material CHERRY_HANGING_SIGN = MaterialImpl.get("cherry_hanging_sign");
+    Material JUNGLE_CHEST_BOAT = MaterialImpl.get(MaterialKeys.JUNGLE_CHEST_BOAT);
 
-    Material DARK_OAK_HANGING_SIGN = MaterialImpl.get("dark_oak_hanging_sign");
+    Material ACACIA_BOAT = MaterialImpl.get(MaterialKeys.ACACIA_BOAT);
 
-    Material PALE_OAK_HANGING_SIGN = MaterialImpl.get("pale_oak_hanging_sign");
+    Material ACACIA_CHEST_BOAT = MaterialImpl.get(MaterialKeys.ACACIA_CHEST_BOAT);
 
-    Material MANGROVE_HANGING_SIGN = MaterialImpl.get("mangrove_hanging_sign");
+    Material CHERRY_BOAT = MaterialImpl.get(MaterialKeys.CHERRY_BOAT);
 
-    Material BAMBOO_HANGING_SIGN = MaterialImpl.get("bamboo_hanging_sign");
+    Material CHERRY_CHEST_BOAT = MaterialImpl.get(MaterialKeys.CHERRY_CHEST_BOAT);
 
-    Material CRIMSON_HANGING_SIGN = MaterialImpl.get("crimson_hanging_sign");
+    Material DARK_OAK_BOAT = MaterialImpl.get(MaterialKeys.DARK_OAK_BOAT);
 
-    Material WARPED_HANGING_SIGN = MaterialImpl.get("warped_hanging_sign");
+    Material DARK_OAK_CHEST_BOAT = MaterialImpl.get(MaterialKeys.DARK_OAK_CHEST_BOAT);
 
-    Material BUCKET = MaterialImpl.get("bucket");
+    Material PALE_OAK_BOAT = MaterialImpl.get(MaterialKeys.PALE_OAK_BOAT);
 
-    Material WATER_BUCKET = MaterialImpl.get("water_bucket");
+    Material PALE_OAK_CHEST_BOAT = MaterialImpl.get(MaterialKeys.PALE_OAK_CHEST_BOAT);
 
-    Material LAVA_BUCKET = MaterialImpl.get("lava_bucket");
+    Material MANGROVE_BOAT = MaterialImpl.get(MaterialKeys.MANGROVE_BOAT);
 
-    Material POWDER_SNOW_BUCKET = MaterialImpl.get("powder_snow_bucket");
+    Material MANGROVE_CHEST_BOAT = MaterialImpl.get(MaterialKeys.MANGROVE_CHEST_BOAT);
 
-    Material SNOWBALL = MaterialImpl.get("snowball");
+    Material POPLAR_BOAT = MaterialImpl.get(MaterialKeys.POPLAR_BOAT);
 
-    Material LEATHER = MaterialImpl.get("leather");
+    Material POPLAR_CHEST_BOAT = MaterialImpl.get(MaterialKeys.POPLAR_CHEST_BOAT);
 
-    Material MILK_BUCKET = MaterialImpl.get("milk_bucket");
+    Material BAMBOO_RAFT = MaterialImpl.get(MaterialKeys.BAMBOO_RAFT);
 
-    Material PUFFERFISH_BUCKET = MaterialImpl.get("pufferfish_bucket");
+    Material BAMBOO_CHEST_RAFT = MaterialImpl.get(MaterialKeys.BAMBOO_CHEST_RAFT);
 
-    Material SALMON_BUCKET = MaterialImpl.get("salmon_bucket");
+    Material STRUCTURE_BLOCK = MaterialImpl.get(MaterialKeys.STRUCTURE_BLOCK);
 
-    Material COD_BUCKET = MaterialImpl.get("cod_bucket");
+    Material JIGSAW = MaterialImpl.get(MaterialKeys.JIGSAW);
 
-    Material TROPICAL_FISH_BUCKET = MaterialImpl.get("tropical_fish_bucket");
+    Material TEST_BLOCK = MaterialImpl.get(MaterialKeys.TEST_BLOCK);
 
-    Material AXOLOTL_BUCKET = MaterialImpl.get("axolotl_bucket");
+    Material TEST_INSTANCE_BLOCK = MaterialImpl.get(MaterialKeys.TEST_INSTANCE_BLOCK);
 
-    Material TADPOLE_BUCKET = MaterialImpl.get("tadpole_bucket");
+    Material TURTLE_HELMET = MaterialImpl.get(MaterialKeys.TURTLE_HELMET);
 
-    Material BRICK = MaterialImpl.get("brick");
+    Material TURTLE_SCUTE = MaterialImpl.get(MaterialKeys.TURTLE_SCUTE);
 
-    Material CLAY_BALL = MaterialImpl.get("clay_ball");
+    Material ARMADILLO_SCUTE = MaterialImpl.get(MaterialKeys.ARMADILLO_SCUTE);
 
-    Material DRIED_KELP_BLOCK = MaterialImpl.get("dried_kelp_block");
+    Material WOLF_ARMOR = MaterialImpl.get(MaterialKeys.WOLF_ARMOR);
 
-    Material PAPER = MaterialImpl.get("paper");
+    Material FLINT_AND_STEEL = MaterialImpl.get(MaterialKeys.FLINT_AND_STEEL);
 
-    Material BOOK = MaterialImpl.get("book");
+    Material BOWL = MaterialImpl.get(MaterialKeys.BOWL);
 
-    Material SLIME_BALL = MaterialImpl.get("slime_ball");
+    Material APPLE = MaterialImpl.get(MaterialKeys.APPLE);
 
-    Material EGG = MaterialImpl.get("egg");
+    Material BOW = MaterialImpl.get(MaterialKeys.BOW);
 
-    Material BLUE_EGG = MaterialImpl.get("blue_egg");
+    Material ARROW = MaterialImpl.get(MaterialKeys.ARROW);
 
-    Material BROWN_EGG = MaterialImpl.get("brown_egg");
+    Material COAL = MaterialImpl.get(MaterialKeys.COAL);
 
-    Material COMPASS = MaterialImpl.get("compass");
+    Material CHARCOAL = MaterialImpl.get(MaterialKeys.CHARCOAL);
 
-    Material RECOVERY_COMPASS = MaterialImpl.get("recovery_compass");
+    Material DIAMOND = MaterialImpl.get(MaterialKeys.DIAMOND);
 
-    Material BUNDLE = MaterialImpl.get("bundle");
+    Material EMERALD = MaterialImpl.get(MaterialKeys.EMERALD);
 
-    Material WHITE_BUNDLE = MaterialImpl.get("white_bundle");
+    Material LAPIS_LAZULI = MaterialImpl.get(MaterialKeys.LAPIS_LAZULI);
 
-    Material ORANGE_BUNDLE = MaterialImpl.get("orange_bundle");
+    Material QUARTZ = MaterialImpl.get(MaterialKeys.QUARTZ);
 
-    Material MAGENTA_BUNDLE = MaterialImpl.get("magenta_bundle");
+    Material AMETHYST_SHARD = MaterialImpl.get(MaterialKeys.AMETHYST_SHARD);
 
-    Material LIGHT_BLUE_BUNDLE = MaterialImpl.get("light_blue_bundle");
+    Material RAW_IRON = MaterialImpl.get(MaterialKeys.RAW_IRON);
 
-    Material YELLOW_BUNDLE = MaterialImpl.get("yellow_bundle");
+    Material IRON_INGOT = MaterialImpl.get(MaterialKeys.IRON_INGOT);
 
-    Material LIME_BUNDLE = MaterialImpl.get("lime_bundle");
+    Material RAW_COPPER = MaterialImpl.get(MaterialKeys.RAW_COPPER);
 
-    Material PINK_BUNDLE = MaterialImpl.get("pink_bundle");
+    Material COPPER_INGOT = MaterialImpl.get(MaterialKeys.COPPER_INGOT);
 
-    Material GRAY_BUNDLE = MaterialImpl.get("gray_bundle");
+    Material RAW_GOLD = MaterialImpl.get(MaterialKeys.RAW_GOLD);
 
-    Material LIGHT_GRAY_BUNDLE = MaterialImpl.get("light_gray_bundle");
+    Material GOLD_INGOT = MaterialImpl.get(MaterialKeys.GOLD_INGOT);
 
-    Material CYAN_BUNDLE = MaterialImpl.get("cyan_bundle");
+    Material NETHERITE_INGOT = MaterialImpl.get(MaterialKeys.NETHERITE_INGOT);
 
-    Material PURPLE_BUNDLE = MaterialImpl.get("purple_bundle");
+    Material NETHERITE_SCRAP = MaterialImpl.get(MaterialKeys.NETHERITE_SCRAP);
 
-    Material BLUE_BUNDLE = MaterialImpl.get("blue_bundle");
+    Material WOODEN_SWORD = MaterialImpl.get(MaterialKeys.WOODEN_SWORD);
 
-    Material BROWN_BUNDLE = MaterialImpl.get("brown_bundle");
+    Material WOODEN_SHOVEL = MaterialImpl.get(MaterialKeys.WOODEN_SHOVEL);
 
-    Material GREEN_BUNDLE = MaterialImpl.get("green_bundle");
+    Material WOODEN_PICKAXE = MaterialImpl.get(MaterialKeys.WOODEN_PICKAXE);
 
-    Material RED_BUNDLE = MaterialImpl.get("red_bundle");
+    Material WOODEN_AXE = MaterialImpl.get(MaterialKeys.WOODEN_AXE);
 
-    Material BLACK_BUNDLE = MaterialImpl.get("black_bundle");
+    Material WOODEN_HOE = MaterialImpl.get(MaterialKeys.WOODEN_HOE);
 
-    Material FISHING_ROD = MaterialImpl.get("fishing_rod");
+    Material COPPER_SWORD = MaterialImpl.get(MaterialKeys.COPPER_SWORD);
 
-    Material CLOCK = MaterialImpl.get("clock");
+    Material COPPER_SHOVEL = MaterialImpl.get(MaterialKeys.COPPER_SHOVEL);
 
-    Material SPYGLASS = MaterialImpl.get("spyglass");
+    Material COPPER_PICKAXE = MaterialImpl.get(MaterialKeys.COPPER_PICKAXE);
 
-    Material GLOWSTONE_DUST = MaterialImpl.get("glowstone_dust");
+    Material COPPER_AXE = MaterialImpl.get(MaterialKeys.COPPER_AXE);
 
-    Material COD = MaterialImpl.get("cod");
+    Material COPPER_HOE = MaterialImpl.get(MaterialKeys.COPPER_HOE);
 
-    Material SALMON = MaterialImpl.get("salmon");
+    Material STONE_SWORD = MaterialImpl.get(MaterialKeys.STONE_SWORD);
 
-    Material TROPICAL_FISH = MaterialImpl.get("tropical_fish");
+    Material STONE_SHOVEL = MaterialImpl.get(MaterialKeys.STONE_SHOVEL);
 
-    Material PUFFERFISH = MaterialImpl.get("pufferfish");
+    Material STONE_PICKAXE = MaterialImpl.get(MaterialKeys.STONE_PICKAXE);
 
-    Material COOKED_COD = MaterialImpl.get("cooked_cod");
+    Material STONE_AXE = MaterialImpl.get(MaterialKeys.STONE_AXE);
 
-    Material COOKED_SALMON = MaterialImpl.get("cooked_salmon");
+    Material STONE_HOE = MaterialImpl.get(MaterialKeys.STONE_HOE);
 
-    Material INK_SAC = MaterialImpl.get("ink_sac");
+    Material GOLDEN_SWORD = MaterialImpl.get(MaterialKeys.GOLDEN_SWORD);
 
-    Material GLOW_INK_SAC = MaterialImpl.get("glow_ink_sac");
+    Material GOLDEN_SHOVEL = MaterialImpl.get(MaterialKeys.GOLDEN_SHOVEL);
 
-    Material COCOA_BEANS = MaterialImpl.get("cocoa_beans");
+    Material GOLDEN_PICKAXE = MaterialImpl.get(MaterialKeys.GOLDEN_PICKAXE);
 
-    Material WHITE_DYE = MaterialImpl.get("white_dye");
+    Material GOLDEN_AXE = MaterialImpl.get(MaterialKeys.GOLDEN_AXE);
 
-    Material ORANGE_DYE = MaterialImpl.get("orange_dye");
+    Material GOLDEN_HOE = MaterialImpl.get(MaterialKeys.GOLDEN_HOE);
 
-    Material MAGENTA_DYE = MaterialImpl.get("magenta_dye");
+    Material IRON_SWORD = MaterialImpl.get(MaterialKeys.IRON_SWORD);
 
-    Material LIGHT_BLUE_DYE = MaterialImpl.get("light_blue_dye");
+    Material IRON_SHOVEL = MaterialImpl.get(MaterialKeys.IRON_SHOVEL);
 
-    Material YELLOW_DYE = MaterialImpl.get("yellow_dye");
+    Material IRON_PICKAXE = MaterialImpl.get(MaterialKeys.IRON_PICKAXE);
 
-    Material LIME_DYE = MaterialImpl.get("lime_dye");
+    Material IRON_AXE = MaterialImpl.get(MaterialKeys.IRON_AXE);
 
-    Material PINK_DYE = MaterialImpl.get("pink_dye");
+    Material IRON_HOE = MaterialImpl.get(MaterialKeys.IRON_HOE);
 
-    Material GRAY_DYE = MaterialImpl.get("gray_dye");
+    Material DIAMOND_SWORD = MaterialImpl.get(MaterialKeys.DIAMOND_SWORD);
 
-    Material LIGHT_GRAY_DYE = MaterialImpl.get("light_gray_dye");
+    Material DIAMOND_SHOVEL = MaterialImpl.get(MaterialKeys.DIAMOND_SHOVEL);
 
-    Material CYAN_DYE = MaterialImpl.get("cyan_dye");
+    Material DIAMOND_PICKAXE = MaterialImpl.get(MaterialKeys.DIAMOND_PICKAXE);
 
-    Material PURPLE_DYE = MaterialImpl.get("purple_dye");
+    Material DIAMOND_AXE = MaterialImpl.get(MaterialKeys.DIAMOND_AXE);
 
-    Material BLUE_DYE = MaterialImpl.get("blue_dye");
+    Material DIAMOND_HOE = MaterialImpl.get(MaterialKeys.DIAMOND_HOE);
 
-    Material BROWN_DYE = MaterialImpl.get("brown_dye");
+    Material NETHERITE_SWORD = MaterialImpl.get(MaterialKeys.NETHERITE_SWORD);
 
-    Material GREEN_DYE = MaterialImpl.get("green_dye");
+    Material NETHERITE_SHOVEL = MaterialImpl.get(MaterialKeys.NETHERITE_SHOVEL);
 
-    Material RED_DYE = MaterialImpl.get("red_dye");
+    Material NETHERITE_PICKAXE = MaterialImpl.get(MaterialKeys.NETHERITE_PICKAXE);
 
-    Material BLACK_DYE = MaterialImpl.get("black_dye");
+    Material NETHERITE_AXE = MaterialImpl.get(MaterialKeys.NETHERITE_AXE);
 
-    Material BONE_MEAL = MaterialImpl.get("bone_meal");
+    Material NETHERITE_HOE = MaterialImpl.get(MaterialKeys.NETHERITE_HOE);
 
-    Material BONE = MaterialImpl.get("bone");
+    Material STICK = MaterialImpl.get(MaterialKeys.STICK);
 
-    Material SUGAR = MaterialImpl.get("sugar");
+    Material MUSHROOM_STEW = MaterialImpl.get(MaterialKeys.MUSHROOM_STEW);
 
-    Material CAKE = MaterialImpl.get("cake");
+    Material STRING = MaterialImpl.get(MaterialKeys.STRING);
 
-    Material WHITE_BED = MaterialImpl.get("white_bed");
+    Material FEATHER = MaterialImpl.get(MaterialKeys.FEATHER);
 
-    Material ORANGE_BED = MaterialImpl.get("orange_bed");
+    Material GUNPOWDER = MaterialImpl.get(MaterialKeys.GUNPOWDER);
 
-    Material MAGENTA_BED = MaterialImpl.get("magenta_bed");
+    Material WHEAT_SEEDS = MaterialImpl.get(MaterialKeys.WHEAT_SEEDS);
 
-    Material LIGHT_BLUE_BED = MaterialImpl.get("light_blue_bed");
+    Material WHEAT = MaterialImpl.get(MaterialKeys.WHEAT);
 
-    Material YELLOW_BED = MaterialImpl.get("yellow_bed");
+    Material BREAD = MaterialImpl.get(MaterialKeys.BREAD);
 
-    Material LIME_BED = MaterialImpl.get("lime_bed");
+    Material LEATHER_HELMET = MaterialImpl.get(MaterialKeys.LEATHER_HELMET);
 
-    Material PINK_BED = MaterialImpl.get("pink_bed");
+    Material LEATHER_CHESTPLATE = MaterialImpl.get(MaterialKeys.LEATHER_CHESTPLATE);
 
-    Material GRAY_BED = MaterialImpl.get("gray_bed");
+    Material LEATHER_LEGGINGS = MaterialImpl.get(MaterialKeys.LEATHER_LEGGINGS);
 
-    Material LIGHT_GRAY_BED = MaterialImpl.get("light_gray_bed");
+    Material LEATHER_BOOTS = MaterialImpl.get(MaterialKeys.LEATHER_BOOTS);
 
-    Material CYAN_BED = MaterialImpl.get("cyan_bed");
+    Material COPPER_HELMET = MaterialImpl.get(MaterialKeys.COPPER_HELMET);
 
-    Material PURPLE_BED = MaterialImpl.get("purple_bed");
+    Material COPPER_CHESTPLATE = MaterialImpl.get(MaterialKeys.COPPER_CHESTPLATE);
 
-    Material BLUE_BED = MaterialImpl.get("blue_bed");
+    Material COPPER_LEGGINGS = MaterialImpl.get(MaterialKeys.COPPER_LEGGINGS);
 
-    Material BROWN_BED = MaterialImpl.get("brown_bed");
+    Material COPPER_BOOTS = MaterialImpl.get(MaterialKeys.COPPER_BOOTS);
 
-    Material GREEN_BED = MaterialImpl.get("green_bed");
+    Material CHAINMAIL_HELMET = MaterialImpl.get(MaterialKeys.CHAINMAIL_HELMET);
 
-    Material RED_BED = MaterialImpl.get("red_bed");
+    Material CHAINMAIL_CHESTPLATE = MaterialImpl.get(MaterialKeys.CHAINMAIL_CHESTPLATE);
 
-    Material BLACK_BED = MaterialImpl.get("black_bed");
+    Material CHAINMAIL_LEGGINGS = MaterialImpl.get(MaterialKeys.CHAINMAIL_LEGGINGS);
 
-    Material COOKIE = MaterialImpl.get("cookie");
+    Material CHAINMAIL_BOOTS = MaterialImpl.get(MaterialKeys.CHAINMAIL_BOOTS);
 
-    Material CRAFTER = MaterialImpl.get("crafter");
+    Material IRON_HELMET = MaterialImpl.get(MaterialKeys.IRON_HELMET);
 
-    Material FILLED_MAP = MaterialImpl.get("filled_map");
+    Material IRON_CHESTPLATE = MaterialImpl.get(MaterialKeys.IRON_CHESTPLATE);
 
-    Material SHEARS = MaterialImpl.get("shears");
+    Material IRON_LEGGINGS = MaterialImpl.get(MaterialKeys.IRON_LEGGINGS);
 
-    Material MELON_SLICE = MaterialImpl.get("melon_slice");
+    Material IRON_BOOTS = MaterialImpl.get(MaterialKeys.IRON_BOOTS);
 
-    Material DRIED_KELP = MaterialImpl.get("dried_kelp");
+    Material DIAMOND_HELMET = MaterialImpl.get(MaterialKeys.DIAMOND_HELMET);
 
-    Material PUMPKIN_SEEDS = MaterialImpl.get("pumpkin_seeds");
+    Material DIAMOND_CHESTPLATE = MaterialImpl.get(MaterialKeys.DIAMOND_CHESTPLATE);
 
-    Material MELON_SEEDS = MaterialImpl.get("melon_seeds");
+    Material DIAMOND_LEGGINGS = MaterialImpl.get(MaterialKeys.DIAMOND_LEGGINGS);
 
-    Material BEEF = MaterialImpl.get("beef");
+    Material DIAMOND_BOOTS = MaterialImpl.get(MaterialKeys.DIAMOND_BOOTS);
 
-    Material COOKED_BEEF = MaterialImpl.get("cooked_beef");
+    Material GOLDEN_HELMET = MaterialImpl.get(MaterialKeys.GOLDEN_HELMET);
 
-    Material CHICKEN = MaterialImpl.get("chicken");
+    Material GOLDEN_CHESTPLATE = MaterialImpl.get(MaterialKeys.GOLDEN_CHESTPLATE);
 
-    Material COOKED_CHICKEN = MaterialImpl.get("cooked_chicken");
+    Material GOLDEN_LEGGINGS = MaterialImpl.get(MaterialKeys.GOLDEN_LEGGINGS);
 
-    Material ROTTEN_FLESH = MaterialImpl.get("rotten_flesh");
+    Material GOLDEN_BOOTS = MaterialImpl.get(MaterialKeys.GOLDEN_BOOTS);
 
-    Material ENDER_PEARL = MaterialImpl.get("ender_pearl");
+    Material NETHERITE_HELMET = MaterialImpl.get(MaterialKeys.NETHERITE_HELMET);
 
-    Material BLAZE_ROD = MaterialImpl.get("blaze_rod");
+    Material NETHERITE_CHESTPLATE = MaterialImpl.get(MaterialKeys.NETHERITE_CHESTPLATE);
 
-    Material GHAST_TEAR = MaterialImpl.get("ghast_tear");
+    Material NETHERITE_LEGGINGS = MaterialImpl.get(MaterialKeys.NETHERITE_LEGGINGS);
 
-    Material GOLD_NUGGET = MaterialImpl.get("gold_nugget");
+    Material NETHERITE_BOOTS = MaterialImpl.get(MaterialKeys.NETHERITE_BOOTS);
 
-    Material NETHER_WART = MaterialImpl.get("nether_wart");
+    Material FLINT = MaterialImpl.get(MaterialKeys.FLINT);
 
-    Material GLASS_BOTTLE = MaterialImpl.get("glass_bottle");
+    Material PORKCHOP = MaterialImpl.get(MaterialKeys.PORKCHOP);
 
-    Material POTION = MaterialImpl.get("potion");
+    Material COOKED_PORKCHOP = MaterialImpl.get(MaterialKeys.COOKED_PORKCHOP);
 
-    Material SPIDER_EYE = MaterialImpl.get("spider_eye");
+    Material PAINTING = MaterialImpl.get(MaterialKeys.PAINTING);
 
-    Material FERMENTED_SPIDER_EYE = MaterialImpl.get("fermented_spider_eye");
+    Material GOLDEN_APPLE = MaterialImpl.get(MaterialKeys.GOLDEN_APPLE);
 
-    Material BLAZE_POWDER = MaterialImpl.get("blaze_powder");
+    Material ENCHANTED_GOLDEN_APPLE = MaterialImpl.get(MaterialKeys.ENCHANTED_GOLDEN_APPLE);
 
-    Material MAGMA_CREAM = MaterialImpl.get("magma_cream");
+    Material OAK_SIGN = MaterialImpl.get(MaterialKeys.OAK_SIGN);
 
-    Material BREWING_STAND = MaterialImpl.get("brewing_stand");
+    Material SPRUCE_SIGN = MaterialImpl.get(MaterialKeys.SPRUCE_SIGN);
 
-    Material CAULDRON = MaterialImpl.get("cauldron");
+    Material BIRCH_SIGN = MaterialImpl.get(MaterialKeys.BIRCH_SIGN);
 
-    Material ENDER_EYE = MaterialImpl.get("ender_eye");
+    Material JUNGLE_SIGN = MaterialImpl.get(MaterialKeys.JUNGLE_SIGN);
 
-    Material GLISTERING_MELON_SLICE = MaterialImpl.get("glistering_melon_slice");
+    Material ACACIA_SIGN = MaterialImpl.get(MaterialKeys.ACACIA_SIGN);
 
-    Material CHICKEN_SPAWN_EGG = MaterialImpl.get("chicken_spawn_egg");
+    Material CHERRY_SIGN = MaterialImpl.get(MaterialKeys.CHERRY_SIGN);
 
-    Material COW_SPAWN_EGG = MaterialImpl.get("cow_spawn_egg");
+    Material DARK_OAK_SIGN = MaterialImpl.get(MaterialKeys.DARK_OAK_SIGN);
 
-    Material PIG_SPAWN_EGG = MaterialImpl.get("pig_spawn_egg");
+    Material PALE_OAK_SIGN = MaterialImpl.get(MaterialKeys.PALE_OAK_SIGN);
 
-    Material SHEEP_SPAWN_EGG = MaterialImpl.get("sheep_spawn_egg");
+    Material MANGROVE_SIGN = MaterialImpl.get(MaterialKeys.MANGROVE_SIGN);
 
-    Material CAMEL_SPAWN_EGG = MaterialImpl.get("camel_spawn_egg");
+    Material POPLAR_SIGN = MaterialImpl.get(MaterialKeys.POPLAR_SIGN);
 
-    Material DONKEY_SPAWN_EGG = MaterialImpl.get("donkey_spawn_egg");
+    Material BAMBOO_SIGN = MaterialImpl.get(MaterialKeys.BAMBOO_SIGN);
 
-    Material HORSE_SPAWN_EGG = MaterialImpl.get("horse_spawn_egg");
+    Material CRIMSON_SIGN = MaterialImpl.get(MaterialKeys.CRIMSON_SIGN);
 
-    Material MULE_SPAWN_EGG = MaterialImpl.get("mule_spawn_egg");
+    Material WARPED_SIGN = MaterialImpl.get(MaterialKeys.WARPED_SIGN);
 
-    Material CAT_SPAWN_EGG = MaterialImpl.get("cat_spawn_egg");
+    Material OAK_HANGING_SIGN = MaterialImpl.get(MaterialKeys.OAK_HANGING_SIGN);
 
-    Material PARROT_SPAWN_EGG = MaterialImpl.get("parrot_spawn_egg");
+    Material SPRUCE_HANGING_SIGN = MaterialImpl.get(MaterialKeys.SPRUCE_HANGING_SIGN);
 
-    Material WOLF_SPAWN_EGG = MaterialImpl.get("wolf_spawn_egg");
+    Material BIRCH_HANGING_SIGN = MaterialImpl.get(MaterialKeys.BIRCH_HANGING_SIGN);
 
-    Material ARMADILLO_SPAWN_EGG = MaterialImpl.get("armadillo_spawn_egg");
+    Material JUNGLE_HANGING_SIGN = MaterialImpl.get(MaterialKeys.JUNGLE_HANGING_SIGN);
 
-    Material BAT_SPAWN_EGG = MaterialImpl.get("bat_spawn_egg");
+    Material ACACIA_HANGING_SIGN = MaterialImpl.get(MaterialKeys.ACACIA_HANGING_SIGN);
 
-    Material BEE_SPAWN_EGG = MaterialImpl.get("bee_spawn_egg");
+    Material CHERRY_HANGING_SIGN = MaterialImpl.get(MaterialKeys.CHERRY_HANGING_SIGN);
 
-    Material FOX_SPAWN_EGG = MaterialImpl.get("fox_spawn_egg");
+    Material DARK_OAK_HANGING_SIGN = MaterialImpl.get(MaterialKeys.DARK_OAK_HANGING_SIGN);
 
-    Material GOAT_SPAWN_EGG = MaterialImpl.get("goat_spawn_egg");
+    Material PALE_OAK_HANGING_SIGN = MaterialImpl.get(MaterialKeys.PALE_OAK_HANGING_SIGN);
 
-    Material LLAMA_SPAWN_EGG = MaterialImpl.get("llama_spawn_egg");
+    Material MANGROVE_HANGING_SIGN = MaterialImpl.get(MaterialKeys.MANGROVE_HANGING_SIGN);
 
-    Material OCELOT_SPAWN_EGG = MaterialImpl.get("ocelot_spawn_egg");
+    Material POPLAR_HANGING_SIGN = MaterialImpl.get(MaterialKeys.POPLAR_HANGING_SIGN);
 
-    Material PANDA_SPAWN_EGG = MaterialImpl.get("panda_spawn_egg");
+    Material BAMBOO_HANGING_SIGN = MaterialImpl.get(MaterialKeys.BAMBOO_HANGING_SIGN);
 
-    Material POLAR_BEAR_SPAWN_EGG = MaterialImpl.get("polar_bear_spawn_egg");
+    Material CRIMSON_HANGING_SIGN = MaterialImpl.get(MaterialKeys.CRIMSON_HANGING_SIGN);
 
-    Material RABBIT_SPAWN_EGG = MaterialImpl.get("rabbit_spawn_egg");
+    Material WARPED_HANGING_SIGN = MaterialImpl.get(MaterialKeys.WARPED_HANGING_SIGN);
 
-    Material AXOLOTL_SPAWN_EGG = MaterialImpl.get("axolotl_spawn_egg");
+    Material BUCKET = MaterialImpl.get(MaterialKeys.BUCKET);
 
-    Material COD_SPAWN_EGG = MaterialImpl.get("cod_spawn_egg");
+    Material WATER_BUCKET = MaterialImpl.get(MaterialKeys.WATER_BUCKET);
 
-    Material DOLPHIN_SPAWN_EGG = MaterialImpl.get("dolphin_spawn_egg");
+    Material LAVA_BUCKET = MaterialImpl.get(MaterialKeys.LAVA_BUCKET);
 
-    Material FROG_SPAWN_EGG = MaterialImpl.get("frog_spawn_egg");
+    Material POWDER_SNOW_BUCKET = MaterialImpl.get(MaterialKeys.POWDER_SNOW_BUCKET);
 
-    Material GLOW_SQUID_SPAWN_EGG = MaterialImpl.get("glow_squid_spawn_egg");
+    Material SNOWBALL = MaterialImpl.get(MaterialKeys.SNOWBALL);
 
-    Material NAUTILUS_SPAWN_EGG = MaterialImpl.get("nautilus_spawn_egg");
+    Material ICE_BALL = MaterialImpl.get(MaterialKeys.ICE_BALL);
 
-    Material PUFFERFISH_SPAWN_EGG = MaterialImpl.get("pufferfish_spawn_egg");
+    Material LEATHER = MaterialImpl.get(MaterialKeys.LEATHER);
 
-    Material SALMON_SPAWN_EGG = MaterialImpl.get("salmon_spawn_egg");
+    Material MILK_BUCKET = MaterialImpl.get(MaterialKeys.MILK_BUCKET);
 
-    Material SQUID_SPAWN_EGG = MaterialImpl.get("squid_spawn_egg");
+    Material PUFFERFISH_BUCKET = MaterialImpl.get(MaterialKeys.PUFFERFISH_BUCKET);
 
-    Material TADPOLE_SPAWN_EGG = MaterialImpl.get("tadpole_spawn_egg");
+    Material SALMON_BUCKET = MaterialImpl.get(MaterialKeys.SALMON_BUCKET);
 
-    Material TROPICAL_FISH_SPAWN_EGG = MaterialImpl.get("tropical_fish_spawn_egg");
+    Material COD_BUCKET = MaterialImpl.get(MaterialKeys.COD_BUCKET);
 
-    Material TURTLE_SPAWN_EGG = MaterialImpl.get("turtle_spawn_egg");
+    Material TROPICAL_FISH_BUCKET = MaterialImpl.get(MaterialKeys.TROPICAL_FISH_BUCKET);
 
-    Material ALLAY_SPAWN_EGG = MaterialImpl.get("allay_spawn_egg");
+    Material AXOLOTL_BUCKET = MaterialImpl.get(MaterialKeys.AXOLOTL_BUCKET);
 
-    Material MOOSHROOM_SPAWN_EGG = MaterialImpl.get("mooshroom_spawn_egg");
+    Material SULFUR_CUBE_BUCKET = MaterialImpl.get(MaterialKeys.SULFUR_CUBE_BUCKET);
 
-    Material SNIFFER_SPAWN_EGG = MaterialImpl.get("sniffer_spawn_egg");
+    Material TADPOLE_BUCKET = MaterialImpl.get(MaterialKeys.TADPOLE_BUCKET);
 
-    Material COPPER_GOLEM_SPAWN_EGG = MaterialImpl.get("copper_golem_spawn_egg");
+    Material BRICK = MaterialImpl.get(MaterialKeys.BRICK);
 
-    Material IRON_GOLEM_SPAWN_EGG = MaterialImpl.get("iron_golem_spawn_egg");
+    Material CLAY_BALL = MaterialImpl.get(MaterialKeys.CLAY_BALL);
 
-    Material SNOW_GOLEM_SPAWN_EGG = MaterialImpl.get("snow_golem_spawn_egg");
+    Material DRIED_KELP_BLOCK = MaterialImpl.get(MaterialKeys.DRIED_KELP_BLOCK);
 
-    Material TRADER_LLAMA_SPAWN_EGG = MaterialImpl.get("trader_llama_spawn_egg");
+    Material PAPER = MaterialImpl.get(MaterialKeys.PAPER);
 
-    Material VILLAGER_SPAWN_EGG = MaterialImpl.get("villager_spawn_egg");
+    Material BOOK = MaterialImpl.get(MaterialKeys.BOOK);
 
-    Material WANDERING_TRADER_SPAWN_EGG = MaterialImpl.get("wandering_trader_spawn_egg");
+    Material SLIME_BALL = MaterialImpl.get(MaterialKeys.SLIME_BALL);
 
-    Material BOGGED_SPAWN_EGG = MaterialImpl.get("bogged_spawn_egg");
+    Material EGG = MaterialImpl.get(MaterialKeys.EGG);
 
-    Material CAMEL_HUSK_SPAWN_EGG = MaterialImpl.get("camel_husk_spawn_egg");
+    Material BLUE_EGG = MaterialImpl.get(MaterialKeys.BLUE_EGG);
 
-    Material DROWNED_SPAWN_EGG = MaterialImpl.get("drowned_spawn_egg");
+    Material BROWN_EGG = MaterialImpl.get(MaterialKeys.BROWN_EGG);
 
-    Material HUSK_SPAWN_EGG = MaterialImpl.get("husk_spawn_egg");
+    Material COMPASS = MaterialImpl.get(MaterialKeys.COMPASS);
 
-    Material PARCHED_SPAWN_EGG = MaterialImpl.get("parched_spawn_egg");
+    Material RECOVERY_COMPASS = MaterialImpl.get(MaterialKeys.RECOVERY_COMPASS);
 
-    Material SKELETON_SPAWN_EGG = MaterialImpl.get("skeleton_spawn_egg");
+    Material BUNDLE = MaterialImpl.get(MaterialKeys.BUNDLE);
 
-    Material SKELETON_HORSE_SPAWN_EGG = MaterialImpl.get("skeleton_horse_spawn_egg");
+    Material WHITE_BUNDLE = MaterialImpl.get(MaterialKeys.WHITE_BUNDLE);
 
-    Material STRAY_SPAWN_EGG = MaterialImpl.get("stray_spawn_egg");
+    Material ORANGE_BUNDLE = MaterialImpl.get(MaterialKeys.ORANGE_BUNDLE);
 
-    Material WITHER_SPAWN_EGG = MaterialImpl.get("wither_spawn_egg");
+    Material MAGENTA_BUNDLE = MaterialImpl.get(MaterialKeys.MAGENTA_BUNDLE);
 
-    Material WITHER_SKELETON_SPAWN_EGG = MaterialImpl.get("wither_skeleton_spawn_egg");
+    Material LIGHT_BLUE_BUNDLE = MaterialImpl.get(MaterialKeys.LIGHT_BLUE_BUNDLE);
 
-    Material ZOMBIE_SPAWN_EGG = MaterialImpl.get("zombie_spawn_egg");
+    Material YELLOW_BUNDLE = MaterialImpl.get(MaterialKeys.YELLOW_BUNDLE);
 
-    Material ZOMBIE_HORSE_SPAWN_EGG = MaterialImpl.get("zombie_horse_spawn_egg");
+    Material LIME_BUNDLE = MaterialImpl.get(MaterialKeys.LIME_BUNDLE);
 
-    Material ZOMBIE_NAUTILUS_SPAWN_EGG = MaterialImpl.get("zombie_nautilus_spawn_egg");
+    Material PINK_BUNDLE = MaterialImpl.get(MaterialKeys.PINK_BUNDLE);
 
-    Material ZOMBIE_VILLAGER_SPAWN_EGG = MaterialImpl.get("zombie_villager_spawn_egg");
+    Material GRAY_BUNDLE = MaterialImpl.get(MaterialKeys.GRAY_BUNDLE);
 
-    Material CAVE_SPIDER_SPAWN_EGG = MaterialImpl.get("cave_spider_spawn_egg");
+    Material LIGHT_GRAY_BUNDLE = MaterialImpl.get(MaterialKeys.LIGHT_GRAY_BUNDLE);
 
-    Material SPIDER_SPAWN_EGG = MaterialImpl.get("spider_spawn_egg");
+    Material CYAN_BUNDLE = MaterialImpl.get(MaterialKeys.CYAN_BUNDLE);
 
-    Material BREEZE_SPAWN_EGG = MaterialImpl.get("breeze_spawn_egg");
+    Material PURPLE_BUNDLE = MaterialImpl.get(MaterialKeys.PURPLE_BUNDLE);
 
-    Material CREAKING_SPAWN_EGG = MaterialImpl.get("creaking_spawn_egg");
+    Material BLUE_BUNDLE = MaterialImpl.get(MaterialKeys.BLUE_BUNDLE);
 
-    Material CREEPER_SPAWN_EGG = MaterialImpl.get("creeper_spawn_egg");
+    Material BROWN_BUNDLE = MaterialImpl.get(MaterialKeys.BROWN_BUNDLE);
 
-    Material ELDER_GUARDIAN_SPAWN_EGG = MaterialImpl.get("elder_guardian_spawn_egg");
+    Material GREEN_BUNDLE = MaterialImpl.get(MaterialKeys.GREEN_BUNDLE);
 
-    Material GUARDIAN_SPAWN_EGG = MaterialImpl.get("guardian_spawn_egg");
+    Material RED_BUNDLE = MaterialImpl.get(MaterialKeys.RED_BUNDLE);
 
-    Material PHANTOM_SPAWN_EGG = MaterialImpl.get("phantom_spawn_egg");
+    Material BLACK_BUNDLE = MaterialImpl.get(MaterialKeys.BLACK_BUNDLE);
 
-    Material SILVERFISH_SPAWN_EGG = MaterialImpl.get("silverfish_spawn_egg");
+    Material WHITE_CUSHION = MaterialImpl.get(MaterialKeys.WHITE_CUSHION);
 
-    Material SLIME_SPAWN_EGG = MaterialImpl.get("slime_spawn_egg");
+    Material ORANGE_CUSHION = MaterialImpl.get(MaterialKeys.ORANGE_CUSHION);
 
-    Material WARDEN_SPAWN_EGG = MaterialImpl.get("warden_spawn_egg");
+    Material MAGENTA_CUSHION = MaterialImpl.get(MaterialKeys.MAGENTA_CUSHION);
 
-    Material WITCH_SPAWN_EGG = MaterialImpl.get("witch_spawn_egg");
+    Material LIGHT_BLUE_CUSHION = MaterialImpl.get(MaterialKeys.LIGHT_BLUE_CUSHION);
 
-    Material EVOKER_SPAWN_EGG = MaterialImpl.get("evoker_spawn_egg");
+    Material YELLOW_CUSHION = MaterialImpl.get(MaterialKeys.YELLOW_CUSHION);
 
-    Material PILLAGER_SPAWN_EGG = MaterialImpl.get("pillager_spawn_egg");
+    Material LIME_CUSHION = MaterialImpl.get(MaterialKeys.LIME_CUSHION);
 
-    Material RAVAGER_SPAWN_EGG = MaterialImpl.get("ravager_spawn_egg");
+    Material PINK_CUSHION = MaterialImpl.get(MaterialKeys.PINK_CUSHION);
 
-    Material VINDICATOR_SPAWN_EGG = MaterialImpl.get("vindicator_spawn_egg");
+    Material GRAY_CUSHION = MaterialImpl.get(MaterialKeys.GRAY_CUSHION);
 
-    Material VEX_SPAWN_EGG = MaterialImpl.get("vex_spawn_egg");
+    Material LIGHT_GRAY_CUSHION = MaterialImpl.get(MaterialKeys.LIGHT_GRAY_CUSHION);
 
-    Material BLAZE_SPAWN_EGG = MaterialImpl.get("blaze_spawn_egg");
+    Material CYAN_CUSHION = MaterialImpl.get(MaterialKeys.CYAN_CUSHION);
 
-    Material GHAST_SPAWN_EGG = MaterialImpl.get("ghast_spawn_egg");
+    Material PURPLE_CUSHION = MaterialImpl.get(MaterialKeys.PURPLE_CUSHION);
 
-    Material HAPPY_GHAST_SPAWN_EGG = MaterialImpl.get("happy_ghast_spawn_egg");
+    Material BLUE_CUSHION = MaterialImpl.get(MaterialKeys.BLUE_CUSHION);
 
-    Material HOGLIN_SPAWN_EGG = MaterialImpl.get("hoglin_spawn_egg");
+    Material BROWN_CUSHION = MaterialImpl.get(MaterialKeys.BROWN_CUSHION);
 
-    Material MAGMA_CUBE_SPAWN_EGG = MaterialImpl.get("magma_cube_spawn_egg");
+    Material GREEN_CUSHION = MaterialImpl.get(MaterialKeys.GREEN_CUSHION);
 
-    Material PIGLIN_SPAWN_EGG = MaterialImpl.get("piglin_spawn_egg");
+    Material RED_CUSHION = MaterialImpl.get(MaterialKeys.RED_CUSHION);
 
-    Material PIGLIN_BRUTE_SPAWN_EGG = MaterialImpl.get("piglin_brute_spawn_egg");
+    Material BLACK_CUSHION = MaterialImpl.get(MaterialKeys.BLACK_CUSHION);
 
-    Material STRIDER_SPAWN_EGG = MaterialImpl.get("strider_spawn_egg");
+    Material FISHING_ROD = MaterialImpl.get(MaterialKeys.FISHING_ROD);
 
-    Material ZOGLIN_SPAWN_EGG = MaterialImpl.get("zoglin_spawn_egg");
+    Material CLOCK = MaterialImpl.get(MaterialKeys.CLOCK);
 
-    Material ZOMBIFIED_PIGLIN_SPAWN_EGG = MaterialImpl.get("zombified_piglin_spawn_egg");
+    Material SPYGLASS = MaterialImpl.get(MaterialKeys.SPYGLASS);
 
-    Material ENDER_DRAGON_SPAWN_EGG = MaterialImpl.get("ender_dragon_spawn_egg");
+    Material GLOWSTONE_DUST = MaterialImpl.get(MaterialKeys.GLOWSTONE_DUST);
 
-    Material ENDERMAN_SPAWN_EGG = MaterialImpl.get("enderman_spawn_egg");
+    Material COD = MaterialImpl.get(MaterialKeys.COD);
 
-    Material ENDERMITE_SPAWN_EGG = MaterialImpl.get("endermite_spawn_egg");
+    Material SALMON = MaterialImpl.get(MaterialKeys.SALMON);
 
-    Material SHULKER_SPAWN_EGG = MaterialImpl.get("shulker_spawn_egg");
+    Material TROPICAL_FISH = MaterialImpl.get(MaterialKeys.TROPICAL_FISH);
 
-    Material EXPERIENCE_BOTTLE = MaterialImpl.get("experience_bottle");
+    Material PUFFERFISH = MaterialImpl.get(MaterialKeys.PUFFERFISH);
 
-    Material FIRE_CHARGE = MaterialImpl.get("fire_charge");
+    Material COOKED_COD = MaterialImpl.get(MaterialKeys.COOKED_COD);
 
-    Material WIND_CHARGE = MaterialImpl.get("wind_charge");
+    Material COOKED_SALMON = MaterialImpl.get(MaterialKeys.COOKED_SALMON);
 
-    Material WRITABLE_BOOK = MaterialImpl.get("writable_book");
+    Material INK_SAC = MaterialImpl.get(MaterialKeys.INK_SAC);
 
-    Material WRITTEN_BOOK = MaterialImpl.get("written_book");
+    Material GLOW_INK_SAC = MaterialImpl.get(MaterialKeys.GLOW_INK_SAC);
 
-    Material BREEZE_ROD = MaterialImpl.get("breeze_rod");
+    Material COCOA_BEANS = MaterialImpl.get(MaterialKeys.COCOA_BEANS);
 
-    Material MACE = MaterialImpl.get("mace");
+    Material WHITE_DYE = MaterialImpl.get(MaterialKeys.WHITE_DYE);
 
-    Material ITEM_FRAME = MaterialImpl.get("item_frame");
+    Material ORANGE_DYE = MaterialImpl.get(MaterialKeys.ORANGE_DYE);
 
-    Material GLOW_ITEM_FRAME = MaterialImpl.get("glow_item_frame");
+    Material MAGENTA_DYE = MaterialImpl.get(MaterialKeys.MAGENTA_DYE);
 
-    Material FLOWER_POT = MaterialImpl.get("flower_pot");
+    Material LIGHT_BLUE_DYE = MaterialImpl.get(MaterialKeys.LIGHT_BLUE_DYE);
 
-    Material CARROT = MaterialImpl.get("carrot");
+    Material YELLOW_DYE = MaterialImpl.get(MaterialKeys.YELLOW_DYE);
 
-    Material POTATO = MaterialImpl.get("potato");
+    Material LIME_DYE = MaterialImpl.get(MaterialKeys.LIME_DYE);
 
-    Material BAKED_POTATO = MaterialImpl.get("baked_potato");
+    Material PINK_DYE = MaterialImpl.get(MaterialKeys.PINK_DYE);
 
-    Material POISONOUS_POTATO = MaterialImpl.get("poisonous_potato");
+    Material GRAY_DYE = MaterialImpl.get(MaterialKeys.GRAY_DYE);
 
-    Material MAP = MaterialImpl.get("map");
+    Material LIGHT_GRAY_DYE = MaterialImpl.get(MaterialKeys.LIGHT_GRAY_DYE);
 
-    Material GOLDEN_CARROT = MaterialImpl.get("golden_carrot");
+    Material CYAN_DYE = MaterialImpl.get(MaterialKeys.CYAN_DYE);
 
-    Material SKELETON_SKULL = MaterialImpl.get("skeleton_skull");
+    Material PURPLE_DYE = MaterialImpl.get(MaterialKeys.PURPLE_DYE);
 
-    Material WITHER_SKELETON_SKULL = MaterialImpl.get("wither_skeleton_skull");
+    Material BLUE_DYE = MaterialImpl.get(MaterialKeys.BLUE_DYE);
 
-    Material PLAYER_HEAD = MaterialImpl.get("player_head");
+    Material BROWN_DYE = MaterialImpl.get(MaterialKeys.BROWN_DYE);
 
-    Material ZOMBIE_HEAD = MaterialImpl.get("zombie_head");
+    Material GREEN_DYE = MaterialImpl.get(MaterialKeys.GREEN_DYE);
 
-    Material CREEPER_HEAD = MaterialImpl.get("creeper_head");
+    Material RED_DYE = MaterialImpl.get(MaterialKeys.RED_DYE);
 
-    Material DRAGON_HEAD = MaterialImpl.get("dragon_head");
+    Material BLACK_DYE = MaterialImpl.get(MaterialKeys.BLACK_DYE);
 
-    Material PIGLIN_HEAD = MaterialImpl.get("piglin_head");
+    Material BONE_MEAL = MaterialImpl.get(MaterialKeys.BONE_MEAL);
 
-    Material NETHER_STAR = MaterialImpl.get("nether_star");
+    Material BONE = MaterialImpl.get(MaterialKeys.BONE);
 
-    Material PUMPKIN_PIE = MaterialImpl.get("pumpkin_pie");
+    Material SUGAR = MaterialImpl.get(MaterialKeys.SUGAR);
 
-    Material FIREWORK_ROCKET = MaterialImpl.get("firework_rocket");
+    Material CAKE = MaterialImpl.get(MaterialKeys.CAKE);
 
-    Material FIREWORK_STAR = MaterialImpl.get("firework_star");
+    Material WHITE_BED = MaterialImpl.get(MaterialKeys.WHITE_BED);
 
-    Material ENCHANTED_BOOK = MaterialImpl.get("enchanted_book");
+    Material ORANGE_BED = MaterialImpl.get(MaterialKeys.ORANGE_BED);
 
-    Material NETHER_BRICK = MaterialImpl.get("nether_brick");
+    Material MAGENTA_BED = MaterialImpl.get(MaterialKeys.MAGENTA_BED);
 
-    Material RESIN_BRICK = MaterialImpl.get("resin_brick");
+    Material LIGHT_BLUE_BED = MaterialImpl.get(MaterialKeys.LIGHT_BLUE_BED);
 
-    Material PRISMARINE_SHARD = MaterialImpl.get("prismarine_shard");
+    Material YELLOW_BED = MaterialImpl.get(MaterialKeys.YELLOW_BED);
 
-    Material PRISMARINE_CRYSTALS = MaterialImpl.get("prismarine_crystals");
+    Material LIME_BED = MaterialImpl.get(MaterialKeys.LIME_BED);
 
-    Material RABBIT = MaterialImpl.get("rabbit");
+    Material PINK_BED = MaterialImpl.get(MaterialKeys.PINK_BED);
 
-    Material COOKED_RABBIT = MaterialImpl.get("cooked_rabbit");
+    Material GRAY_BED = MaterialImpl.get(MaterialKeys.GRAY_BED);
 
-    Material RABBIT_STEW = MaterialImpl.get("rabbit_stew");
+    Material LIGHT_GRAY_BED = MaterialImpl.get(MaterialKeys.LIGHT_GRAY_BED);
 
-    Material RABBIT_FOOT = MaterialImpl.get("rabbit_foot");
+    Material CYAN_BED = MaterialImpl.get(MaterialKeys.CYAN_BED);
 
-    Material RABBIT_HIDE = MaterialImpl.get("rabbit_hide");
+    Material PURPLE_BED = MaterialImpl.get(MaterialKeys.PURPLE_BED);
 
-    Material ARMOR_STAND = MaterialImpl.get("armor_stand");
+    Material BLUE_BED = MaterialImpl.get(MaterialKeys.BLUE_BED);
 
-    Material COPPER_HORSE_ARMOR = MaterialImpl.get("copper_horse_armor");
+    Material BROWN_BED = MaterialImpl.get(MaterialKeys.BROWN_BED);
 
-    Material IRON_HORSE_ARMOR = MaterialImpl.get("iron_horse_armor");
+    Material GREEN_BED = MaterialImpl.get(MaterialKeys.GREEN_BED);
 
-    Material GOLDEN_HORSE_ARMOR = MaterialImpl.get("golden_horse_armor");
+    Material RED_BED = MaterialImpl.get(MaterialKeys.RED_BED);
 
-    Material DIAMOND_HORSE_ARMOR = MaterialImpl.get("diamond_horse_armor");
+    Material BLACK_BED = MaterialImpl.get(MaterialKeys.BLACK_BED);
 
-    Material NETHERITE_HORSE_ARMOR = MaterialImpl.get("netherite_horse_armor");
+    Material STRAW_BED = MaterialImpl.get(MaterialKeys.STRAW_BED);
 
-    Material LEATHER_HORSE_ARMOR = MaterialImpl.get("leather_horse_armor");
+    Material COOKIE = MaterialImpl.get(MaterialKeys.COOKIE);
 
-    Material LEAD = MaterialImpl.get("lead");
+    Material CRAFTER = MaterialImpl.get(MaterialKeys.CRAFTER);
 
-    Material NAME_TAG = MaterialImpl.get("name_tag");
+    Material FILLED_MAP = MaterialImpl.get(MaterialKeys.FILLED_MAP);
 
-    Material COMMAND_BLOCK_MINECART = MaterialImpl.get("command_block_minecart");
+    Material OCEAN_MONUMENT_MAP = MaterialImpl.get(MaterialKeys.OCEAN_MONUMENT_MAP);
 
-    Material MUTTON = MaterialImpl.get("mutton");
+    Material WOODLAND_MANSION_MAP = MaterialImpl.get(MaterialKeys.WOODLAND_MANSION_MAP);
 
-    Material COOKED_MUTTON = MaterialImpl.get("cooked_mutton");
+    Material BURIED_TRIAL_CHAMBERS_MAP = MaterialImpl.get(MaterialKeys.BURIED_TRIAL_CHAMBERS_MAP);
 
-    Material WHITE_BANNER = MaterialImpl.get("white_banner");
+    Material JUNGLE_PYRAMID_MAP = MaterialImpl.get(MaterialKeys.JUNGLE_PYRAMID_MAP);
 
-    Material ORANGE_BANNER = MaterialImpl.get("orange_banner");
+    Material SWAMP_HUT_MAP = MaterialImpl.get(MaterialKeys.SWAMP_HUT_MAP);
 
-    Material MAGENTA_BANNER = MaterialImpl.get("magenta_banner");
+    Material DESERT_VILLAGE_MAP = MaterialImpl.get(MaterialKeys.DESERT_VILLAGE_MAP);
 
-    Material LIGHT_BLUE_BANNER = MaterialImpl.get("light_blue_banner");
+    Material PLAINS_VILLAGE_MAP = MaterialImpl.get(MaterialKeys.PLAINS_VILLAGE_MAP);
 
-    Material YELLOW_BANNER = MaterialImpl.get("yellow_banner");
+    Material SAVANNA_VILLAGE_MAP = MaterialImpl.get(MaterialKeys.SAVANNA_VILLAGE_MAP);
 
-    Material LIME_BANNER = MaterialImpl.get("lime_banner");
+    Material SNOWY_VILLAGE_MAP = MaterialImpl.get(MaterialKeys.SNOWY_VILLAGE_MAP);
 
-    Material PINK_BANNER = MaterialImpl.get("pink_banner");
+    Material TAIGA_VILLAGE_MAP = MaterialImpl.get(MaterialKeys.TAIGA_VILLAGE_MAP);
 
-    Material GRAY_BANNER = MaterialImpl.get("gray_banner");
+    Material BURIED_TREASURE_MAP = MaterialImpl.get(MaterialKeys.BURIED_TREASURE_MAP);
 
-    Material LIGHT_GRAY_BANNER = MaterialImpl.get("light_gray_banner");
+    Material BURIED_ANCIENT_CITY_MAP = MaterialImpl.get(MaterialKeys.BURIED_ANCIENT_CITY_MAP);
 
-    Material CYAN_BANNER = MaterialImpl.get("cyan_banner");
+    Material BURIED_MINESHAFT_MAP = MaterialImpl.get(MaterialKeys.BURIED_MINESHAFT_MAP);
 
-    Material PURPLE_BANNER = MaterialImpl.get("purple_banner");
+    Material DESERT_PYRAMID_MAP = MaterialImpl.get(MaterialKeys.DESERT_PYRAMID_MAP);
 
-    Material BLUE_BANNER = MaterialImpl.get("blue_banner");
+    Material ABANDONED_CAMP_MAP = MaterialImpl.get(MaterialKeys.ABANDONED_CAMP_MAP);
 
-    Material BROWN_BANNER = MaterialImpl.get("brown_banner");
+    Material WARM_OCEAN_RUINS_MAP = MaterialImpl.get(MaterialKeys.WARM_OCEAN_RUINS_MAP);
 
-    Material GREEN_BANNER = MaterialImpl.get("green_banner");
+    Material SHEARS = MaterialImpl.get(MaterialKeys.SHEARS);
 
-    Material RED_BANNER = MaterialImpl.get("red_banner");
+    Material MELON_SLICE = MaterialImpl.get(MaterialKeys.MELON_SLICE);
 
-    Material BLACK_BANNER = MaterialImpl.get("black_banner");
+    Material DRIED_KELP = MaterialImpl.get(MaterialKeys.DRIED_KELP);
 
-    Material END_CRYSTAL = MaterialImpl.get("end_crystal");
+    Material PUMPKIN_SEEDS = MaterialImpl.get(MaterialKeys.PUMPKIN_SEEDS);
 
-    Material CHORUS_FRUIT = MaterialImpl.get("chorus_fruit");
+    Material MELON_SEEDS = MaterialImpl.get(MaterialKeys.MELON_SEEDS);
 
-    Material POPPED_CHORUS_FRUIT = MaterialImpl.get("popped_chorus_fruit");
+    Material BEEF = MaterialImpl.get(MaterialKeys.BEEF);
 
-    Material TORCHFLOWER_SEEDS = MaterialImpl.get("torchflower_seeds");
+    Material COOKED_BEEF = MaterialImpl.get(MaterialKeys.COOKED_BEEF);
 
-    Material PITCHER_POD = MaterialImpl.get("pitcher_pod");
+    Material CHICKEN = MaterialImpl.get(MaterialKeys.CHICKEN);
 
-    Material BEETROOT = MaterialImpl.get("beetroot");
+    Material COOKED_CHICKEN = MaterialImpl.get(MaterialKeys.COOKED_CHICKEN);
 
-    Material BEETROOT_SEEDS = MaterialImpl.get("beetroot_seeds");
+    Material ROTTEN_FLESH = MaterialImpl.get(MaterialKeys.ROTTEN_FLESH);
 
-    Material BEETROOT_SOUP = MaterialImpl.get("beetroot_soup");
+    Material ENDER_PEARL = MaterialImpl.get(MaterialKeys.ENDER_PEARL);
 
-    Material DRAGON_BREATH = MaterialImpl.get("dragon_breath");
+    Material BLAZE_ROD = MaterialImpl.get(MaterialKeys.BLAZE_ROD);
 
-    Material SPLASH_POTION = MaterialImpl.get("splash_potion");
+    Material GHAST_TEAR = MaterialImpl.get(MaterialKeys.GHAST_TEAR);
 
-    Material SPECTRAL_ARROW = MaterialImpl.get("spectral_arrow");
+    Material GOLD_NUGGET = MaterialImpl.get(MaterialKeys.GOLD_NUGGET);
 
-    Material TIPPED_ARROW = MaterialImpl.get("tipped_arrow");
+    Material NETHER_WART = MaterialImpl.get(MaterialKeys.NETHER_WART);
 
-    Material LINGERING_POTION = MaterialImpl.get("lingering_potion");
+    Material GLASS_BOTTLE = MaterialImpl.get(MaterialKeys.GLASS_BOTTLE);
 
-    Material SHIELD = MaterialImpl.get("shield");
+    Material POTION = MaterialImpl.get(MaterialKeys.POTION);
 
-    Material WOODEN_SPEAR = MaterialImpl.get("wooden_spear");
+    Material SPIDER_EYE = MaterialImpl.get(MaterialKeys.SPIDER_EYE);
 
-    Material STONE_SPEAR = MaterialImpl.get("stone_spear");
+    Material FERMENTED_SPIDER_EYE = MaterialImpl.get(MaterialKeys.FERMENTED_SPIDER_EYE);
 
-    Material COPPER_SPEAR = MaterialImpl.get("copper_spear");
+    Material BLAZE_POWDER = MaterialImpl.get(MaterialKeys.BLAZE_POWDER);
 
-    Material IRON_SPEAR = MaterialImpl.get("iron_spear");
+    Material MAGMA_CREAM = MaterialImpl.get(MaterialKeys.MAGMA_CREAM);
 
-    Material GOLDEN_SPEAR = MaterialImpl.get("golden_spear");
+    Material BREWING_STAND = MaterialImpl.get(MaterialKeys.BREWING_STAND);
 
-    Material DIAMOND_SPEAR = MaterialImpl.get("diamond_spear");
+    Material CAULDRON = MaterialImpl.get(MaterialKeys.CAULDRON);
 
-    Material NETHERITE_SPEAR = MaterialImpl.get("netherite_spear");
+    Material ENDER_EYE = MaterialImpl.get(MaterialKeys.ENDER_EYE);
 
-    Material TOTEM_OF_UNDYING = MaterialImpl.get("totem_of_undying");
+    Material GLISTERING_MELON_SLICE = MaterialImpl.get(MaterialKeys.GLISTERING_MELON_SLICE);
 
-    Material SHULKER_SHELL = MaterialImpl.get("shulker_shell");
+    Material CHICKEN_SPAWN_EGG = MaterialImpl.get(MaterialKeys.CHICKEN_SPAWN_EGG);
 
-    Material IRON_NUGGET = MaterialImpl.get("iron_nugget");
+    Material COW_SPAWN_EGG = MaterialImpl.get(MaterialKeys.COW_SPAWN_EGG);
 
-    Material COPPER_NUGGET = MaterialImpl.get("copper_nugget");
+    Material PIG_SPAWN_EGG = MaterialImpl.get(MaterialKeys.PIG_SPAWN_EGG);
 
-    Material KNOWLEDGE_BOOK = MaterialImpl.get("knowledge_book");
+    Material SHEEP_SPAWN_EGG = MaterialImpl.get(MaterialKeys.SHEEP_SPAWN_EGG);
 
-    Material DEBUG_STICK = MaterialImpl.get("debug_stick");
+    Material CAMEL_SPAWN_EGG = MaterialImpl.get(MaterialKeys.CAMEL_SPAWN_EGG);
 
-    Material MUSIC_DISC_13 = MaterialImpl.get("music_disc_13");
+    Material DONKEY_SPAWN_EGG = MaterialImpl.get(MaterialKeys.DONKEY_SPAWN_EGG);
 
-    Material MUSIC_DISC_CAT = MaterialImpl.get("music_disc_cat");
+    Material HORSE_SPAWN_EGG = MaterialImpl.get(MaterialKeys.HORSE_SPAWN_EGG);
 
-    Material MUSIC_DISC_BLOCKS = MaterialImpl.get("music_disc_blocks");
+    Material MULE_SPAWN_EGG = MaterialImpl.get(MaterialKeys.MULE_SPAWN_EGG);
 
-    Material MUSIC_DISC_CHIRP = MaterialImpl.get("music_disc_chirp");
+    Material CAT_SPAWN_EGG = MaterialImpl.get(MaterialKeys.CAT_SPAWN_EGG);
 
-    Material MUSIC_DISC_CREATOR = MaterialImpl.get("music_disc_creator");
+    Material PARROT_SPAWN_EGG = MaterialImpl.get(MaterialKeys.PARROT_SPAWN_EGG);
 
-    Material MUSIC_DISC_CREATOR_MUSIC_BOX = MaterialImpl.get("music_disc_creator_music_box");
+    Material WOLF_SPAWN_EGG = MaterialImpl.get(MaterialKeys.WOLF_SPAWN_EGG);
 
-    Material MUSIC_DISC_FAR = MaterialImpl.get("music_disc_far");
+    Material ARMADILLO_SPAWN_EGG = MaterialImpl.get(MaterialKeys.ARMADILLO_SPAWN_EGG);
 
-    Material MUSIC_DISC_LAVA_CHICKEN = MaterialImpl.get("music_disc_lava_chicken");
+    Material BAT_SPAWN_EGG = MaterialImpl.get(MaterialKeys.BAT_SPAWN_EGG);
 
-    Material MUSIC_DISC_MALL = MaterialImpl.get("music_disc_mall");
+    Material BEE_SPAWN_EGG = MaterialImpl.get(MaterialKeys.BEE_SPAWN_EGG);
 
-    Material MUSIC_DISC_MELLOHI = MaterialImpl.get("music_disc_mellohi");
+    Material FOX_SPAWN_EGG = MaterialImpl.get(MaterialKeys.FOX_SPAWN_EGG);
 
-    Material MUSIC_DISC_STAL = MaterialImpl.get("music_disc_stal");
+    Material GOAT_SPAWN_EGG = MaterialImpl.get(MaterialKeys.GOAT_SPAWN_EGG);
 
-    Material MUSIC_DISC_STRAD = MaterialImpl.get("music_disc_strad");
+    Material LLAMA_SPAWN_EGG = MaterialImpl.get(MaterialKeys.LLAMA_SPAWN_EGG);
 
-    Material MUSIC_DISC_WARD = MaterialImpl.get("music_disc_ward");
+    Material OCELOT_SPAWN_EGG = MaterialImpl.get(MaterialKeys.OCELOT_SPAWN_EGG);
 
-    Material MUSIC_DISC_11 = MaterialImpl.get("music_disc_11");
+    Material PANDA_SPAWN_EGG = MaterialImpl.get(MaterialKeys.PANDA_SPAWN_EGG);
 
-    Material MUSIC_DISC_WAIT = MaterialImpl.get("music_disc_wait");
+    Material POLAR_BEAR_SPAWN_EGG = MaterialImpl.get(MaterialKeys.POLAR_BEAR_SPAWN_EGG);
 
-    Material MUSIC_DISC_OTHERSIDE = MaterialImpl.get("music_disc_otherside");
+    Material RABBIT_SPAWN_EGG = MaterialImpl.get(MaterialKeys.RABBIT_SPAWN_EGG);
 
-    Material MUSIC_DISC_RELIC = MaterialImpl.get("music_disc_relic");
+    Material AXOLOTL_SPAWN_EGG = MaterialImpl.get(MaterialKeys.AXOLOTL_SPAWN_EGG);
 
-    Material MUSIC_DISC_5 = MaterialImpl.get("music_disc_5");
+    Material COD_SPAWN_EGG = MaterialImpl.get(MaterialKeys.COD_SPAWN_EGG);
 
-    Material MUSIC_DISC_PIGSTEP = MaterialImpl.get("music_disc_pigstep");
+    Material DOLPHIN_SPAWN_EGG = MaterialImpl.get(MaterialKeys.DOLPHIN_SPAWN_EGG);
 
-    Material MUSIC_DISC_PRECIPICE = MaterialImpl.get("music_disc_precipice");
+    Material FROG_SPAWN_EGG = MaterialImpl.get(MaterialKeys.FROG_SPAWN_EGG);
 
-    Material MUSIC_DISC_TEARS = MaterialImpl.get("music_disc_tears");
+    Material GLOW_SQUID_SPAWN_EGG = MaterialImpl.get(MaterialKeys.GLOW_SQUID_SPAWN_EGG);
 
-    Material DISC_FRAGMENT_5 = MaterialImpl.get("disc_fragment_5");
+    Material NAUTILUS_SPAWN_EGG = MaterialImpl.get(MaterialKeys.NAUTILUS_SPAWN_EGG);
 
-    Material TRIDENT = MaterialImpl.get("trident");
+    Material PUFFERFISH_SPAWN_EGG = MaterialImpl.get(MaterialKeys.PUFFERFISH_SPAWN_EGG);
 
-    Material NAUTILUS_SHELL = MaterialImpl.get("nautilus_shell");
+    Material SALMON_SPAWN_EGG = MaterialImpl.get(MaterialKeys.SALMON_SPAWN_EGG);
 
-    Material IRON_NAUTILUS_ARMOR = MaterialImpl.get("iron_nautilus_armor");
+    Material SQUID_SPAWN_EGG = MaterialImpl.get(MaterialKeys.SQUID_SPAWN_EGG);
 
-    Material GOLDEN_NAUTILUS_ARMOR = MaterialImpl.get("golden_nautilus_armor");
+    Material TADPOLE_SPAWN_EGG = MaterialImpl.get(MaterialKeys.TADPOLE_SPAWN_EGG);
 
-    Material DIAMOND_NAUTILUS_ARMOR = MaterialImpl.get("diamond_nautilus_armor");
+    Material TROPICAL_FISH_SPAWN_EGG = MaterialImpl.get(MaterialKeys.TROPICAL_FISH_SPAWN_EGG);
 
-    Material NETHERITE_NAUTILUS_ARMOR = MaterialImpl.get("netherite_nautilus_armor");
+    Material TURTLE_SPAWN_EGG = MaterialImpl.get(MaterialKeys.TURTLE_SPAWN_EGG);
 
-    Material COPPER_NAUTILUS_ARMOR = MaterialImpl.get("copper_nautilus_armor");
+    Material ALLAY_SPAWN_EGG = MaterialImpl.get(MaterialKeys.ALLAY_SPAWN_EGG);
 
-    Material HEART_OF_THE_SEA = MaterialImpl.get("heart_of_the_sea");
+    Material MOOSHROOM_SPAWN_EGG = MaterialImpl.get(MaterialKeys.MOOSHROOM_SPAWN_EGG);
 
-    Material CROSSBOW = MaterialImpl.get("crossbow");
+    Material SNIFFER_SPAWN_EGG = MaterialImpl.get(MaterialKeys.SNIFFER_SPAWN_EGG);
 
-    Material SUSPICIOUS_STEW = MaterialImpl.get("suspicious_stew");
+    Material SULFUR_CUBE_SPAWN_EGG = MaterialImpl.get(MaterialKeys.SULFUR_CUBE_SPAWN_EGG);
 
-    Material LOOM = MaterialImpl.get("loom");
+    Material COPPER_GOLEM_SPAWN_EGG = MaterialImpl.get(MaterialKeys.COPPER_GOLEM_SPAWN_EGG);
 
-    Material FLOWER_BANNER_PATTERN = MaterialImpl.get("flower_banner_pattern");
+    Material IRON_GOLEM_SPAWN_EGG = MaterialImpl.get(MaterialKeys.IRON_GOLEM_SPAWN_EGG);
 
-    Material CREEPER_BANNER_PATTERN = MaterialImpl.get("creeper_banner_pattern");
+    Material SNOW_GOLEM_SPAWN_EGG = MaterialImpl.get(MaterialKeys.SNOW_GOLEM_SPAWN_EGG);
 
-    Material SKULL_BANNER_PATTERN = MaterialImpl.get("skull_banner_pattern");
+    Material TRADER_LLAMA_SPAWN_EGG = MaterialImpl.get(MaterialKeys.TRADER_LLAMA_SPAWN_EGG);
 
-    Material MOJANG_BANNER_PATTERN = MaterialImpl.get("mojang_banner_pattern");
+    Material VILLAGER_SPAWN_EGG = MaterialImpl.get(MaterialKeys.VILLAGER_SPAWN_EGG);
 
-    Material GLOBE_BANNER_PATTERN = MaterialImpl.get("globe_banner_pattern");
+    Material WANDERING_TRADER_SPAWN_EGG = MaterialImpl.get(MaterialKeys.WANDERING_TRADER_SPAWN_EGG);
 
-    Material PIGLIN_BANNER_PATTERN = MaterialImpl.get("piglin_banner_pattern");
+    Material BOGGED_SPAWN_EGG = MaterialImpl.get(MaterialKeys.BOGGED_SPAWN_EGG);
 
-    Material FLOW_BANNER_PATTERN = MaterialImpl.get("flow_banner_pattern");
+    Material CAMEL_HUSK_SPAWN_EGG = MaterialImpl.get(MaterialKeys.CAMEL_HUSK_SPAWN_EGG);
 
-    Material GUSTER_BANNER_PATTERN = MaterialImpl.get("guster_banner_pattern");
+    Material DROWNED_SPAWN_EGG = MaterialImpl.get(MaterialKeys.DROWNED_SPAWN_EGG);
 
-    Material FIELD_MASONED_BANNER_PATTERN = MaterialImpl.get("field_masoned_banner_pattern");
+    Material FROSTBITE_SPAWN_EGG = MaterialImpl.get(MaterialKeys.FROSTBITE_SPAWN_EGG);
 
-    Material BORDURE_INDENTED_BANNER_PATTERN = MaterialImpl.get("bordure_indented_banner_pattern");
+    Material HUSK_SPAWN_EGG = MaterialImpl.get(MaterialKeys.HUSK_SPAWN_EGG);
 
-    Material GOAT_HORN = MaterialImpl.get("goat_horn");
+    Material PARCHED_SPAWN_EGG = MaterialImpl.get(MaterialKeys.PARCHED_SPAWN_EGG);
 
-    Material COMPOSTER = MaterialImpl.get("composter");
+    Material SKELETON_SPAWN_EGG = MaterialImpl.get(MaterialKeys.SKELETON_SPAWN_EGG);
 
-    Material BARREL = MaterialImpl.get("barrel");
+    Material SKELETON_HORSE_SPAWN_EGG = MaterialImpl.get(MaterialKeys.SKELETON_HORSE_SPAWN_EGG);
 
-    Material SMOKER = MaterialImpl.get("smoker");
+    Material STRAY_SPAWN_EGG = MaterialImpl.get(MaterialKeys.STRAY_SPAWN_EGG);
 
-    Material BLAST_FURNACE = MaterialImpl.get("blast_furnace");
+    Material WITHER_SPAWN_EGG = MaterialImpl.get(MaterialKeys.WITHER_SPAWN_EGG);
 
-    Material CARTOGRAPHY_TABLE = MaterialImpl.get("cartography_table");
+    Material WITHER_SKELETON_SPAWN_EGG = MaterialImpl.get(MaterialKeys.WITHER_SKELETON_SPAWN_EGG);
 
-    Material FLETCHING_TABLE = MaterialImpl.get("fletching_table");
+    Material ZOMBIE_SPAWN_EGG = MaterialImpl.get(MaterialKeys.ZOMBIE_SPAWN_EGG);
 
-    Material GRINDSTONE = MaterialImpl.get("grindstone");
+    Material ZOMBIE_HORSE_SPAWN_EGG = MaterialImpl.get(MaterialKeys.ZOMBIE_HORSE_SPAWN_EGG);
 
-    Material SMITHING_TABLE = MaterialImpl.get("smithing_table");
+    Material ZOMBIE_NAUTILUS_SPAWN_EGG = MaterialImpl.get(MaterialKeys.ZOMBIE_NAUTILUS_SPAWN_EGG);
 
-    Material STONECUTTER = MaterialImpl.get("stonecutter");
+    Material ZOMBIE_VILLAGER_SPAWN_EGG = MaterialImpl.get(MaterialKeys.ZOMBIE_VILLAGER_SPAWN_EGG);
 
-    Material BELL = MaterialImpl.get("bell");
+    Material CAVE_SPIDER_SPAWN_EGG = MaterialImpl.get(MaterialKeys.CAVE_SPIDER_SPAWN_EGG);
 
-    Material LANTERN = MaterialImpl.get("lantern");
+    Material SPIDER_SPAWN_EGG = MaterialImpl.get(MaterialKeys.SPIDER_SPAWN_EGG);
 
-    Material SOUL_LANTERN = MaterialImpl.get("soul_lantern");
+    Material BREEZE_SPAWN_EGG = MaterialImpl.get(MaterialKeys.BREEZE_SPAWN_EGG);
 
-    Material COPPER_LANTERN = MaterialImpl.get("copper_lantern");
+    Material CREAKING_SPAWN_EGG = MaterialImpl.get(MaterialKeys.CREAKING_SPAWN_EGG);
 
-    Material EXPOSED_COPPER_LANTERN = MaterialImpl.get("exposed_copper_lantern");
+    Material CREEPER_SPAWN_EGG = MaterialImpl.get(MaterialKeys.CREEPER_SPAWN_EGG);
 
-    Material WEATHERED_COPPER_LANTERN = MaterialImpl.get("weathered_copper_lantern");
+    Material ELDER_GUARDIAN_SPAWN_EGG = MaterialImpl.get(MaterialKeys.ELDER_GUARDIAN_SPAWN_EGG);
 
-    Material OXIDIZED_COPPER_LANTERN = MaterialImpl.get("oxidized_copper_lantern");
+    Material GUARDIAN_SPAWN_EGG = MaterialImpl.get(MaterialKeys.GUARDIAN_SPAWN_EGG);
 
-    Material WAXED_COPPER_LANTERN = MaterialImpl.get("waxed_copper_lantern");
+    Material PHANTOM_SPAWN_EGG = MaterialImpl.get(MaterialKeys.PHANTOM_SPAWN_EGG);
 
-    Material WAXED_EXPOSED_COPPER_LANTERN = MaterialImpl.get("waxed_exposed_copper_lantern");
+    Material SILVERFISH_SPAWN_EGG = MaterialImpl.get(MaterialKeys.SILVERFISH_SPAWN_EGG);
 
-    Material WAXED_WEATHERED_COPPER_LANTERN = MaterialImpl.get("waxed_weathered_copper_lantern");
+    Material SLIME_SPAWN_EGG = MaterialImpl.get(MaterialKeys.SLIME_SPAWN_EGG);
 
-    Material WAXED_OXIDIZED_COPPER_LANTERN = MaterialImpl.get("waxed_oxidized_copper_lantern");
+    Material WARDEN_SPAWN_EGG = MaterialImpl.get(MaterialKeys.WARDEN_SPAWN_EGG);
 
-    Material SWEET_BERRIES = MaterialImpl.get("sweet_berries");
+    Material WITCH_SPAWN_EGG = MaterialImpl.get(MaterialKeys.WITCH_SPAWN_EGG);
 
-    Material GLOW_BERRIES = MaterialImpl.get("glow_berries");
+    Material EVOKER_SPAWN_EGG = MaterialImpl.get(MaterialKeys.EVOKER_SPAWN_EGG);
 
-    Material CAMPFIRE = MaterialImpl.get("campfire");
+    Material PILLAGER_SPAWN_EGG = MaterialImpl.get(MaterialKeys.PILLAGER_SPAWN_EGG);
 
-    Material SOUL_CAMPFIRE = MaterialImpl.get("soul_campfire");
+    Material RAVAGER_SPAWN_EGG = MaterialImpl.get(MaterialKeys.RAVAGER_SPAWN_EGG);
 
-    Material SHROOMLIGHT = MaterialImpl.get("shroomlight");
+    Material VINDICATOR_SPAWN_EGG = MaterialImpl.get(MaterialKeys.VINDICATOR_SPAWN_EGG);
 
-    Material HONEYCOMB = MaterialImpl.get("honeycomb");
+    Material VEX_SPAWN_EGG = MaterialImpl.get(MaterialKeys.VEX_SPAWN_EGG);
 
-    Material BEE_NEST = MaterialImpl.get("bee_nest");
+    Material BLAZE_SPAWN_EGG = MaterialImpl.get(MaterialKeys.BLAZE_SPAWN_EGG);
 
-    Material BEEHIVE = MaterialImpl.get("beehive");
+    Material GHAST_SPAWN_EGG = MaterialImpl.get(MaterialKeys.GHAST_SPAWN_EGG);
 
-    Material HONEY_BOTTLE = MaterialImpl.get("honey_bottle");
+    Material HAPPY_GHAST_SPAWN_EGG = MaterialImpl.get(MaterialKeys.HAPPY_GHAST_SPAWN_EGG);
 
-    Material HONEYCOMB_BLOCK = MaterialImpl.get("honeycomb_block");
+    Material HOGLIN_SPAWN_EGG = MaterialImpl.get(MaterialKeys.HOGLIN_SPAWN_EGG);
 
-    Material LODESTONE = MaterialImpl.get("lodestone");
+    Material MAGMA_CUBE_SPAWN_EGG = MaterialImpl.get(MaterialKeys.MAGMA_CUBE_SPAWN_EGG);
 
-    Material CRYING_OBSIDIAN = MaterialImpl.get("crying_obsidian");
+    Material PIGLIN_SPAWN_EGG = MaterialImpl.get(MaterialKeys.PIGLIN_SPAWN_EGG);
 
-    Material BLACKSTONE = MaterialImpl.get("blackstone");
+    Material PIGLIN_BRUTE_SPAWN_EGG = MaterialImpl.get(MaterialKeys.PIGLIN_BRUTE_SPAWN_EGG);
 
-    Material BLACKSTONE_SLAB = MaterialImpl.get("blackstone_slab");
+    Material STRIDER_SPAWN_EGG = MaterialImpl.get(MaterialKeys.STRIDER_SPAWN_EGG);
 
-    Material BLACKSTONE_STAIRS = MaterialImpl.get("blackstone_stairs");
+    Material ZOGLIN_SPAWN_EGG = MaterialImpl.get(MaterialKeys.ZOGLIN_SPAWN_EGG);
 
-    Material GILDED_BLACKSTONE = MaterialImpl.get("gilded_blackstone");
+    Material ZOMBIFIED_PIGLIN_SPAWN_EGG = MaterialImpl.get(MaterialKeys.ZOMBIFIED_PIGLIN_SPAWN_EGG);
 
-    Material POLISHED_BLACKSTONE = MaterialImpl.get("polished_blackstone");
+    Material ENDER_DRAGON_SPAWN_EGG = MaterialImpl.get(MaterialKeys.ENDER_DRAGON_SPAWN_EGG);
 
-    Material POLISHED_BLACKSTONE_SLAB = MaterialImpl.get("polished_blackstone_slab");
+    Material ENDERMAN_SPAWN_EGG = MaterialImpl.get(MaterialKeys.ENDERMAN_SPAWN_EGG);
 
-    Material POLISHED_BLACKSTONE_STAIRS = MaterialImpl.get("polished_blackstone_stairs");
+    Material ENDERMITE_SPAWN_EGG = MaterialImpl.get(MaterialKeys.ENDERMITE_SPAWN_EGG);
 
-    Material CHISELED_POLISHED_BLACKSTONE = MaterialImpl.get("chiseled_polished_blackstone");
+    Material SHULKER_SPAWN_EGG = MaterialImpl.get(MaterialKeys.SHULKER_SPAWN_EGG);
 
-    Material POLISHED_BLACKSTONE_BRICKS = MaterialImpl.get("polished_blackstone_bricks");
+    Material EXPERIENCE_BOTTLE = MaterialImpl.get(MaterialKeys.EXPERIENCE_BOTTLE);
 
-    Material POLISHED_BLACKSTONE_BRICK_SLAB = MaterialImpl.get("polished_blackstone_brick_slab");
+    Material FIRE_CHARGE = MaterialImpl.get(MaterialKeys.FIRE_CHARGE);
 
-    Material POLISHED_BLACKSTONE_BRICK_STAIRS = MaterialImpl.get("polished_blackstone_brick_stairs");
+    Material WIND_CHARGE = MaterialImpl.get(MaterialKeys.WIND_CHARGE);
 
-    Material CRACKED_POLISHED_BLACKSTONE_BRICKS = MaterialImpl.get("cracked_polished_blackstone_bricks");
+    Material WRITABLE_BOOK = MaterialImpl.get(MaterialKeys.WRITABLE_BOOK);
 
-    Material RESPAWN_ANCHOR = MaterialImpl.get("respawn_anchor");
+    Material WRITTEN_BOOK = MaterialImpl.get(MaterialKeys.WRITTEN_BOOK);
 
-    Material CANDLE = MaterialImpl.get("candle");
+    Material BREEZE_ROD = MaterialImpl.get(MaterialKeys.BREEZE_ROD);
 
-    Material WHITE_CANDLE = MaterialImpl.get("white_candle");
+    Material MACE = MaterialImpl.get(MaterialKeys.MACE);
 
-    Material ORANGE_CANDLE = MaterialImpl.get("orange_candle");
+    Material ITEM_FRAME = MaterialImpl.get(MaterialKeys.ITEM_FRAME);
 
-    Material MAGENTA_CANDLE = MaterialImpl.get("magenta_candle");
+    Material GLOW_ITEM_FRAME = MaterialImpl.get(MaterialKeys.GLOW_ITEM_FRAME);
 
-    Material LIGHT_BLUE_CANDLE = MaterialImpl.get("light_blue_candle");
+    Material FLOWER_POT = MaterialImpl.get(MaterialKeys.FLOWER_POT);
 
-    Material YELLOW_CANDLE = MaterialImpl.get("yellow_candle");
+    Material CARROT = MaterialImpl.get(MaterialKeys.CARROT);
 
-    Material LIME_CANDLE = MaterialImpl.get("lime_candle");
+    Material POTATO = MaterialImpl.get(MaterialKeys.POTATO);
 
-    Material PINK_CANDLE = MaterialImpl.get("pink_candle");
+    Material BAKED_POTATO = MaterialImpl.get(MaterialKeys.BAKED_POTATO);
 
-    Material GRAY_CANDLE = MaterialImpl.get("gray_candle");
+    Material POISONOUS_POTATO = MaterialImpl.get(MaterialKeys.POISONOUS_POTATO);
 
-    Material LIGHT_GRAY_CANDLE = MaterialImpl.get("light_gray_candle");
+    Material MAP = MaterialImpl.get(MaterialKeys.MAP);
 
-    Material CYAN_CANDLE = MaterialImpl.get("cyan_candle");
+    Material GOLDEN_CARROT = MaterialImpl.get(MaterialKeys.GOLDEN_CARROT);
 
-    Material PURPLE_CANDLE = MaterialImpl.get("purple_candle");
+    Material SKELETON_SKULL = MaterialImpl.get(MaterialKeys.SKELETON_SKULL);
 
-    Material BLUE_CANDLE = MaterialImpl.get("blue_candle");
+    Material WITHER_SKELETON_SKULL = MaterialImpl.get(MaterialKeys.WITHER_SKELETON_SKULL);
 
-    Material BROWN_CANDLE = MaterialImpl.get("brown_candle");
+    Material PLAYER_HEAD = MaterialImpl.get(MaterialKeys.PLAYER_HEAD);
 
-    Material GREEN_CANDLE = MaterialImpl.get("green_candle");
+    Material ZOMBIE_HEAD = MaterialImpl.get(MaterialKeys.ZOMBIE_HEAD);
 
-    Material RED_CANDLE = MaterialImpl.get("red_candle");
+    Material CREEPER_HEAD = MaterialImpl.get(MaterialKeys.CREEPER_HEAD);
 
-    Material BLACK_CANDLE = MaterialImpl.get("black_candle");
+    Material DRAGON_HEAD = MaterialImpl.get(MaterialKeys.DRAGON_HEAD);
 
-    Material SMALL_AMETHYST_BUD = MaterialImpl.get("small_amethyst_bud");
+    Material PIGLIN_HEAD = MaterialImpl.get(MaterialKeys.PIGLIN_HEAD);
 
-    Material MEDIUM_AMETHYST_BUD = MaterialImpl.get("medium_amethyst_bud");
+    Material NETHER_STAR = MaterialImpl.get(MaterialKeys.NETHER_STAR);
 
-    Material LARGE_AMETHYST_BUD = MaterialImpl.get("large_amethyst_bud");
+    Material PUMPKIN_PIE = MaterialImpl.get(MaterialKeys.PUMPKIN_PIE);
 
-    Material AMETHYST_CLUSTER = MaterialImpl.get("amethyst_cluster");
+    Material FIREWORK_ROCKET = MaterialImpl.get(MaterialKeys.FIREWORK_ROCKET);
 
-    Material POINTED_DRIPSTONE = MaterialImpl.get("pointed_dripstone");
+    Material FIREWORK_STAR = MaterialImpl.get(MaterialKeys.FIREWORK_STAR);
 
-    Material OCHRE_FROGLIGHT = MaterialImpl.get("ochre_froglight");
+    Material ENCHANTED_BOOK = MaterialImpl.get(MaterialKeys.ENCHANTED_BOOK);
 
-    Material VERDANT_FROGLIGHT = MaterialImpl.get("verdant_froglight");
+    Material NETHER_BRICK = MaterialImpl.get(MaterialKeys.NETHER_BRICK);
 
-    Material PEARLESCENT_FROGLIGHT = MaterialImpl.get("pearlescent_froglight");
+    Material RESIN_BRICK = MaterialImpl.get(MaterialKeys.RESIN_BRICK);
 
-    Material FROGSPAWN = MaterialImpl.get("frogspawn");
+    Material PRISMARINE_SHARD = MaterialImpl.get(MaterialKeys.PRISMARINE_SHARD);
 
-    Material ECHO_SHARD = MaterialImpl.get("echo_shard");
+    Material PRISMARINE_CRYSTALS = MaterialImpl.get(MaterialKeys.PRISMARINE_CRYSTALS);
 
-    Material BRUSH = MaterialImpl.get("brush");
+    Material RABBIT = MaterialImpl.get(MaterialKeys.RABBIT);
 
-    Material NETHERITE_UPGRADE_SMITHING_TEMPLATE = MaterialImpl.get("netherite_upgrade_smithing_template");
+    Material COOKED_RABBIT = MaterialImpl.get(MaterialKeys.COOKED_RABBIT);
 
-    Material SENTRY_ARMOR_TRIM_SMITHING_TEMPLATE = MaterialImpl.get("sentry_armor_trim_smithing_template");
+    Material RABBIT_STEW = MaterialImpl.get(MaterialKeys.RABBIT_STEW);
 
-    Material DUNE_ARMOR_TRIM_SMITHING_TEMPLATE = MaterialImpl.get("dune_armor_trim_smithing_template");
+    Material RABBIT_FOOT = MaterialImpl.get(MaterialKeys.RABBIT_FOOT);
 
-    Material COAST_ARMOR_TRIM_SMITHING_TEMPLATE = MaterialImpl.get("coast_armor_trim_smithing_template");
+    Material RABBIT_HIDE = MaterialImpl.get(MaterialKeys.RABBIT_HIDE);
 
-    Material WILD_ARMOR_TRIM_SMITHING_TEMPLATE = MaterialImpl.get("wild_armor_trim_smithing_template");
+    Material ARMOR_STAND = MaterialImpl.get(MaterialKeys.ARMOR_STAND);
 
-    Material WARD_ARMOR_TRIM_SMITHING_TEMPLATE = MaterialImpl.get("ward_armor_trim_smithing_template");
+    Material COPPER_HORSE_ARMOR = MaterialImpl.get(MaterialKeys.COPPER_HORSE_ARMOR);
 
-    Material EYE_ARMOR_TRIM_SMITHING_TEMPLATE = MaterialImpl.get("eye_armor_trim_smithing_template");
+    Material IRON_HORSE_ARMOR = MaterialImpl.get(MaterialKeys.IRON_HORSE_ARMOR);
 
-    Material VEX_ARMOR_TRIM_SMITHING_TEMPLATE = MaterialImpl.get("vex_armor_trim_smithing_template");
+    Material GOLDEN_HORSE_ARMOR = MaterialImpl.get(MaterialKeys.GOLDEN_HORSE_ARMOR);
 
-    Material TIDE_ARMOR_TRIM_SMITHING_TEMPLATE = MaterialImpl.get("tide_armor_trim_smithing_template");
+    Material DIAMOND_HORSE_ARMOR = MaterialImpl.get(MaterialKeys.DIAMOND_HORSE_ARMOR);
 
-    Material SNOUT_ARMOR_TRIM_SMITHING_TEMPLATE = MaterialImpl.get("snout_armor_trim_smithing_template");
+    Material NETHERITE_HORSE_ARMOR = MaterialImpl.get(MaterialKeys.NETHERITE_HORSE_ARMOR);
 
-    Material RIB_ARMOR_TRIM_SMITHING_TEMPLATE = MaterialImpl.get("rib_armor_trim_smithing_template");
+    Material LEATHER_HORSE_ARMOR = MaterialImpl.get(MaterialKeys.LEATHER_HORSE_ARMOR);
 
-    Material SPIRE_ARMOR_TRIM_SMITHING_TEMPLATE = MaterialImpl.get("spire_armor_trim_smithing_template");
+    Material LEAD = MaterialImpl.get(MaterialKeys.LEAD);
 
-    Material WAYFINDER_ARMOR_TRIM_SMITHING_TEMPLATE = MaterialImpl.get("wayfinder_armor_trim_smithing_template");
+    Material NAME_TAG = MaterialImpl.get(MaterialKeys.NAME_TAG);
 
-    Material SHAPER_ARMOR_TRIM_SMITHING_TEMPLATE = MaterialImpl.get("shaper_armor_trim_smithing_template");
+    Material COMMAND_BLOCK_MINECART = MaterialImpl.get(MaterialKeys.COMMAND_BLOCK_MINECART);
 
-    Material SILENCE_ARMOR_TRIM_SMITHING_TEMPLATE = MaterialImpl.get("silence_armor_trim_smithing_template");
+    Material MUTTON = MaterialImpl.get(MaterialKeys.MUTTON);
 
-    Material RAISER_ARMOR_TRIM_SMITHING_TEMPLATE = MaterialImpl.get("raiser_armor_trim_smithing_template");
+    Material COOKED_MUTTON = MaterialImpl.get(MaterialKeys.COOKED_MUTTON);
 
-    Material HOST_ARMOR_TRIM_SMITHING_TEMPLATE = MaterialImpl.get("host_armor_trim_smithing_template");
+    Material WHITE_BANNER = MaterialImpl.get(MaterialKeys.WHITE_BANNER);
 
-    Material FLOW_ARMOR_TRIM_SMITHING_TEMPLATE = MaterialImpl.get("flow_armor_trim_smithing_template");
+    Material ORANGE_BANNER = MaterialImpl.get(MaterialKeys.ORANGE_BANNER);
 
-    Material BOLT_ARMOR_TRIM_SMITHING_TEMPLATE = MaterialImpl.get("bolt_armor_trim_smithing_template");
+    Material MAGENTA_BANNER = MaterialImpl.get(MaterialKeys.MAGENTA_BANNER);
 
-    Material ANGLER_POTTERY_SHERD = MaterialImpl.get("angler_pottery_sherd");
+    Material LIGHT_BLUE_BANNER = MaterialImpl.get(MaterialKeys.LIGHT_BLUE_BANNER);
 
-    Material ARCHER_POTTERY_SHERD = MaterialImpl.get("archer_pottery_sherd");
+    Material YELLOW_BANNER = MaterialImpl.get(MaterialKeys.YELLOW_BANNER);
 
-    Material ARMS_UP_POTTERY_SHERD = MaterialImpl.get("arms_up_pottery_sherd");
+    Material LIME_BANNER = MaterialImpl.get(MaterialKeys.LIME_BANNER);
 
-    Material BLADE_POTTERY_SHERD = MaterialImpl.get("blade_pottery_sherd");
+    Material PINK_BANNER = MaterialImpl.get(MaterialKeys.PINK_BANNER);
 
-    Material BREWER_POTTERY_SHERD = MaterialImpl.get("brewer_pottery_sherd");
+    Material GRAY_BANNER = MaterialImpl.get(MaterialKeys.GRAY_BANNER);
 
-    Material BURN_POTTERY_SHERD = MaterialImpl.get("burn_pottery_sherd");
+    Material LIGHT_GRAY_BANNER = MaterialImpl.get(MaterialKeys.LIGHT_GRAY_BANNER);
 
-    Material DANGER_POTTERY_SHERD = MaterialImpl.get("danger_pottery_sherd");
+    Material CYAN_BANNER = MaterialImpl.get(MaterialKeys.CYAN_BANNER);
 
-    Material EXPLORER_POTTERY_SHERD = MaterialImpl.get("explorer_pottery_sherd");
+    Material PURPLE_BANNER = MaterialImpl.get(MaterialKeys.PURPLE_BANNER);
 
-    Material FLOW_POTTERY_SHERD = MaterialImpl.get("flow_pottery_sherd");
+    Material BLUE_BANNER = MaterialImpl.get(MaterialKeys.BLUE_BANNER);
 
-    Material FRIEND_POTTERY_SHERD = MaterialImpl.get("friend_pottery_sherd");
+    Material BROWN_BANNER = MaterialImpl.get(MaterialKeys.BROWN_BANNER);
 
-    Material GUSTER_POTTERY_SHERD = MaterialImpl.get("guster_pottery_sherd");
+    Material GREEN_BANNER = MaterialImpl.get(MaterialKeys.GREEN_BANNER);
 
-    Material HEART_POTTERY_SHERD = MaterialImpl.get("heart_pottery_sherd");
+    Material RED_BANNER = MaterialImpl.get(MaterialKeys.RED_BANNER);
 
-    Material HEARTBREAK_POTTERY_SHERD = MaterialImpl.get("heartbreak_pottery_sherd");
+    Material BLACK_BANNER = MaterialImpl.get(MaterialKeys.BLACK_BANNER);
 
-    Material HOWL_POTTERY_SHERD = MaterialImpl.get("howl_pottery_sherd");
+    Material END_CRYSTAL = MaterialImpl.get(MaterialKeys.END_CRYSTAL);
 
-    Material MINER_POTTERY_SHERD = MaterialImpl.get("miner_pottery_sherd");
+    Material CHORUS_FRUIT = MaterialImpl.get(MaterialKeys.CHORUS_FRUIT);
 
-    Material MOURNER_POTTERY_SHERD = MaterialImpl.get("mourner_pottery_sherd");
+    Material POPPED_CHORUS_FRUIT = MaterialImpl.get(MaterialKeys.POPPED_CHORUS_FRUIT);
 
-    Material PLENTY_POTTERY_SHERD = MaterialImpl.get("plenty_pottery_sherd");
+    Material TORCHFLOWER_SEEDS = MaterialImpl.get(MaterialKeys.TORCHFLOWER_SEEDS);
 
-    Material PRIZE_POTTERY_SHERD = MaterialImpl.get("prize_pottery_sherd");
+    Material PITCHER_POD = MaterialImpl.get(MaterialKeys.PITCHER_POD);
 
-    Material SCRAPE_POTTERY_SHERD = MaterialImpl.get("scrape_pottery_sherd");
+    Material BEETROOT = MaterialImpl.get(MaterialKeys.BEETROOT);
 
-    Material SHEAF_POTTERY_SHERD = MaterialImpl.get("sheaf_pottery_sherd");
+    Material BEETROOT_SEEDS = MaterialImpl.get(MaterialKeys.BEETROOT_SEEDS);
 
-    Material SHELTER_POTTERY_SHERD = MaterialImpl.get("shelter_pottery_sherd");
+    Material BEETROOT_SOUP = MaterialImpl.get(MaterialKeys.BEETROOT_SOUP);
 
-    Material SKULL_POTTERY_SHERD = MaterialImpl.get("skull_pottery_sherd");
+    Material DRAGON_BREATH = MaterialImpl.get(MaterialKeys.DRAGON_BREATH);
 
-    Material SNORT_POTTERY_SHERD = MaterialImpl.get("snort_pottery_sherd");
+    Material SPLASH_POTION = MaterialImpl.get(MaterialKeys.SPLASH_POTION);
 
-    Material COPPER_GRATE = MaterialImpl.get("copper_grate");
+    Material SPECTRAL_ARROW = MaterialImpl.get(MaterialKeys.SPECTRAL_ARROW);
 
-    Material EXPOSED_COPPER_GRATE = MaterialImpl.get("exposed_copper_grate");
+    Material TIPPED_ARROW = MaterialImpl.get(MaterialKeys.TIPPED_ARROW);
 
-    Material WEATHERED_COPPER_GRATE = MaterialImpl.get("weathered_copper_grate");
+    Material LINGERING_POTION = MaterialImpl.get(MaterialKeys.LINGERING_POTION);
 
-    Material OXIDIZED_COPPER_GRATE = MaterialImpl.get("oxidized_copper_grate");
+    Material SHIELD = MaterialImpl.get(MaterialKeys.SHIELD);
 
-    Material WAXED_COPPER_GRATE = MaterialImpl.get("waxed_copper_grate");
+    Material WOODEN_SPEAR = MaterialImpl.get(MaterialKeys.WOODEN_SPEAR);
 
-    Material WAXED_EXPOSED_COPPER_GRATE = MaterialImpl.get("waxed_exposed_copper_grate");
+    Material STONE_SPEAR = MaterialImpl.get(MaterialKeys.STONE_SPEAR);
 
-    Material WAXED_WEATHERED_COPPER_GRATE = MaterialImpl.get("waxed_weathered_copper_grate");
+    Material COPPER_SPEAR = MaterialImpl.get(MaterialKeys.COPPER_SPEAR);
 
-    Material WAXED_OXIDIZED_COPPER_GRATE = MaterialImpl.get("waxed_oxidized_copper_grate");
+    Material IRON_SPEAR = MaterialImpl.get(MaterialKeys.IRON_SPEAR);
 
-    Material COPPER_BULB = MaterialImpl.get("copper_bulb");
+    Material GOLDEN_SPEAR = MaterialImpl.get(MaterialKeys.GOLDEN_SPEAR);
 
-    Material EXPOSED_COPPER_BULB = MaterialImpl.get("exposed_copper_bulb");
+    Material DIAMOND_SPEAR = MaterialImpl.get(MaterialKeys.DIAMOND_SPEAR);
 
-    Material WEATHERED_COPPER_BULB = MaterialImpl.get("weathered_copper_bulb");
+    Material NETHERITE_SPEAR = MaterialImpl.get(MaterialKeys.NETHERITE_SPEAR);
 
-    Material OXIDIZED_COPPER_BULB = MaterialImpl.get("oxidized_copper_bulb");
+    Material TOTEM_OF_UNDYING = MaterialImpl.get(MaterialKeys.TOTEM_OF_UNDYING);
 
-    Material WAXED_COPPER_BULB = MaterialImpl.get("waxed_copper_bulb");
+    Material SHULKER_SHELL = MaterialImpl.get(MaterialKeys.SHULKER_SHELL);
 
-    Material WAXED_EXPOSED_COPPER_BULB = MaterialImpl.get("waxed_exposed_copper_bulb");
+    Material IRON_NUGGET = MaterialImpl.get(MaterialKeys.IRON_NUGGET);
 
-    Material WAXED_WEATHERED_COPPER_BULB = MaterialImpl.get("waxed_weathered_copper_bulb");
+    Material COPPER_NUGGET = MaterialImpl.get(MaterialKeys.COPPER_NUGGET);
 
-    Material WAXED_OXIDIZED_COPPER_BULB = MaterialImpl.get("waxed_oxidized_copper_bulb");
+    Material KNOWLEDGE_BOOK = MaterialImpl.get(MaterialKeys.KNOWLEDGE_BOOK);
 
-    Material COPPER_CHEST = MaterialImpl.get("copper_chest");
+    Material DEBUG_STICK = MaterialImpl.get(MaterialKeys.DEBUG_STICK);
 
-    Material EXPOSED_COPPER_CHEST = MaterialImpl.get("exposed_copper_chest");
+    Material MUSIC_DISC_13 = MaterialImpl.get(MaterialKeys.MUSIC_DISC_13);
 
-    Material WEATHERED_COPPER_CHEST = MaterialImpl.get("weathered_copper_chest");
+    Material MUSIC_DISC_CAT = MaterialImpl.get(MaterialKeys.MUSIC_DISC_CAT);
 
-    Material OXIDIZED_COPPER_CHEST = MaterialImpl.get("oxidized_copper_chest");
+    Material MUSIC_DISC_BLOCKS = MaterialImpl.get(MaterialKeys.MUSIC_DISC_BLOCKS);
 
-    Material WAXED_COPPER_CHEST = MaterialImpl.get("waxed_copper_chest");
+    Material MUSIC_DISC_BOUNCE = MaterialImpl.get(MaterialKeys.MUSIC_DISC_BOUNCE);
 
-    Material WAXED_EXPOSED_COPPER_CHEST = MaterialImpl.get("waxed_exposed_copper_chest");
+    Material MUSIC_DISC_CHIRP = MaterialImpl.get(MaterialKeys.MUSIC_DISC_CHIRP);
 
-    Material WAXED_WEATHERED_COPPER_CHEST = MaterialImpl.get("waxed_weathered_copper_chest");
+    Material MUSIC_DISC_CREATOR = MaterialImpl.get(MaterialKeys.MUSIC_DISC_CREATOR);
 
-    Material WAXED_OXIDIZED_COPPER_CHEST = MaterialImpl.get("waxed_oxidized_copper_chest");
+    Material MUSIC_DISC_CREATOR_MUSIC_BOX = MaterialImpl.get(MaterialKeys.MUSIC_DISC_CREATOR_MUSIC_BOX);
 
-    Material COPPER_GOLEM_STATUE = MaterialImpl.get("copper_golem_statue");
+    Material MUSIC_DISC_FAR = MaterialImpl.get(MaterialKeys.MUSIC_DISC_FAR);
 
-    Material EXPOSED_COPPER_GOLEM_STATUE = MaterialImpl.get("exposed_copper_golem_statue");
+    Material MUSIC_DISC_FLURRY = MaterialImpl.get(MaterialKeys.MUSIC_DISC_FLURRY);
 
-    Material WEATHERED_COPPER_GOLEM_STATUE = MaterialImpl.get("weathered_copper_golem_statue");
+    Material MUSIC_DISC_LAVA_CHICKEN = MaterialImpl.get(MaterialKeys.MUSIC_DISC_LAVA_CHICKEN);
 
-    Material OXIDIZED_COPPER_GOLEM_STATUE = MaterialImpl.get("oxidized_copper_golem_statue");
+    Material MUSIC_DISC_MALL = MaterialImpl.get(MaterialKeys.MUSIC_DISC_MALL);
 
-    Material WAXED_COPPER_GOLEM_STATUE = MaterialImpl.get("waxed_copper_golem_statue");
+    Material MUSIC_DISC_MELLOHI = MaterialImpl.get(MaterialKeys.MUSIC_DISC_MELLOHI);
 
-    Material WAXED_EXPOSED_COPPER_GOLEM_STATUE = MaterialImpl.get("waxed_exposed_copper_golem_statue");
+    Material MUSIC_DISC_STAL = MaterialImpl.get(MaterialKeys.MUSIC_DISC_STAL);
 
-    Material WAXED_WEATHERED_COPPER_GOLEM_STATUE = MaterialImpl.get("waxed_weathered_copper_golem_statue");
+    Material MUSIC_DISC_STRAD = MaterialImpl.get(MaterialKeys.MUSIC_DISC_STRAD);
 
-    Material WAXED_OXIDIZED_COPPER_GOLEM_STATUE = MaterialImpl.get("waxed_oxidized_copper_golem_statue");
+    Material MUSIC_DISC_WARD = MaterialImpl.get(MaterialKeys.MUSIC_DISC_WARD);
 
-    Material TRIAL_SPAWNER = MaterialImpl.get("trial_spawner");
+    Material MUSIC_DISC_11 = MaterialImpl.get(MaterialKeys.MUSIC_DISC_11);
 
-    Material TRIAL_KEY = MaterialImpl.get("trial_key");
+    Material MUSIC_DISC_WAIT = MaterialImpl.get(MaterialKeys.MUSIC_DISC_WAIT);
 
-    Material OMINOUS_TRIAL_KEY = MaterialImpl.get("ominous_trial_key");
+    Material MUSIC_DISC_OTHERSIDE = MaterialImpl.get(MaterialKeys.MUSIC_DISC_OTHERSIDE);
 
-    Material VAULT = MaterialImpl.get("vault");
+    Material MUSIC_DISC_RELIC = MaterialImpl.get(MaterialKeys.MUSIC_DISC_RELIC);
 
-    Material OMINOUS_BOTTLE = MaterialImpl.get("ominous_bottle");
+    Material MUSIC_DISC_5 = MaterialImpl.get(MaterialKeys.MUSIC_DISC_5);
+
+    Material MUSIC_DISC_PIGSTEP = MaterialImpl.get(MaterialKeys.MUSIC_DISC_PIGSTEP);
+
+    Material MUSIC_DISC_PRECIPICE = MaterialImpl.get(MaterialKeys.MUSIC_DISC_PRECIPICE);
+
+    Material MUSIC_DISC_TEARS = MaterialImpl.get(MaterialKeys.MUSIC_DISC_TEARS);
+
+    Material DISC_FRAGMENT_5 = MaterialImpl.get(MaterialKeys.DISC_FRAGMENT_5);
+
+    Material TRIDENT = MaterialImpl.get(MaterialKeys.TRIDENT);
+
+    Material NAUTILUS_SHELL = MaterialImpl.get(MaterialKeys.NAUTILUS_SHELL);
+
+    Material IRON_NAUTILUS_ARMOR = MaterialImpl.get(MaterialKeys.IRON_NAUTILUS_ARMOR);
+
+    Material GOLDEN_NAUTILUS_ARMOR = MaterialImpl.get(MaterialKeys.GOLDEN_NAUTILUS_ARMOR);
+
+    Material DIAMOND_NAUTILUS_ARMOR = MaterialImpl.get(MaterialKeys.DIAMOND_NAUTILUS_ARMOR);
+
+    Material NETHERITE_NAUTILUS_ARMOR = MaterialImpl.get(MaterialKeys.NETHERITE_NAUTILUS_ARMOR);
+
+    Material COPPER_NAUTILUS_ARMOR = MaterialImpl.get(MaterialKeys.COPPER_NAUTILUS_ARMOR);
+
+    Material HEART_OF_THE_SEA = MaterialImpl.get(MaterialKeys.HEART_OF_THE_SEA);
+
+    Material CROSSBOW = MaterialImpl.get(MaterialKeys.CROSSBOW);
+
+    Material SUSPICIOUS_STEW = MaterialImpl.get(MaterialKeys.SUSPICIOUS_STEW);
+
+    Material LOOM = MaterialImpl.get(MaterialKeys.LOOM);
+
+    Material FLOWER_BANNER_PATTERN = MaterialImpl.get(MaterialKeys.FLOWER_BANNER_PATTERN);
+
+    Material CREEPER_BANNER_PATTERN = MaterialImpl.get(MaterialKeys.CREEPER_BANNER_PATTERN);
+
+    Material SKULL_BANNER_PATTERN = MaterialImpl.get(MaterialKeys.SKULL_BANNER_PATTERN);
+
+    Material MOJANG_BANNER_PATTERN = MaterialImpl.get(MaterialKeys.MOJANG_BANNER_PATTERN);
+
+    Material GLOBE_BANNER_PATTERN = MaterialImpl.get(MaterialKeys.GLOBE_BANNER_PATTERN);
+
+    Material PIGLIN_BANNER_PATTERN = MaterialImpl.get(MaterialKeys.PIGLIN_BANNER_PATTERN);
+
+    Material FLOW_BANNER_PATTERN = MaterialImpl.get(MaterialKeys.FLOW_BANNER_PATTERN);
+
+    Material GUSTER_BANNER_PATTERN = MaterialImpl.get(MaterialKeys.GUSTER_BANNER_PATTERN);
+
+    Material FIELD_MASONED_BANNER_PATTERN = MaterialImpl.get(MaterialKeys.FIELD_MASONED_BANNER_PATTERN);
+
+    Material BORDURE_INDENTED_BANNER_PATTERN = MaterialImpl.get(MaterialKeys.BORDURE_INDENTED_BANNER_PATTERN);
+
+    Material GOAT_HORN = MaterialImpl.get(MaterialKeys.GOAT_HORN);
+
+    Material COMPOSTER = MaterialImpl.get(MaterialKeys.COMPOSTER);
+
+    Material BARREL = MaterialImpl.get(MaterialKeys.BARREL);
+
+    Material SMOKER = MaterialImpl.get(MaterialKeys.SMOKER);
+
+    Material BLAST_FURNACE = MaterialImpl.get(MaterialKeys.BLAST_FURNACE);
+
+    Material CARTOGRAPHY_TABLE = MaterialImpl.get(MaterialKeys.CARTOGRAPHY_TABLE);
+
+    Material FLETCHING_TABLE = MaterialImpl.get(MaterialKeys.FLETCHING_TABLE);
+
+    Material GRINDSTONE = MaterialImpl.get(MaterialKeys.GRINDSTONE);
+
+    Material SMITHING_TABLE = MaterialImpl.get(MaterialKeys.SMITHING_TABLE);
+
+    Material STONECUTTER = MaterialImpl.get(MaterialKeys.STONECUTTER);
+
+    Material BELL = MaterialImpl.get(MaterialKeys.BELL);
+
+    Material LANTERN = MaterialImpl.get(MaterialKeys.LANTERN);
+
+    Material SOUL_LANTERN = MaterialImpl.get(MaterialKeys.SOUL_LANTERN);
+
+    Material COPPER_LANTERN = MaterialImpl.get(MaterialKeys.COPPER_LANTERN);
+
+    Material EXPOSED_COPPER_LANTERN = MaterialImpl.get(MaterialKeys.EXPOSED_COPPER_LANTERN);
+
+    Material WEATHERED_COPPER_LANTERN = MaterialImpl.get(MaterialKeys.WEATHERED_COPPER_LANTERN);
+
+    Material OXIDIZED_COPPER_LANTERN = MaterialImpl.get(MaterialKeys.OXIDIZED_COPPER_LANTERN);
+
+    Material WAXED_COPPER_LANTERN = MaterialImpl.get(MaterialKeys.WAXED_COPPER_LANTERN);
+
+    Material WAXED_EXPOSED_COPPER_LANTERN = MaterialImpl.get(MaterialKeys.WAXED_EXPOSED_COPPER_LANTERN);
+
+    Material WAXED_WEATHERED_COPPER_LANTERN = MaterialImpl.get(MaterialKeys.WAXED_WEATHERED_COPPER_LANTERN);
+
+    Material WAXED_OXIDIZED_COPPER_LANTERN = MaterialImpl.get(MaterialKeys.WAXED_OXIDIZED_COPPER_LANTERN);
+
+    Material SWEET_BERRIES = MaterialImpl.get(MaterialKeys.SWEET_BERRIES);
+
+    Material GLOW_BERRIES = MaterialImpl.get(MaterialKeys.GLOW_BERRIES);
+
+    Material CAMPFIRE = MaterialImpl.get(MaterialKeys.CAMPFIRE);
+
+    Material SOUL_CAMPFIRE = MaterialImpl.get(MaterialKeys.SOUL_CAMPFIRE);
+
+    Material SHROOMLIGHT = MaterialImpl.get(MaterialKeys.SHROOMLIGHT);
+
+    Material HONEYCOMB = MaterialImpl.get(MaterialKeys.HONEYCOMB);
+
+    Material BEE_NEST = MaterialImpl.get(MaterialKeys.BEE_NEST);
+
+    Material BEEHIVE = MaterialImpl.get(MaterialKeys.BEEHIVE);
+
+    Material HONEY_BOTTLE = MaterialImpl.get(MaterialKeys.HONEY_BOTTLE);
+
+    Material HONEYCOMB_BLOCK = MaterialImpl.get(MaterialKeys.HONEYCOMB_BLOCK);
+
+    Material LODESTONE = MaterialImpl.get(MaterialKeys.LODESTONE);
+
+    Material CRYING_OBSIDIAN = MaterialImpl.get(MaterialKeys.CRYING_OBSIDIAN);
+
+    Material BLACKSTONE = MaterialImpl.get(MaterialKeys.BLACKSTONE);
+
+    Material BLACKSTONE_SLAB = MaterialImpl.get(MaterialKeys.BLACKSTONE_SLAB);
+
+    Material BLACKSTONE_STAIRS = MaterialImpl.get(MaterialKeys.BLACKSTONE_STAIRS);
+
+    Material GILDED_BLACKSTONE = MaterialImpl.get(MaterialKeys.GILDED_BLACKSTONE);
+
+    Material POLISHED_BLACKSTONE = MaterialImpl.get(MaterialKeys.POLISHED_BLACKSTONE);
+
+    Material POLISHED_BLACKSTONE_SLAB = MaterialImpl.get(MaterialKeys.POLISHED_BLACKSTONE_SLAB);
+
+    Material POLISHED_BLACKSTONE_STAIRS = MaterialImpl.get(MaterialKeys.POLISHED_BLACKSTONE_STAIRS);
+
+    Material CHISELED_POLISHED_BLACKSTONE = MaterialImpl.get(MaterialKeys.CHISELED_POLISHED_BLACKSTONE);
+
+    Material POLISHED_BLACKSTONE_BRICKS = MaterialImpl.get(MaterialKeys.POLISHED_BLACKSTONE_BRICKS);
+
+    Material POLISHED_BLACKSTONE_BRICK_SLAB = MaterialImpl.get(MaterialKeys.POLISHED_BLACKSTONE_BRICK_SLAB);
+
+    Material POLISHED_BLACKSTONE_BRICK_STAIRS = MaterialImpl.get(MaterialKeys.POLISHED_BLACKSTONE_BRICK_STAIRS);
+
+    Material CRACKED_POLISHED_BLACKSTONE_BRICKS = MaterialImpl.get(MaterialKeys.CRACKED_POLISHED_BLACKSTONE_BRICKS);
+
+    Material RESPAWN_ANCHOR = MaterialImpl.get(MaterialKeys.RESPAWN_ANCHOR);
+
+    Material CANDLE = MaterialImpl.get(MaterialKeys.CANDLE);
+
+    Material WHITE_CANDLE = MaterialImpl.get(MaterialKeys.WHITE_CANDLE);
+
+    Material ORANGE_CANDLE = MaterialImpl.get(MaterialKeys.ORANGE_CANDLE);
+
+    Material MAGENTA_CANDLE = MaterialImpl.get(MaterialKeys.MAGENTA_CANDLE);
+
+    Material LIGHT_BLUE_CANDLE = MaterialImpl.get(MaterialKeys.LIGHT_BLUE_CANDLE);
+
+    Material YELLOW_CANDLE = MaterialImpl.get(MaterialKeys.YELLOW_CANDLE);
+
+    Material LIME_CANDLE = MaterialImpl.get(MaterialKeys.LIME_CANDLE);
+
+    Material PINK_CANDLE = MaterialImpl.get(MaterialKeys.PINK_CANDLE);
+
+    Material GRAY_CANDLE = MaterialImpl.get(MaterialKeys.GRAY_CANDLE);
+
+    Material LIGHT_GRAY_CANDLE = MaterialImpl.get(MaterialKeys.LIGHT_GRAY_CANDLE);
+
+    Material CYAN_CANDLE = MaterialImpl.get(MaterialKeys.CYAN_CANDLE);
+
+    Material PURPLE_CANDLE = MaterialImpl.get(MaterialKeys.PURPLE_CANDLE);
+
+    Material BLUE_CANDLE = MaterialImpl.get(MaterialKeys.BLUE_CANDLE);
+
+    Material BROWN_CANDLE = MaterialImpl.get(MaterialKeys.BROWN_CANDLE);
+
+    Material GREEN_CANDLE = MaterialImpl.get(MaterialKeys.GREEN_CANDLE);
+
+    Material RED_CANDLE = MaterialImpl.get(MaterialKeys.RED_CANDLE);
+
+    Material BLACK_CANDLE = MaterialImpl.get(MaterialKeys.BLACK_CANDLE);
+
+    Material SMALL_AMETHYST_BUD = MaterialImpl.get(MaterialKeys.SMALL_AMETHYST_BUD);
+
+    Material MEDIUM_AMETHYST_BUD = MaterialImpl.get(MaterialKeys.MEDIUM_AMETHYST_BUD);
+
+    Material LARGE_AMETHYST_BUD = MaterialImpl.get(MaterialKeys.LARGE_AMETHYST_BUD);
+
+    Material AMETHYST_CLUSTER = MaterialImpl.get(MaterialKeys.AMETHYST_CLUSTER);
+
+    Material ICE_CRYSTAL = MaterialImpl.get(MaterialKeys.ICE_CRYSTAL);
+
+    Material ICICLE = MaterialImpl.get(MaterialKeys.ICICLE);
+
+    Material POINTED_DRIPSTONE = MaterialImpl.get(MaterialKeys.POINTED_DRIPSTONE);
+
+    Material SULFUR_SPIKE = MaterialImpl.get(MaterialKeys.SULFUR_SPIKE);
+
+    Material OCHRE_FROGLIGHT = MaterialImpl.get(MaterialKeys.OCHRE_FROGLIGHT);
+
+    Material VERDANT_FROGLIGHT = MaterialImpl.get(MaterialKeys.VERDANT_FROGLIGHT);
+
+    Material PEARLESCENT_FROGLIGHT = MaterialImpl.get(MaterialKeys.PEARLESCENT_FROGLIGHT);
+
+    Material FROGSPAWN = MaterialImpl.get(MaterialKeys.FROGSPAWN);
+
+    Material ECHO_SHARD = MaterialImpl.get(MaterialKeys.ECHO_SHARD);
+
+    Material BRUSH = MaterialImpl.get(MaterialKeys.BRUSH);
+
+    Material NETHERITE_UPGRADE_SMITHING_TEMPLATE = MaterialImpl.get(MaterialKeys.NETHERITE_UPGRADE_SMITHING_TEMPLATE);
+
+    Material SENTRY_ARMOR_TRIM_SMITHING_TEMPLATE = MaterialImpl.get(MaterialKeys.SENTRY_ARMOR_TRIM_SMITHING_TEMPLATE);
+
+    Material DUNE_ARMOR_TRIM_SMITHING_TEMPLATE = MaterialImpl.get(MaterialKeys.DUNE_ARMOR_TRIM_SMITHING_TEMPLATE);
+
+    Material COAST_ARMOR_TRIM_SMITHING_TEMPLATE = MaterialImpl.get(MaterialKeys.COAST_ARMOR_TRIM_SMITHING_TEMPLATE);
+
+    Material WILD_ARMOR_TRIM_SMITHING_TEMPLATE = MaterialImpl.get(MaterialKeys.WILD_ARMOR_TRIM_SMITHING_TEMPLATE);
+
+    Material WARD_ARMOR_TRIM_SMITHING_TEMPLATE = MaterialImpl.get(MaterialKeys.WARD_ARMOR_TRIM_SMITHING_TEMPLATE);
+
+    Material EYE_ARMOR_TRIM_SMITHING_TEMPLATE = MaterialImpl.get(MaterialKeys.EYE_ARMOR_TRIM_SMITHING_TEMPLATE);
+
+    Material VEX_ARMOR_TRIM_SMITHING_TEMPLATE = MaterialImpl.get(MaterialKeys.VEX_ARMOR_TRIM_SMITHING_TEMPLATE);
+
+    Material TIDE_ARMOR_TRIM_SMITHING_TEMPLATE = MaterialImpl.get(MaterialKeys.TIDE_ARMOR_TRIM_SMITHING_TEMPLATE);
+
+    Material SNOUT_ARMOR_TRIM_SMITHING_TEMPLATE = MaterialImpl.get(MaterialKeys.SNOUT_ARMOR_TRIM_SMITHING_TEMPLATE);
+
+    Material RIB_ARMOR_TRIM_SMITHING_TEMPLATE = MaterialImpl.get(MaterialKeys.RIB_ARMOR_TRIM_SMITHING_TEMPLATE);
+
+    Material SPIRE_ARMOR_TRIM_SMITHING_TEMPLATE = MaterialImpl.get(MaterialKeys.SPIRE_ARMOR_TRIM_SMITHING_TEMPLATE);
+
+    Material WAYFINDER_ARMOR_TRIM_SMITHING_TEMPLATE = MaterialImpl.get(MaterialKeys.WAYFINDER_ARMOR_TRIM_SMITHING_TEMPLATE);
+
+    Material SHAPER_ARMOR_TRIM_SMITHING_TEMPLATE = MaterialImpl.get(MaterialKeys.SHAPER_ARMOR_TRIM_SMITHING_TEMPLATE);
+
+    Material SILENCE_ARMOR_TRIM_SMITHING_TEMPLATE = MaterialImpl.get(MaterialKeys.SILENCE_ARMOR_TRIM_SMITHING_TEMPLATE);
+
+    Material RAISER_ARMOR_TRIM_SMITHING_TEMPLATE = MaterialImpl.get(MaterialKeys.RAISER_ARMOR_TRIM_SMITHING_TEMPLATE);
+
+    Material HOST_ARMOR_TRIM_SMITHING_TEMPLATE = MaterialImpl.get(MaterialKeys.HOST_ARMOR_TRIM_SMITHING_TEMPLATE);
+
+    Material FLOW_ARMOR_TRIM_SMITHING_TEMPLATE = MaterialImpl.get(MaterialKeys.FLOW_ARMOR_TRIM_SMITHING_TEMPLATE);
+
+    Material BOLT_ARMOR_TRIM_SMITHING_TEMPLATE = MaterialImpl.get(MaterialKeys.BOLT_ARMOR_TRIM_SMITHING_TEMPLATE);
+
+    Material ANGLER_POTTERY_SHERD = MaterialImpl.get(MaterialKeys.ANGLER_POTTERY_SHERD);
+
+    Material ARCHER_POTTERY_SHERD = MaterialImpl.get(MaterialKeys.ARCHER_POTTERY_SHERD);
+
+    Material ARMS_UP_POTTERY_SHERD = MaterialImpl.get(MaterialKeys.ARMS_UP_POTTERY_SHERD);
+
+    Material BLADE_POTTERY_SHERD = MaterialImpl.get(MaterialKeys.BLADE_POTTERY_SHERD);
+
+    Material BREWER_POTTERY_SHERD = MaterialImpl.get(MaterialKeys.BREWER_POTTERY_SHERD);
+
+    Material BURN_POTTERY_SHERD = MaterialImpl.get(MaterialKeys.BURN_POTTERY_SHERD);
+
+    Material DANGER_POTTERY_SHERD = MaterialImpl.get(MaterialKeys.DANGER_POTTERY_SHERD);
+
+    Material EXPLORER_POTTERY_SHERD = MaterialImpl.get(MaterialKeys.EXPLORER_POTTERY_SHERD);
+
+    Material FLOW_POTTERY_SHERD = MaterialImpl.get(MaterialKeys.FLOW_POTTERY_SHERD);
+
+    Material FRIEND_POTTERY_SHERD = MaterialImpl.get(MaterialKeys.FRIEND_POTTERY_SHERD);
+
+    Material GUSTER_POTTERY_SHERD = MaterialImpl.get(MaterialKeys.GUSTER_POTTERY_SHERD);
+
+    Material HEART_POTTERY_SHERD = MaterialImpl.get(MaterialKeys.HEART_POTTERY_SHERD);
+
+    Material HEARTBREAK_POTTERY_SHERD = MaterialImpl.get(MaterialKeys.HEARTBREAK_POTTERY_SHERD);
+
+    Material HOWL_POTTERY_SHERD = MaterialImpl.get(MaterialKeys.HOWL_POTTERY_SHERD);
+
+    Material MINER_POTTERY_SHERD = MaterialImpl.get(MaterialKeys.MINER_POTTERY_SHERD);
+
+    Material MOURNER_POTTERY_SHERD = MaterialImpl.get(MaterialKeys.MOURNER_POTTERY_SHERD);
+
+    Material PLENTY_POTTERY_SHERD = MaterialImpl.get(MaterialKeys.PLENTY_POTTERY_SHERD);
+
+    Material PRIZE_POTTERY_SHERD = MaterialImpl.get(MaterialKeys.PRIZE_POTTERY_SHERD);
+
+    Material SCRAPE_POTTERY_SHERD = MaterialImpl.get(MaterialKeys.SCRAPE_POTTERY_SHERD);
+
+    Material SHEAF_POTTERY_SHERD = MaterialImpl.get(MaterialKeys.SHEAF_POTTERY_SHERD);
+
+    Material SHELTER_POTTERY_SHERD = MaterialImpl.get(MaterialKeys.SHELTER_POTTERY_SHERD);
+
+    Material SKULL_POTTERY_SHERD = MaterialImpl.get(MaterialKeys.SKULL_POTTERY_SHERD);
+
+    Material SNORT_POTTERY_SHERD = MaterialImpl.get(MaterialKeys.SNORT_POTTERY_SHERD);
+
+    Material COPPER_GRATE = MaterialImpl.get(MaterialKeys.COPPER_GRATE);
+
+    Material EXPOSED_COPPER_GRATE = MaterialImpl.get(MaterialKeys.EXPOSED_COPPER_GRATE);
+
+    Material WEATHERED_COPPER_GRATE = MaterialImpl.get(MaterialKeys.WEATHERED_COPPER_GRATE);
+
+    Material OXIDIZED_COPPER_GRATE = MaterialImpl.get(MaterialKeys.OXIDIZED_COPPER_GRATE);
+
+    Material WAXED_COPPER_GRATE = MaterialImpl.get(MaterialKeys.WAXED_COPPER_GRATE);
+
+    Material WAXED_EXPOSED_COPPER_GRATE = MaterialImpl.get(MaterialKeys.WAXED_EXPOSED_COPPER_GRATE);
+
+    Material WAXED_WEATHERED_COPPER_GRATE = MaterialImpl.get(MaterialKeys.WAXED_WEATHERED_COPPER_GRATE);
+
+    Material WAXED_OXIDIZED_COPPER_GRATE = MaterialImpl.get(MaterialKeys.WAXED_OXIDIZED_COPPER_GRATE);
+
+    Material COPPER_BULB = MaterialImpl.get(MaterialKeys.COPPER_BULB);
+
+    Material EXPOSED_COPPER_BULB = MaterialImpl.get(MaterialKeys.EXPOSED_COPPER_BULB);
+
+    Material WEATHERED_COPPER_BULB = MaterialImpl.get(MaterialKeys.WEATHERED_COPPER_BULB);
+
+    Material OXIDIZED_COPPER_BULB = MaterialImpl.get(MaterialKeys.OXIDIZED_COPPER_BULB);
+
+    Material WAXED_COPPER_BULB = MaterialImpl.get(MaterialKeys.WAXED_COPPER_BULB);
+
+    Material WAXED_EXPOSED_COPPER_BULB = MaterialImpl.get(MaterialKeys.WAXED_EXPOSED_COPPER_BULB);
+
+    Material WAXED_WEATHERED_COPPER_BULB = MaterialImpl.get(MaterialKeys.WAXED_WEATHERED_COPPER_BULB);
+
+    Material WAXED_OXIDIZED_COPPER_BULB = MaterialImpl.get(MaterialKeys.WAXED_OXIDIZED_COPPER_BULB);
+
+    Material COPPER_CHEST = MaterialImpl.get(MaterialKeys.COPPER_CHEST);
+
+    Material EXPOSED_COPPER_CHEST = MaterialImpl.get(MaterialKeys.EXPOSED_COPPER_CHEST);
+
+    Material WEATHERED_COPPER_CHEST = MaterialImpl.get(MaterialKeys.WEATHERED_COPPER_CHEST);
+
+    Material OXIDIZED_COPPER_CHEST = MaterialImpl.get(MaterialKeys.OXIDIZED_COPPER_CHEST);
+
+    Material WAXED_COPPER_CHEST = MaterialImpl.get(MaterialKeys.WAXED_COPPER_CHEST);
+
+    Material WAXED_EXPOSED_COPPER_CHEST = MaterialImpl.get(MaterialKeys.WAXED_EXPOSED_COPPER_CHEST);
+
+    Material WAXED_WEATHERED_COPPER_CHEST = MaterialImpl.get(MaterialKeys.WAXED_WEATHERED_COPPER_CHEST);
+
+    Material WAXED_OXIDIZED_COPPER_CHEST = MaterialImpl.get(MaterialKeys.WAXED_OXIDIZED_COPPER_CHEST);
+
+    Material COPPER_GOLEM_STATUE = MaterialImpl.get(MaterialKeys.COPPER_GOLEM_STATUE);
+
+    Material EXPOSED_COPPER_GOLEM_STATUE = MaterialImpl.get(MaterialKeys.EXPOSED_COPPER_GOLEM_STATUE);
+
+    Material WEATHERED_COPPER_GOLEM_STATUE = MaterialImpl.get(MaterialKeys.WEATHERED_COPPER_GOLEM_STATUE);
+
+    Material OXIDIZED_COPPER_GOLEM_STATUE = MaterialImpl.get(MaterialKeys.OXIDIZED_COPPER_GOLEM_STATUE);
+
+    Material WAXED_COPPER_GOLEM_STATUE = MaterialImpl.get(MaterialKeys.WAXED_COPPER_GOLEM_STATUE);
+
+    Material WAXED_EXPOSED_COPPER_GOLEM_STATUE = MaterialImpl.get(MaterialKeys.WAXED_EXPOSED_COPPER_GOLEM_STATUE);
+
+    Material WAXED_WEATHERED_COPPER_GOLEM_STATUE = MaterialImpl.get(MaterialKeys.WAXED_WEATHERED_COPPER_GOLEM_STATUE);
+
+    Material WAXED_OXIDIZED_COPPER_GOLEM_STATUE = MaterialImpl.get(MaterialKeys.WAXED_OXIDIZED_COPPER_GOLEM_STATUE);
+
+    Material TRIAL_SPAWNER = MaterialImpl.get(MaterialKeys.TRIAL_SPAWNER);
+
+    Material TRIAL_KEY = MaterialImpl.get(MaterialKeys.TRIAL_KEY);
+
+    Material OMINOUS_TRIAL_KEY = MaterialImpl.get(MaterialKeys.OMINOUS_TRIAL_KEY);
+
+    Material VAULT = MaterialImpl.get(MaterialKeys.VAULT);
+
+    Material OMINOUS_BOTTLE = MaterialImpl.get(MaterialKeys.OMINOUS_BOTTLE);
 }
