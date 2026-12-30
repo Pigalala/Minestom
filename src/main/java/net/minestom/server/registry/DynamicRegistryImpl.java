@@ -46,12 +46,8 @@ final class DynamicRegistryImpl<T> implements DynamicRegistry<T> {
     private volatile @Nullable Registries registries = null;
     private final CachedPacket vanillaRegistryDataPacket = new CachedPacket(() -> createRegistryDataPacket(registries, true));
 
-    private final List<T> idToValue;
-    private final List<RegistryKey<T>> idToKey;
-    private final Map<RegistryKey<T>, Integer> keyToId;
-    private final Map<Key, T> keyToValue;
-    private final Map<T, RegistryKey<T>> valueToKey;
-    private final List<DataPack> packById;
+    // Writers replace this as a whole under the lock, so readers never need it.
+    private volatile Entries<T> entries;
 
     private final Map<TagKey<T>, RegistryTag<T>> tags;
 
@@ -62,12 +58,8 @@ final class DynamicRegistryImpl<T> implements DynamicRegistry<T> {
         this.key = key;
         this.codec = codec;
         // Expect stale data possibilities with unsafe ops.
-        this.idToValue = new ArrayList<>();
-        this.idToKey = new ArrayList<>();
-        this.keyToId = new HashMap<>();
-        this.keyToValue = new HashMap<>();
-        this.valueToKey = new HashMap<>();
-        this.packById = new ArrayList<>();
+        this.entries = new Entries<>(new ArrayList<>(), new ArrayList<>(), new HashMap<>(),
+                new HashMap<>(), new HashMap<>(), new ArrayList<>());
         // Tags are always mutable across the lock.
         this.tags = new ConcurrentHashMap<>();
     }
@@ -79,12 +71,7 @@ final class DynamicRegistryImpl<T> implements DynamicRegistry<T> {
                         List<DataPack> packById, Map<TagKey<T>, RegistryTag<T>> tags) {
         this.key = key;
         this.codec = codec;
-        this.idToValue = idToValue;
-        this.idToKey = idToKey;
-        this.keyToId = keyToId;
-        this.keyToValue = keyToValue;
-        this.valueToKey = valueToKey;
-        this.packById = packById;
+        this.entries = new Entries<>(idToValue, idToKey, keyToId, keyToValue, valueToKey, packById);
         this.tags = tags;
     }
 
@@ -99,6 +86,7 @@ final class DynamicRegistryImpl<T> implements DynamicRegistry<T> {
 
     @Override
     public @Nullable T get(int id) {
+        final List<T> idToValue = entries.idToValue;
         if (id < 0 || id >= idToValue.size())
             return null;
         return idToValue.get(id);
@@ -106,11 +94,12 @@ final class DynamicRegistryImpl<T> implements DynamicRegistry<T> {
 
     @Override
     public @Nullable T get(Key key) {
-        return keyToValue.get(key);
+        return entries.keyToValue.get(key);
     }
 
     @Override
     public @Nullable RegistryKey<T> getKey(int id) {
+        final List<RegistryKey<T>> idToKey = entries.idToKey;
         if (id < 0 || id >= idToKey.size())
             return null;
         return idToKey.get(id);
@@ -118,19 +107,19 @@ final class DynamicRegistryImpl<T> implements DynamicRegistry<T> {
 
     @Override
     public @Nullable RegistryKey<T> getKey(T value) {
-        return valueToKey.get(value);
+        return entries.valueToKey.get(value);
     }
 
     @Override
     public @Nullable RegistryKey<T> getKey(Key key) {
-        if (!keyToValue.containsKey(key))
+        if (!entries.keyToValue.containsKey(key))
             return null;
         return new RegistryKeyImpl<>(key);
     }
 
     @Override
     public int getId(RegistryKey<T> key) {
-        return keyToId.getOrDefault(key, -1);
+        return entries.keyToId.getOrDefault(key, -1);
     }
 
     @Override
@@ -142,24 +131,25 @@ final class DynamicRegistryImpl<T> implements DynamicRegistry<T> {
 
         final RegistryKey<T> registryKey = new RegistryKeyImpl<>(key);
         synchronized (REGISTRY_LOCK) {
-            Integer id = keyToId.get(registryKey); // Array set at home
-            keyToValue.put(key, object);
-            valueToKey.put(object, registryKey);
+            final Entries<T> next = entries.copy();
+            Integer id = next.keyToId.get(registryKey); // Array set at home
+            next.keyToValue.put(key, object);
+            next.valueToKey.put(object, registryKey);
             if (id == null) {
-                idToValue.add(object);
-                idToKey.add(registryKey);
-                keyToId.put(registryKey, idToValue.size() - 1);
-                packById.add(pack);
+                next.idToValue.add(object);
+                next.idToKey.add(registryKey);
+                next.keyToId.put(registryKey, next.idToValue.size() - 1);
+                next.packById.add(pack);
             } else {
-                idToValue.set(id, object);
-                idToKey.set(id, registryKey);
-                keyToId.put(registryKey, id);
-                packById.set(id, pack);
+                next.idToValue.set(id, object);
+                next.idToKey.set(id, registryKey);
+                next.keyToId.put(registryKey, id);
+                next.packById.set(id, pack);
             }
-
-            vanillaRegistryDataPacket.invalidate();
-            return registryKey;
+            entries = next;
         }
+        invalidateRegistryDataPacket();
+        return registryKey;
     }
 
     @Override
@@ -169,17 +159,18 @@ final class DynamicRegistryImpl<T> implements DynamicRegistry<T> {
 
         final RegistryKey<T> registryKey = new RegistryKeyImpl<>(key);
         synchronized (REGISTRY_LOCK) {
-            Integer idObject = keyToId.get(registryKey);
+            final Entries<T> next = entries.copy();
+            Integer idObject = next.keyToId.get(registryKey);
             if (idObject == null) return false;
             int id = idObject;
 
             // Remove value from all mappings (shifting down indices)
-            idToValue.remove(id);
-            idToKey.remove(registryKey);
-            keyToId.remove(registryKey);
-            var value = keyToValue.remove(key);
-            valueToKey.remove(value);
-            packById.remove(id);
+            next.idToValue.remove(id);
+            next.idToKey.remove(registryKey);
+            next.keyToId.remove(registryKey);
+            var value = next.keyToValue.remove(key);
+            next.valueToKey.remove(value);
+            next.packById.remove(id);
 
             // Remove all references from tags
             boolean tagsChanged = false;
@@ -192,16 +183,25 @@ final class DynamicRegistryImpl<T> implements DynamicRegistry<T> {
                 tag.setValue(new RegistryTagImpl<>(tag.getKey(), remaining));
                 tagsChanged = true;
             }
+            // Published after the tags, so that no reader finds a tag member without an id.
+            entries = next;
             final var process = MinecraftServer.process();
             if (tagsChanged && process != null) process.connection().invalidateTags();
+        }
+        invalidateRegistryDataPacket();
+        return true;
+    }
 
+    // Waits for a packet computation in progress, which may have read the previous entries.
+    private void invalidateRegistryDataPacket() {
+        synchronized (vanillaRegistryDataPacket) {
             vanillaRegistryDataPacket.invalidate();
-            return true;
         }
     }
 
     @Override
     public @Nullable DataPack getPack(int id) {
+        final List<DataPack> packById = entries.packById;
         if (id < 0 || id >= packById.size())
             return null;
         return packById.get(id);
@@ -209,17 +209,17 @@ final class DynamicRegistryImpl<T> implements DynamicRegistry<T> {
 
     @Override
     public int size() {
-        return idToValue.size();
+        return entries.idToValue.size();
     }
 
     @Override
     public Collection<RegistryKey<T>> keys() {
-        return Collections.unmodifiableCollection(idToKey);
+        return Collections.unmodifiableCollection(entries.idToKey);
     }
 
     @Override
     public Collection<T> values() {
-        return Collections.unmodifiableCollection(idToValue);
+        return Collections.unmodifiableCollection(entries.idToValue);
     }
 
     // Tags
@@ -265,6 +265,7 @@ final class DynamicRegistryImpl<T> implements DynamicRegistry<T> {
 
     @Override
     public TagsPacket.Registry tagRegistry() {
+        final Map<RegistryKey<T>, Integer> keyToId = entries.keyToId;
         final List<TagsPacket.Tag> tagList = new ArrayList<>(tags.size());
         for (RegistryTag<T> tag : tags.values()) {
             final int[] entries = new int[tag.size()];
@@ -279,18 +280,9 @@ final class DynamicRegistryImpl<T> implements DynamicRegistry<T> {
     private RegistryDataPacket createRegistryDataPacket(Registries registries, boolean excludeVanilla) {
         Objects.requireNonNull(codec, "Cannot create registry data packet for server-only registry");
         Transcoder<BinaryTag> transcoder = new RegistryTranscoder<>(Transcoder.NBT, registries);
-        // Copy to avoid concurrent modification issues while iterating, as we are not synchronized on the registry
-        final List<T> idToValue;
-        final List<DataPack> packById;
-        if (!canFreeze()) {
-            synchronized (REGISTRY_LOCK) {
-                idToValue = List.copyOf(this.idToValue);
-                packById = List.copyOf(this.packById);
-            }
-        } else {
-            idToValue = this.idToValue;
-            packById = this.packById;
-        }
+        final Entries<T> snapshot = this.entries;
+        final List<T> idToValue = snapshot.idToValue;
+        final List<DataPack> packById = snapshot.packById;
         List<RegistryDataPacket.Entry> entries = new ArrayList<>(idToValue.size());
         for (int i = 0; i < idToValue.size(); i++) {
             BinaryTag data = null;
@@ -309,11 +301,11 @@ final class DynamicRegistryImpl<T> implements DynamicRegistry<T> {
                 if (entryResult instanceof Result.Ok(BinaryTag tag)) {
                     data = tag;
                 } else {
-                    throw new IllegalStateException("Failed to encode registry entry " + i + " (" + getKey(i) + ") for registry " + key);
+                    throw new IllegalStateException("Failed to encode registry entry " + i + " (" + snapshot.idToKey.get(i) + ") for registry " + key);
                 }
             }
             //noinspection DataFlowIssue
-            entries.add(new RegistryDataPacket.Entry(getKey(i).key().asString(), data));
+            entries.add(new RegistryDataPacket.Entry(snapshot.idToKey.get(i).key().asString(), data));
         }
         return new RegistryDataPacket(key.asString(), entries);
     }
@@ -326,13 +318,14 @@ final class DynamicRegistryImpl<T> implements DynamicRegistry<T> {
     @Contract(pure = true)
     DynamicRegistryImpl<T> compact() {
         // Create new instances so they are trimmed to size without downcasting.
+        final Entries<T> snapshot = this.entries;
         return new DynamicRegistryImpl<>(key, codec,
-                new ArrayList<>(idToValue),
-                new HashMap<>(keyToId),
-                new ArrayList<>(idToKey),
-                new HashMap<>(keyToValue),
-                new HashMap<>(valueToKey),
-                new ArrayList<>(packById),
+                new ArrayList<>(snapshot.idToValue),
+                new HashMap<>(snapshot.keyToId),
+                new ArrayList<>(snapshot.idToKey),
+                new HashMap<>(snapshot.keyToValue),
+                new HashMap<>(snapshot.valueToKey),
+                new ArrayList<>(snapshot.packById),
                 new ConcurrentHashMap<>(tags)
         );
     }
@@ -390,6 +383,15 @@ final class DynamicRegistryImpl<T> implements DynamicRegistry<T> {
                 throw new IllegalStateException("Failed to decode registry entry " + failed.getFirst().getKey() + " for registry " + key() + ": " + firstFailure);
             }
             pending = failed;
+        }
+    }
+
+    // Never modified once published
+    private record Entries<T>(List<T> idToValue, List<RegistryKey<T>> idToKey, Map<RegistryKey<T>, Integer> keyToId,
+                              Map<Key, T> keyToValue, Map<T, RegistryKey<T>> valueToKey, List<DataPack> packById) {
+        Entries<T> copy() {
+            return new Entries<>(new ArrayList<>(idToValue), new ArrayList<>(idToKey), new HashMap<>(keyToId),
+                    new HashMap<>(keyToValue), new HashMap<>(valueToKey), new ArrayList<>(packById));
         }
     }
 }
